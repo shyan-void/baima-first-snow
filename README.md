@@ -1,0 +1,50 @@
+# 白马 · 初雪
+
+南京林业大学白马校区的第一场雪。沿着清过雪的柏油路转过弯，经过限速牌和橙色救生圈，就能望见东门旁的大湖。
+
+**[进入雪景漫游](https://shyan-void.github.io/baima-first-snow/)**　·　[直接到湖边](https://shyan-void.github.io/baima-first-snow/#shore)　·　[看看东门](https://shyan-void.github.io/baima-first-snow/#gate)　·　[从空中看校园](https://shyan-void.github.io/baima-first-snow/#sky)
+
+[![大湖弯道，路边积雪里有一串脚印](previews/bend.jpg)](https://shyan-void.github.io/baima-first-snow/)
+
+## 第一次来
+
+点击右下角的「沿湖步行」，跟着镜头走到水边。想在某处多看一会儿，可以点暂停，再选「从这里走」。打开「地图」能看到自己的位置和朝向。
+
+| 想做什么 | 电脑 | 手机横屏 |
+| --- | --- | --- |
+| 走动、转头 | WASD 或方向键移动，按住鼠标拖动转头 | 左手推摇杆，右手滑动画面 |
+| 拉近看湖面 | 滚动鼠标滚轮 | 双指缩放 |
+| 俯瞰湖区 | 空格起降，Q 降低、E 升高 | 点「看航拍」，拖动高度条 |
+| 找路 | G 打开湖区地图，右上角切换景点 | 点「地图」或右上角景点名 |
+| 听脚步声、拍照 | M 开关声音，P 拍照 | 点小喇叭或「拍照」 |
+
+| [临水望湖](https://shyan-void.github.io/baima-first-snow/#shore) | [白马东门](https://shyan-void.github.io/baima-first-snow/#gate) |
+| :---: | :---: |
+| ![湖边的护栏和对岸的倒影](previews/shore.jpg) | ![雪中的校名石牌](previews/gate.jpg) |
+
+## 关于场景
+
+这是一个个人制作的 3D 校园漫游项目。当前版本为 4.2「湖岸漫步」，包含东门大湖、另一处湖畔雪地和楼间连廊，共 12 个视点。各片区通过景点菜单切换。
+
+步行镜头参考了在校园里拍摄的视频。湖岸、弯道、校门和楼距依据画面估算，部分远景经过简化。地图仅供游戏内探索。场景还参考了[白马校区地图](https://bmxq.njfu.edu.cn/zhfw/xqdt/index.html)、[校园风光](https://bmxq.njfu.edu.cn/xyfg/20240623/i308290.html)和 JackGu 摄影的[《初雪漫过白马》](https://www.douyin.com/video/7719574676275547392)。
+
+## 离线试玩与修改
+
+下载项目压缩包并解压，用支持 WebGL 的浏览器打开 `docs/index.html` 即可。游戏资源已内嵌，手机建议使用系统浏览器横屏打开。
+
+| 文件 | 内容 |
+| --- | --- |
+| `src/east.js` | 东门大湖、岸线、步行路线和地图定位 |
+| `src/lake.js` | 湖畔雪地、脚印和倒影 |
+| `src/road.js` | 楼间连廊与道路 |
+| `src/page.html` | 界面、音效、拍照和场景切换 |
+| `vendor/` | Three.js 和[原始许可](vendor/LICENSE.txt) |
+
+只有修改源码时才需要安装 Node.js。在项目根目录运行下面的命令，重新生成网页。
+
+```sh
+# 把三个场景和渲染库打包成一个可离线打开的网页
+node build.cjs
+```
+
+GitHub Pages 使用 `main` 分支的 `docs` 文件夹。更新源码后，一起提交重新生成的网页。

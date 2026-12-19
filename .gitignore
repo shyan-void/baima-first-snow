@@ -1,0 +1,25 @@
+# 仅收录项目入口、源码、第三方依赖和指定的游戏截图
+/*
+!/.gitignore
+!/.gitattributes
+!/build.cjs
+!/README.md
+!/src/
+/src/*
+!/src/page.html
+!/src/east.js
+!/src/road.js
+!/src/lake.js
+!/vendor/
+/vendor/*
+!/vendor/LICENSE.txt
+!/vendor/three.min.js
+!/docs/
+/docs/*
+!/docs/.nojekyll
+!/docs/index.html
+!/previews/
+/previews/*
+!/previews/bend.jpg
+!/previews/shore.jpg
+!/previews/gate.jpg
