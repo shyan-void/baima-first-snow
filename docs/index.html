@@ -80,12 +80,27 @@ body.mapped header{opacity:0!important}
 @media(max-width:660px){#clean{display:none}#bar{gap:4px}#mapKey,#mode,#place{padding:0 9px}#place svg:first-child,#mode svg{display:none}}
 @media(max-width:540px){#atlas{width:min(63vw,215px);top:calc(5vh + 67px)}#bar{top:calc(2vh + 38px)}header{top:2vh}#places{top:calc(2vh + 84px);max-height:calc(90dvh - 75px)}#extras #takeOver{order:5}#extras #tour{order:4}}
 @media(max-height:340px) and (orientation:landscape){#joy{left:5vw;bottom:5vh;width:97px;height:97px}#atlas{width:156px}}
+
+#mobile-view{display:none;position:fixed;z-index:3;top:calc(max(5vh,env(safe-area-inset-top)) + 60px);left:max(3.6vw,env(safe-area-inset-left));max-width:calc(100vw - 8vw)}
+#mobile-view button{min-height:44px;background:#1c3852e8;white-space:nowrap}
+#mobile-rotate-hint{margin:6px 0 0;padding:8px 10px;border:1px solid #ffffff4d;border-radius:12px;background:#13283eef;font-size:12px;line-height:1.5;max-width:220px;pointer-events:none}
+@media (orientation:portrait) and (any-pointer:coarse){#mobile-view{display:block}}
+@media (orientation:portrait) and (max-width:540px){
+ #mobile-view{top:max(3px,env(safe-area-inset-top));left:auto;right:max(3vw,env(safe-area-inset-right))}
+ #mobile-rotate-hint{position:absolute;right:0;top:calc(100% + 48px);width:min(220px,88vw)}
+}
+#mobile-view.is-fullscreen{display:block}
+body.clean #mobile-view{display:none}
 </style></head><body>
 <header><strong>白马 · 初雪</strong><small>南京林业大学　白马校区</small></header>
 <label id="heightPanel" hidden><span>飞行高度</span><input id="heightSlide" aria-label="飞行高度" type="range" min="5" max="68" step="0.2" value="54.4"></label><div id="shade"></div><div id="bar">
 <button id="place" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19 10c0 4-7 11-7 11S5 14 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><b>湖畔</b><svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
 <button id="mapKey" hidden aria-label="湖区地图" title="湖区地图（G）" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>地图</button><button id="mode"><svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg><span>到地面</span></button><button id="home" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="clean" title="隐藏界面（H）" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="fs" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
 
+<div id="mobile-view">
+  <button id="mobile-rotate" type="button">横屏试玩</button>
+  <p id="mobile-rotate-hint" role="status" hidden></p>
+</div>
 <button id="exitClean" aria-label="恢复界面"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
 <div id="places" hidden><button data-id="5"><em>01</em>大湖弯道</button><button data-id="6"><em>02</em>限速牌旁</button><button data-id="7"><em>03</em>湖岸救生圈</button><button data-id="8"><em>04</em>白马东门</button><button data-id="11"><em>05</em>临水望湖</button><button data-id="9"><em>06</em>水杉大道</button><button data-id="10"><em>07</em>大湖航拍</button><button data-id="0"><em>08</em>湖畔初雪</button><button data-id="1"><em>09</em>雪地足迹</button><button data-id="2"><em>10</em>我爱南林</button><button data-id="3"><em>11</em>湖面倒影</button><button data-id="4"><em>12</em>楼间连廊</button></div>
 <aside id="atlas" hidden aria-label="东门湖区示意图">
@@ -299,6 +314,47 @@ choices.forEach(b=>b.onclick=()=>go(Number(b.dataset.id)));
 function clearView(){document.body.classList.toggle('clean');menuOpen(false);if(document.body.classList.contains('clean'))document.getElementById('exitClean').style.opacity='.4';setTimeout(()=>document.getElementById('exitClean').style.removeProperty('opacity'),1800)}
 document.getElementById('clean').onclick=document.getElementById('exitClean').onclick=clearView;
 addEventListener('keydown',e=>{if(e.code==='KeyH')clearView();if(e.code==='Escape'){menuOpen(false);document.body.classList.remove('clean')}if(/^Digit[0-9]$/.test(e.code))go(Number(choices[(Number(e.code.at(-1))||10)-1].dataset.id));if(e.code==='Minus')go(3);if(e.code==='Equal')go(4)});
+
+{
+ const mobileView=document.getElementById('mobile-view');
+ const rotate=document.getElementById('mobile-rotate');
+ const hint=document.getElementById('mobile-rotate-hint');
+ const portrait=matchMedia('(orientation: portrait)');
+ let requestedFullscreen=false;
+ function syncMobileView(){
+  const active=requestedFullscreen&&!!document.fullscreenElement;
+  if(!active)requestedFullscreen=false;
+  mobileView.classList.toggle('is-fullscreen',active);
+  rotate.textContent=active?'退出全屏':'横屏试玩';
+  if(!portrait.matches)hint.hidden=true;
+ }
+ document.addEventListener('fullscreenchange',syncMobileView);
+ portrait.addEventListener('change',syncMobileView);
+ rotate.addEventListener('click',async()=>{
+  rotate.disabled=true;
+  hint.hidden=true;
+  try{
+   if(document.fullscreenElement){
+    await document.exitFullscreen();
+    return;
+   }
+   try{
+    await document.documentElement.requestFullscreen();
+    requestedFullscreen=true;
+    syncMobileView();
+    await screen.orientation.lock('landscape');
+   }catch{
+    if(portrait.matches){
+     hint.textContent='请开启手机的「自动旋转」，再把手机横过来。';
+     hint.hidden=false;
+    }
+   }
+  }finally{
+   rotate.disabled=false;
+   syncMobileView();
+  }
+ });
+}
 updatePlace(current);
 if(isEast){
 
