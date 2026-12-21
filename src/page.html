@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 雪中自由探索 5.0.1</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 湖心岛与黑天鹅 5.1</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;background:#becde1;color:white;font:14px system-ui,"Microsoft Yahei",sans-serif}
@@ -60,7 +60,7 @@ body.clean #extras,body.clean #progress,body.touring :is(#bar,header,#joy,#heigh
 @media(max-width:805px) and (orientation:landscape){footer{bottom:calc(6vh + 48px);left:52%;max-width:54vw;white-space:normal;text-align:center;height:auto;padding:7px 12px}}
 @media(max-width:580px){footer{bottom:28%;left:50%}#extras{gap:5px;max-width:56vw;flex-wrap:wrap;justify-content:flex-end}#extras button{font-size:12px;padding:0 9px}#snap span{display:none}#album nav{gap:8px}#album #shotHelp{display:none}}
 #places{max-height:calc(92dvh - 55px);overflow-y:auto;touch-action:pan-y}
-#places button:nth-child(8){border-top:1px solid #ffffff2a}
+#places button:nth-child(10){border-top:1px solid #ffffff2a}
 @media(max-height:520px) and (min-width:530px){#places:not([hidden]){display:grid;grid-template-columns:1fr 1fr;width:312px}#places button{height:38px;font-size:12px;padding:0 10px;gap:8px}}
 @media(max-width:480px){header{top:2vh}#bar{top:calc(2vh + 34px)}#places{top:calc(2vh + 76px);max-height:calc(95dvh - 80px)}}
 @media(min-height:521px) and (max-height:670px){#places button{height:36px}}@media(max-height:400px){#places button{height:33px}}#places button:nth-child(8){border-top:1px solid #ffffff3b}
@@ -76,6 +76,7 @@ body.clean #extras,body.clean #progress,body.touring :is(#bar,header,#joy,#heigh
 body.mapped header{opacity:0!important}
 @media (min-width:541px) and (max-width:760px){footer{max-width:39vw;white-space:normal;text-align:center}}
 @media (max-height:310px) and (orientation:landscape){#atlas{max-width:44vh}#atlas button{padding:0 3px;font-size:10px;max-height:20px}#joy{max-height:32vh;max-width:32vh}#joy i{inset:28%}}
+#atlas [data-place="12"]{left:21%;top:33.5%}
 #atlas [data-place="8"]{left:85%;top:10%}
 #atlas [data-place="9"]{left:42%;top:10.5%}
 #atlas [data-place="11"]{left:37%;top:77%}
@@ -208,7 +209,7 @@ body.touring:not(.clean) #stage.touch #extras{bottom:var(--base)}
 <button id="mapKey" hidden aria-label="湖区地图" title="湖区地图（G）" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>地图</button><button id="mode"><svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg><span>到地面</span></button><button id="home" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="clean" title="隐藏按键（H）" aria-label="隐藏按键" aria-keyshortcuts="H"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="turn" type="button" hidden aria-pressed="false" aria-label="切换横屏"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M5 11v2M9 3h5l-2-2M15 21h-5l2 2"/></svg><span>横屏</span></button><button id="fs" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>全屏</span></button></div>
 
 <button id="exitClean" type="button" aria-label="显示按键" aria-keyshortcuts="H Escape" title="显示按键（H 或 Esc）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>显示按键<kbd aria-hidden="true">H</kbd></button>
-<div id="places" hidden><button data-id="5"><em>01</em>大湖弯道</button><button data-id="6"><em>02</em>限速牌旁</button><button data-id="7"><em>03</em>湖岸救生圈</button><button data-id="8"><em>04</em>白马东门</button><button data-id="11"><em>05</em>临水望湖</button><button data-id="9"><em>06</em>水杉大道</button><button data-id="10"><em>07</em>大湖航拍</button><button data-id="0"><em>08</em>湖畔初雪</button><button data-id="1"><em>09</em>雪地足迹</button><button data-id="2"><em>10</em>我爱南林</button><button data-id="3"><em>11</em>湖面倒影</button><button data-id="4"><em>12</em>楼间连廊</button></div>
+<div id="places" hidden><button data-id="5"><em>01</em>大湖弯道</button><button data-id="6"><em>02</em>限速牌旁</button><button data-id="7"><em>03</em>湖岸救生圈</button><button data-id="8"><em>04</em>白马东门</button><button data-id="11"><em>05</em>临水望湖</button><button data-id="13"><em>06</em>观天鹅</button><button data-id="12"><em>07</em>湖心岛</button><button data-id="9"><em>08</em>水杉大道</button><button data-id="10"><em>09</em>大湖航拍</button><button data-id="0"><em>10</em>湖畔初雪</button><button data-id="1"><em>11</em>雪地足迹</button><button data-id="2"><em>12</em>我爱南林</button><button data-id="3"><em>13</em>湖面倒影</button><button data-id="4"><em>14</em>楼间连廊</button></div>
 <aside id="atlas" hidden aria-label="东门湖区示意图">
 <svg viewBox="-221 -235 360 320" aria-hidden="true">
  <defs><linearGradient id="lakeInk" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9fcbdf"/><stop offset="1" stop-color="#6999bf"/></linearGradient></defs>
@@ -220,16 +221,16 @@ body.touring:not(.clean) #stage.touch #extras{bottom:var(--base)}
  <path d="M-202 -214l-7 20 7-3 7 3Z" fill="#dbeaf6"/><text class="north" x="-189" y="-197">北</text>
  <text class="lakeText" x="-79" y="-76" text-anchor="middle">东门大湖</text>
  <g stroke="#eef9ff" stroke-width="1.6" opacity=".9">
-  <path d="M-35 -200H-10L16.4 -155.1 M83 -202L53 -184L49 -166 M-63 11L-1.5 7.6 M67 34L-.6 28.4"/>
+  <path d="M-145 -127H-40 M-35 -200H-10L16.4 -155.1 M83 -202L53 -184L49 -166 M-63 11L-1.5 7.6 M67 34L-.6 28.4"/>
   <g fill="#f0c58a" stroke-width="1.8">
-   <circle cx="16.4" cy="-155.1" r="4.6"/><circle cx="49" cy="-166" r="4.6"/>
+   <circle cx="-40" cy="-127" r="4.6"/><circle cx="16.4" cy="-155.1" r="4.6"/><circle cx="49" cy="-166" r="4.6"/>
    <circle cx="-1.5" cy="7.6" r="4.6"/><circle cx="-.6" cy="28.4" r="4.6"/>
   </g>
  </g>
  <path id="trackLine" stroke="#e2f7ff" fill="none" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>
  <g id="myBearing"><circle r="16" fill="#41b6ff" fill-opacity=".22"/><path d="M0 -41L-21 -32L0 0L21 -32Z" fill="#b5e1ff55"/><path d="M0 -13L-9 9L0 5L9 9Z" stroke="#fff" stroke-linejoin="round" stroke-width="2.8" fill="#ed673e"/></g>
 </svg>
-<button data-place="8">东门</button><button data-place="9">水杉大道</button><button data-place="11">湖岸</button><button data-place="5">弯道</button>
+<button data-place="12">湖心岛</button><button data-place="8">东门</button><button data-place="9">水杉大道</button><button data-place="11">湖岸</button><button data-place="5">弯道</button>
 </aside>
 <div id="extras">
 <button id="speaker" title="打开声音（M）" aria-label="打开声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="m16 9 6 6m0-6-6 6"/></svg></button>
@@ -250,7 +251,7 @@ body.touring:not(.clean) #stage.touch #extras{bottom:var(--base)}
 </main>
 <script>/*LIB*/</script><script>
 
-const places=["湖畔初雪","雪地足迹","我爱南林","湖面倒影","楼间连廊","大湖弯道","限速牌旁","湖岸救生圈","白马东门","水杉大道","大湖航拍","临水望湖"],codes=['lake','tracks','njfu','ripple','road','bend','speed','buoy','gate','avenue','sky','shore'];
+const places=["湖畔初雪","雪地足迹","我爱南林","湖面倒影","楼间连廊","大湖弯道","限速牌旁","湖岸救生圈","白马东门","水杉大道","大湖航拍","临水望湖","湖心岛","观天鹅"],codes=['lake','tracks','njfu','ripple','road','bend','speed','buoy','gate','avenue','sky','shore','island','swans'];
 const placeId=codes.indexOf(location.hash.slice(1)),isEast=placeId<0||placeId>=5;
 const isRoad=location.hash==='#road',choices=Array.from(document.querySelectorAll('#places button')),menu=document.getElementById('places'),sel=document.getElementById('place');
 const ui=id=>document.getElementById(id);
@@ -528,7 +529,7 @@ function setClean(hidden){
 }
 ui('clean').onclick=()=>setClean(true);
 ui('exitClean').onclick=()=>setClean(false);
-addEventListener('keydown',e=>{if(e.code==='Escape')menuOpen(false);if(/^Digit[0-9]$/.test(e.code))go(Number(choices[(Number(e.code.at(-1))||10)-1].dataset.id));if(e.code==='Minus')go(3);if(e.code==='Equal')go(4)});
+addEventListener('keydown',e=>{if(e.code==='Escape')menuOpen(false);if(/^Digit[0-9]$/.test(e.code))go([5,6,7,8,11,9,10,0,1,2][(Number(e.code.at(-1))||10)-1]);if(e.code==='Minus')go(3);if(e.code==='Equal')go(4)});
 /*WALKER*/
 updatePlace(current);
 if(isEast){/*EAST*/}else if(isRoad){/*ROAD*/

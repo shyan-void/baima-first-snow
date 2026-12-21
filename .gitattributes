@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.jpg binary
+*.bin binary
 *.mp3 binary
 docs/index.html linguist-generated=true
 vendor/three.min.js linguist-vendored=true

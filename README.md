@@ -6,6 +6,14 @@
 
 [![大湖弯道，路边积雪里有一串脚印](previews/bend.jpg)](https://shyan-void.github.io/baima-first-snow/)
 
+## 湖心岛与黑天鹅
+
+[站在岸边看天鹅](https://shyan-void.github.io/baima-first-snow/#swans)　·　[去岛上走走](https://shyan-void.github.io/baima-first-snow/#island)
+
+[![三只黑天鹅在水中缓游，一只在雪地木屋旁歇脚](previews/swans.jpg)](https://shyan-void.github.io/baima-first-snow/#swans)
+
+在右上角点当前景点名，选「观天鹅」，可以看到黑天鹅低头触水，身后留下一道道细波。点「地图」里的「湖心岛」就能上岛。走几步，再回头看看自己的脚印和岸边那串小小的蹼印。
+
 ## 第一次来
 
 手机可以点右上角的「全屏」。如果微信限制了全屏，点微信右上角的「···」，选「在浏览器打开」后再试。手机锁定竖屏时，也能直接点游戏里的「横屏」，将手机顶部转向左侧。
@@ -31,9 +39,9 @@
 
 ## 关于场景
 
-这是一个个人制作的 3D 校园漫游项目。当前版本为 5.0.1「雪中自由探索」，包含东门大湖、另一处湖畔雪地和楼间连廊，共 12 个视点。各片区通过景点菜单切换。
+这是一个个人制作的 3D 校园漫游项目。当前版本为 5.1「湖心岛与黑天鹅」，包含东门大湖、另一处湖畔雪地和楼间连廊，共 14 个视点。各片区通过景点菜单切换。
 
-步行镜头参考了在校园里拍摄的视频。湖岸、弯道、校门和楼距依据画面估算，部分远景经过简化。地图仅供游戏内探索。场景还参考了[白马校区地图](https://bmxq.njfu.edu.cn/zhfw/xqdt/index.html)、[校园风光](https://bmxq.njfu.edu.cn/xyfg/20240623/i308290.html)和 JackGu 摄影的[《初雪漫过白马》](https://www.douyin.com/video/7719574676275547392)。
+步行镜头参考了在校园里拍摄的视频。湖岸、弯道、校门和楼距依据画面估算，部分远景经过简化。岛形、木屋外观和四只黑天鹅的活动范围是艺术化估计。登岛是游戏功能，地图仅供游戏内探索。场景还参考了[白马校区地图](https://bmxq.njfu.edu.cn/zhfw/xqdt/index.html)、[校园风光](https://bmxq.njfu.edu.cn/xyfg/20240623/i308290.html)和 JackGu 摄影的[《初雪漫过白马》](https://www.douyin.com/video/7719574676275547392)。
 
 ## 离线试玩与修改
 
@@ -42,6 +50,8 @@
 | 文件 | 内容 |
 | --- | --- |
 | `src/east.js` | 东门大湖、岸线、步行路线和地图定位 |
+| `src/island.js` | 岛上植被、蹼迹、模型读取和黑天鹅动画 |
+| `models/island.py`、`src/island.bin` | Blender 建模脚本和网页使用的模型数据 |
 | `src/lake.js` | 湖畔雪地、脚印和倒影 |
 | `src/road.js` | 楼间连廊与道路 |
 | `src/page.html` | 界面、音效、拍照和场景切换 |
@@ -55,6 +65,15 @@
 
 ```sh
 # 把三个场景和渲染库打包成一个可离线打开的网页
+node build.cjs
+```
+
+普通试玩无需安装 Blender。要重新制作黑天鹅和木屋，可以修改 `models/island.py`。以下命令以 Blender 5.3 为例，在独立的后台进程生成模型和可编辑工程，然后重新打包网页。运行时会替换指定的输出文件。
+
+```sh
+# 用 Blender 生成网页模型和可编辑的工程文件
+blender --background --factory-startup --python-exit-code 1 --python models/island.py -- src/island.bin island.blend
+# 将模型重新嵌入游戏
 node build.cjs
 ```
 

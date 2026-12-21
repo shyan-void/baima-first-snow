@@ -25,3 +25,9 @@
 !/previews/bend.jpg
 !/previews/shore.jpg
 !/previews/gate.jpg
+!/src/island.bin
+!/src/island.js
+!/models/
+/models/*
+!/models/island.py
+!/previews/swans.jpg

@@ -139,7 +139,7 @@ const W=1344,unit=4,span=W/unit;
 function spline(nodes,closed=false){return new T.CatmullRomCurve3(nodes.map(([x,z])=>V(x,0,z)),closed,'centripetal')}
 const basins=[
  [[-174,-83],[-171,-110],[-163,-126],[-144,-139],[-120,-145],[-98,-147],[-78,-148],[-47,-149.3],[-17,-148.9],[-5,-147],[5,-142],[12,-134],[14,-115],[16.5,-97],[17.7,-78],[18.6,-49],[19.5,-26],[19.72,-16],[19.9,-8],[20.36,.65],[19.53,4.15],[17.66,5.33],[13.74,5.45],[9.54,4.96],[1.6,3.84],[-.42,3.5],[-4.81,1.94],[-14.1,-1.3],[-22,-2.63],[-31,-3.34],[-51,-5.28],[-75,-9.48],[-97,-14.5],[-119,-22],[-143,-33],[-160,-48],[-171,-65]],
- [[-56,-123],[-51,-131],[-40,-135.6],[-29,-136.4],[-22,-132.4],[-24,-127.5],[-31,-125],[-37,-121.5],[-47,-117.8],[-54,-119.6]],
+ [[-57,-125],[-54,-132],[-50,-137],[-44,-139],[-39,-136.9],[-34,-137.4],[-25,-137.1],[-20,-133],[-21,-128],[-25,-123],[-26,-118],[-32,-115],[-42,-118],[-48,-121],[-54,-121]],
  [[-81,-187],[-77,-183.7],[-64,-182.95],[-46,-183.7],[-34,-182.33],[-23,-184],[-17,-192],[-13,-207],[-18,-218],[-41,-226],[-66,-219],[-75,-210],[-84,-194]]
 ];
 let shores=basins.map((a,i)=>spline(a,true).getSpacedPoints([1040,210,242][i]));
@@ -175,10 +175,11 @@ function roadGap(x,z){
 }
 function snowAt(x,z){return roadGap(x,z)>3.59}
 const fixed=(x,z)=>Math.sin(.39*x+.21*z)*Math.cos(.53*z-.26*x);
+const onIslet=(x,z)=>z<-112&&z>-143&&x>-60&&x<-17;
 function bank(x,z,d=dist(x,z)){
  const edge=d+.038*Math.sin(3.1*x+2.77*z)+.092*fixed(x*1.7,z*1.7);
  let h=-.31+.68*smooth((edge+1.03)/2.37)+.78*smooth((edge+.8)/6.8)+.03*fixed(x,z)+.008*fixed(3*x,3*z);
- if(z<-113&&z>-143&&x>-58&&x<-18)h+=.26*smooth(edge/3);
+ if(onIslet(x,z))h+=smooth(edge/4)*(.082+.084*Math.sin(.4*x+.24*z));
  const a=roadGap(x,z);
  h=1.055+(h-1.055)*smooth((a-3.94)/1.33);
  return h
@@ -189,8 +190,8 @@ function grid(nodes){
  for(let i=1;i<nodes.length;i++){let start=nodes[i-1][0], [end,n]=nodes[i];for(let j=0;j<n;j++)out.push(start+(end-start)*j/n)}
  out.push(nodes.at(-1)[0]);return out
 }
-const gridX=grid([[-247],[-185,22],[-134,49],[-52,32],[-18,30],[36,199],[109,43]]);
-const gridZ=grid([[-258],[-188,35],[-145,51],[-119,19],[-31,31],[-6,36],[35,169],[74,15]]);
+const gridX=grid([[-247],[-185,22],[-134,49],[-61,30],[-16,104],[36,199],[109,43]]);
+const gridZ=grid([[-258],[-188,35],[-145,51],[-109,87],[-31,31],[-6,36],[35,169],[74,15]]);
 const N=gridX.length-1,M=gridZ.length-1;
 for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){
  const x=gridX[i],z=gridZ[j],d=dist(x,z);let a=pos.length/3;
@@ -232,6 +233,15 @@ trail([[6.61,23.81],[7.04,22.94],[8.82,21.39],[12.95,18.86],[17.29,13.63],[20.31
 trail([[4.88,17.3],[4.53,16.54],[5.31,15.91]],.34,.62,.93);
 trail([[6.56,16.02],[6.29,15.74],[6.96,15.88]],.54,.44);
 const personal=tex(1024,(q,n)=>{q.fillStyle='black';q.fillRect(0,0,n,n);q.translate(n/2,n/2);q.scale(n/160,n/160)});personal.flipY=false;personal.anisotropy=2;
+// 岛在旧鞋印贴图以外。单独覆盖 50 米见方，避免为整张地图放大贴图。
+function islandSheet(size,background){
+ const t=tex(size,(q,n)=>{
+  q.fillStyle=background;q.fillRect(0,0,n,n);
+  q.translate(n/2,n/2);q.scale(n/50,n/50);q.translate(38,126)
+ });
+ t.flipY=false;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t
+}
+const islandInk=islandSheet(1024,'black'),islandAO=islandSheet(512,'white');
 const marks=Array.from({length:22},()=>new T.Vector4(-500,-500,0,1));uniforms.solestep={value:marks};let feet=1,stepCount=0;
 function step(p,dx,dz){
  const l=Math.hypot(dx,dz);
@@ -239,8 +249,8 @@ function step(p,dx,dz){
  if(snowAt(p.x,p.z)&&dist(p.x,p.z)>.54){
  feet*=-1;
  let x=p.x-.25*dx/l+Math.cos(a)*feet*.115,z=p.z-.25*dz/l+Math.sin(a)*feet*.115;
- marks[stepCount%marks.length].set(x,z,Math.sin(a+.11*feet),Math.cos(a+.11*feet));let q=personal.image.getContext('2d');
- print(q,x,z,a+.11*feet,1.41,.65);personal.needsUpdate=true;stepCount++
+ marks[stepCount%marks.length].set(x,z,Math.sin(a+.11*feet),Math.cos(a+.11*feet));const sheet=onIslet(x,z)?islandInk:personal;let q=sheet.image.getContext('2d');
+ print(q,x,z,a+.11*feet,1.41,.65);sheet.needsUpdate=true;stepCount++
  }
 
 }
@@ -254,14 +264,15 @@ function monoTracks(){
  const t=new T.DataTexture(red,n,n,T.RedFormat);
  t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=8;t.needsUpdate=true;return t
 }
-Object.assign(uniforms,{foot:{value:monoTracks()},myFoot:{value:personal},stains:{value:stains},clock:{value:0},zMap:{value:color.depthTexture}});
+Object.assign(uniforms,{foot:{value:monoTracks()},islandFoot:{value:islandInk},islandAO:{value:islandAO},myFoot:{value:personal},stains:{value:stains},clock:{value:0},zMap:{value:color.depthTexture}});
 const groundMat=shader(`
  attribute float shore;varying vec3 p,N;varying float dEdge;
  void main(){N=normal;p=position;dEdge=shore;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,`
  varying vec3 p,N;varying float dEdge;
- uniform sampler2D foot,myFoot,stains,roadReflection;uniform vec2 viewSize;uniform vec4 solestep[22];
+ uniform sampler2D foot,myFoot,islandFoot,islandAO,stains,roadReflection;uniform vec2 viewSize;uniform vec4 solestep[22];
  float band(float dist,float rad){float f=max(.005,fwidth(dist)*.74);return 1.-smoothstep(rad-f,rad+f,abs(dist));}
  float depression(vec2 tex){
+ if(tex.y<0.)return texture2D(islandFoot,(tex-.5)*3.2+.5+vec2(38.,126.)/50.).r;
  vec2 f=(tex-.5)*4.44444+vec2(.5,-.089);float step0=texture2D(foot,clamp(f,.001,.999)).r*step(.004,min(min(f.x,1.-f.x),min(f.y,1.-f.y)));
  return max(step0,texture2D(myFoot,tex).r*.89);}
 float rect(vec2 p,vec2 halfsize,float radius){
@@ -287,6 +298,8 @@ float rect(vec2 p,vec2 halfsize,float radius){
  float grit=(n1-.5)*.41+(n2-.5)*.32+.32*(n0-.5);
  float ao=texture2D(stains,u/200.+.5).r;
  if(max(abs(x),abs(z))>99.)ao=.96;
+ bool islandZone=abs(x+38.)<24.8&&abs(z+126.)<24.8;
+ if(islandZone)ao*=texture2D(islandAO,(u+vec2(38.,126.))/50.+.5).r;
  float bright=clamp(dot(nor,normalize(vec3(.33,.61,-.7))),.0,1.);
  vec3 ice=vec3(.712,.805,.916)+.24*(bright-.6)+grain*.115+.073*macro+.036*(n0-.5);
  ice+=vec3(.058,.042,.024)*smoothstep(.62,.89,bright);
@@ -296,7 +309,7 @@ float rect(vec2 p,vec2 halfsize,float radius){
  float dirt=smoothstep(.61,.87,.235*field+rim*.49+.84*grit+.27+n3*.14);
  dirt=max(dirt,smoothstep(.0,.14,.044+grit*.26-p.y));
  ice=mix(ice,vec3(.245,.248,.26)+grain*.31,dirt*.87);
- if(abs(x)<79.&&abs(z)<79.){
+ if((abs(x)<79.&&abs(z)<79.)||islandZone){
  vec2 st=(u+.017*(texture2D(noiseMap,u*.2).rg-.5))/160.+.5;
  float cavity=depression(st);
  float at=depression(st+vec2(.00016,-.00024));
@@ -304,6 +317,7 @@ float rect(vec2 p,vec2 halfsize,float radius){
  float depth=smoothstep(.043,.81,cavity+grit*cavity*.38);
  ice=mix(ice,vec3(.212,.271,.353)+.28*n2+.22*grain,depth*.89);
  ice+=.125*(at-front)+.046*(max(front,at)-cavity);
+ }
  if(d<15.){
  for(int i=0;i<22;i++){
  vec4 a=solestep[i];
@@ -321,7 +335,7 @@ float rect(vec2 p,vec2 halfsize,float radius){
  }
  }
 
- }
+
 
  if(w<4.42){
   float a=laneDist+.071*sin(.51*z+.08*x)+.048*sin(x-.18*z);
@@ -398,6 +412,7 @@ void main(){p=position;vec4 v=viewMatrix*vec4(p,1.);dep=-v.z;gl_Position=project
 uniform float clock;
 uniform vec2 viewSize;
 uniform sampler2D refl,zMap;
+ uniform sampler2D birdReflect;uniform vec4 gliders[3];uniform float swanView;
 varying vec3 p;varying float dep;
 float drop(vec2 p,float t){
  vec2 a=floor(p),h=texture2D(noiseMap,(a+.5)/512.).rg;
@@ -427,6 +442,22 @@ void main(){
  vec3 base=vec3(.139,.219,.321)+.05*fb(u*.72)+.038*slope.y;
  float percent=.158+.291*f;
  vec3 col=mix(base,reflected,percent);
+ if(swanView>.5&&abs(u.x+36.)<25.&&abs(u.y+144.)<10.){
+  float ripple=0.,shade=0.;
+  for(int k=0;k<3;k++){
+   vec4 s=gliders[k];vec2 offset=u-s.xy;
+   float back=-dot(offset,s.zw),side=abs(dot(offset,vec2(s.w,-s.z)));
+   float rr=length(vec2(back*.58,side));
+   shade+=1.-smoothstep(.12,.46,rr);
+   float r0=rr-.23+.009*slope.y;
+   ripple+=sin(r0*42.-t*4.5)*exp(-abs(r0)*6.);
+   float tail=side-.21-back*.34+.012*slope.x;
+   ripple+=sin(tail*56.-t*2.)*exp(-abs(tail)*10.)*smoothstep(-.12,.44,back)*(1.-smoothstep(.6,2.8,back));
+  }
+  vec4 plumage=texture2D(birdReflect,clamp(uv+delta*.34+vec2(0.,ripple*.005),.002,.998));
+  col=mix(col,plumage.rgb*.69+vec3(.035,.066,.103),plumage.a*.74);
+  col=col*(1.-.57*shade)+ripple*.094;
+ }
  col+=vec3(.036,.046,.055)*slope.y+.073*ring;
  col+=vec3(.103,.089,.070)*pow(max(.0,dot(reflect(-v,normalize(vec3(slope.x*.11,1.,slope.y*.09))),normalize(vec3(.32,.19,-1.)))),27.);
  col*=.71+.29*smoothstep(.0,.23,edge);
@@ -699,11 +730,14 @@ function stem(x,y,z,h,w,dx,dz,c){
 for(let [k,line] of shores.entries())for(let j=0;j<line.length;j++){
  let p=line[j],s=1+.66*Math.sin(.426*p.x-p.z*.56)+.44*Math.cos(1.28*p.z+.468*p.x);
  if(k===0&&s<.61)continue;
+ if(k===1&&p.z< -135&&p.x> -42&&p.x< -28&&j%6)continue;
+ if(k===0&&p.z< -146&&p.x> -39&&p.x< -31&&j%5)continue;
  let thick=k?(s<.49?1:3):6;
  for(let u=0;u<thick;u++){
  let x=p.x+rnd(-.47,.57),z=p.z+rnd(-.32,.36),y=bank(x,z);
  if(y<-.14||y>.57)continue;
  let hh=rnd(.17,.51)*(k?1.1+.55*s:s);
+ if(p.z< -135&&p.x> -42&&p.x< -28)hh*=.39;
  for(let m=0;m<5;m++){
  let dx=rnd(-.2,.2),dz=rnd(-.21,.17);
  let h=hh*rnd(.53,1.25);
@@ -712,6 +746,8 @@ for(let [k,line] of shores.entries())for(let j=0;j<line.length;j++){
  }
  }
 }
+// 固定原版其余草木的随机起点，隔离岛上布景变动。
+seed=45174483;
 for(let j=0;j<670;j++){
  let x=rnd(-44,14),z=rnd(2.1,14.9),y=bank(x,z);if(y<.01||y>1.09||roadGap(x,z)<4.6)continue;
  for(let i=0;i<5;i++)stem(x,y-.019,z,rnd(.052,.187),.007,rnd(-.082,.082),rnd(-.135,.137),0x594f42)
@@ -771,24 +807,8 @@ for(let j=0;j<58;j++)evergreen(rnd(47,59),.9,rnd(-117,44),rnd(4,8.2),rnd(4.4,9.3
 for(let j=0;j<48;j++)evergreen(rnd(-112,24),.8,rnd(42,53),rnd(4,10),rnd(5,10));
 for(let j=0;j<35;j++)evergreen(rnd(-215,-205),1,rnd(-136,36),rnd(5.2,13),rnd(6,12));
 for(let j=0;j<26;j++)evergreen(rnd(-16,26),1,rnd(-224,-206),rnd(4,10),rnd(3,6));
-// 岛上使用有体积的低灌木和细枝，俯瞰时也可辨认。
-const clumpGeo=new T.IcosahedronGeometry(1,1);
-for(let j=0;j<28;j++){
- let x=rnd(-56,-22),z=rnd(-136,-118),f=bank(x,z);
- if(dist(x,z)<.39)continue;
- let width=rnd(.41,1.62),ht=rnd(.23,.62);
- for(let m=0;m<14;m++){
-  let a=rnd(0,2*pi),d=rnd(.04,.86),u=x+width*d*Math.cos(a),v=z+width*d*Math.sin(a);
-  let y=.035+f+ht*(.76-d*.69);
-  tmp.position.set(u,y-.22,v);tmp.scale.set(.41+width*.19,.53,.49);tmp.rotation.set(.12,a,.25);
-  batch(clumpGeo,pick([0x4b4639,0x485245,0x323831]),0);
-  drift(u,y+.183,v,.34+width*.19,.214,.45,0xe3e9ee,a)
- }
- for(let k=0;k<21;k++){
-  let v=V(x+rnd(-.3,.3),f-.17,z+rnd(-.3,.3)),u=v.clone().add(V(rnd(-.67,.67),rnd(.67,1.39),rnd(-.52,.54)));
-  line(v,u,.018,0x634d36,F,tipRod)
- }
-}
+/*ISLAND*/
+seed=2139316542;
 const edgeTrees=new T.InstancedMesh(sprig,shader(`varying vec2 st;varying vec3 p;void main(){st=uv;p=(instanceMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,`
  varying vec2 st;varying vec3 p;uniform sampler2D canopy;void main(){vec4 t=texture2D(canopy,st);if(t.a<.43)discard;vec3 c=t.rgb*(.49+.64*st.y)+vec3(.024,.034,.094);gl_FragColor=vec4(air(c,p),1.);}`,{side:T.DoubleSide,alphaToCoverage:true}),forest.length);
 forest.forEach((m,i)=>edgeTrees.setMatrixAt(i,m));scene.add(edgeTrees);
@@ -1029,7 +1049,9 @@ const views=[
  {x:102,z:-165.5,a:0,yaw:1.563,pitch:.04},
  {x:16.42,z:-155.12,a:0,yaw:1.994,pitch:-.029},
  {x:33,z:46,a:1,yaw:.742,pitch:-.76},
- {x:-1.53,z:7.64,a:0,yaw:.918,pitch:-.095}];
+ {x:-1.53,z:7.64,a:0,yaw:.918,pitch:-.095},
+ {x:-27.45,z:-133.6,a:0,yaw:1.57,pitch:touch?-.184:-.208},
+ {x:-35,z:-151.25,a:0,yaw:3.10,pitch:touch?-.169:-.19,lens:.945}];
 ui('tour').lastChild.textContent='沿湖步行';
 let height=119;const slide=$('heightSlide');slide.max=166;slide.oninput=()=>{height=+slide.value;dirty=true;hide()};
 function help(){tips.textContent=touch?'左手移动　右手转头　双指缩放':'WASD 移动　·　拖动转头　·　滚轮变焦　·　空格跳跃　·　F 飞行'}
@@ -1045,7 +1067,7 @@ function inRope(x,z){
  return false
 }
 function safe(x,z){
- return x> -198&&x<107&&z> -202&&z<43&&(x<41.75||z< -125)&&dist(x,z)>1.44&&!inRope(x,z)&&!collide.some(s=>x>s[0]&&x<s[1]&&z>s[2]&&z<s[3])
+ return x> -198&&x<107&&z> -202&&z<43&&(x<41.75||z< -125)&&dist(x,z)>(onIslet(x,z)?.94:1.44)&&!inRope(x,z)&&!collide.some(s=>x>s[0]&&x<s[1]&&z>s[2]&&z<s[3])
 }
 function nearest(x,z){
  if(safe(x,z))return {x,z};
@@ -1067,7 +1089,7 @@ function toggle(){
 function reset(){
  const v=views[current-5];height=119;slide.value=height;orbit=0;land=null;joyStop();key={};lookId=null;
  contacts.clear();aerial=v.a>.5;alt=aerial?1:0;cam.position.set(v.x,1.64,v.z);
- yaw=v.yaw;pitch=v.pitch;zoom=1;modeLabel();dirty=true;idle=0;header.style.opacity=1;tips.style.opacity=1;help();updateLens()
+ yaw=v.yaw;pitch=v.pitch;zoom=v.lens||1;if(current===13)birds.rewind();modeLabel();dirty=true;idle=0;header.style.opacity=1;tips.style.opacity=1;help();updateLens()
 }
 visit=id=>{reset();let mask=$('shade');mask.style.transition='none';mask.style.opacity=1;requestAnimationFrame(()=>{mask.style.transition='opacity .57s';mask.style.opacity=0})};
 $('home').onclick=reset;$('mode').onclick=toggle;
@@ -1076,6 +1098,7 @@ function resize(){
  r.setPixelRatio(ratio);r.setSize(w,h);r.getDrawingBufferSize(uniforms.viewSize.value);let sz=uniforms.viewSize.value;
  color.samples=r.capabilities.isWebGL2&&quality>.71?4:0;color.setSize(sz.x,sz.y);still.setSize(sz.x,sz.y);
  wet.setSize(Math.min(850,Math.ceil(sz.x*.62)),Math.min(680,Math.ceil(sz.y*.62)));
+ birds.resize(sz);
  cam.aspect=w/h;updateLens();dirty=true
 }
 
@@ -1263,7 +1286,7 @@ if(photoWanted){if(quality!==1){quality=1;resize();if(tourOn)routeView(tourTime)
  steady=0;if(!photoWanted&&quality!==moveQuality){quality=moveQuality;resize();if(tourOn)routeView(tourTime)}
  hadMotion=true;render();dirty=false
  }else{hadMotion=false;steady+=dt;if(quality<1&&steady>.35){quality=1;resize();if(tourOn)routeView(tourTime);render();dirty=false}}
- uniforms.clock.value=t*.001;r.clear();r.render(show,screenCam);r.render(waterScene,cam);flakes.material.uniforms.time.value=t*.001;r.render(snowScene,cam);if(photoWanted)takeFrame(canvas);
+ uniforms.clock.value=t*.001;birds.animate(dt);r.clear();r.render(show,screenCam);r.render(waterScene,cam);birds.draw();flakes.material.uniforms.time.value=t*.001;r.render(snowScene,cam);if(photoWanted)takeFrame(canvas);
  if(!tick++)loader.style.opacity=0;
  idle+=dt;if(idle>7.5)hide();requestAnimationFrame(draw)
 }
