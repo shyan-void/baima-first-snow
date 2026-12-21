@@ -1,11 +1,11 @@
 
 
-const $=s=>document.getElementById(s),loader=$('load'),T=THREE,touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+const $=s=>document.getElementById(s),loader=$('load'),T=THREE,touch=gameView.mobile;
 onerror=(e)=>{loader.style.opacity=1;loader.textContent='无法加载场景，请用支持 WebGL 2 的浏览器打开'};
 const V=(...args)=>new T.Vector3(...args),pi=Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=x=>(x=clamp(x,0,1),x*x*(3-2*x));
 let seed=74629;const rand=()=>((seed=seed*16807%2147483647)/2147483647),rnd=(a,b)=>a+rand()*(b-a),pick=arr=>arr[Math.floor(arr.length*rand())];
 const r=new T.WebGLRenderer({powerPreference:"high-performance",alpha:false,antialias:false}),canvas=r.domElement;
-document.body.prepend(canvas);r.autoClear=false;
+gameView.stage.prepend(canvas);r.autoClear=false;
 const scene=new T.Scene,cam=new T.PerspectiveCamera(47,1,.16,608),mirror=cam.clone(),RT=(w,h,opt={})=>new T.WebGLRenderTarget(w,h,opt),wet=RT(512,288,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),color=RT(8,8,{depthTexture:new T.DepthTexture(8,8),samples:r.capabilities.isWebGL2?4:0});
 function tex(n,fn){let c=document.createElement('canvas');c.width=c.height=n;fn(c.getContext('2d'),n);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t}
 const noise=tex(512,(q,n)=>{let data=q.createImageData(n,n);for(let k=0;k<n*n*4;k+=4){data.data[k]=rand()*255;data.data[k+1]=rand()*255;data.data[k+2]=rand()*255;data.data[k+3]=255}q.putImageData(data,0,0)});noise.anisotropy=1;
@@ -1073,10 +1073,8 @@ function reset(){
 }
 visit=id=>{reset();let mask=$('shade');mask.style.transition='none';mask.style.opacity=1;requestAnimationFrame(()=>{mask.style.transition='opacity .57s';mask.style.opacity=0})};
 $('home').onclick=reset;$('mode').onclick=toggle;
-if(!document.fullscreenEnabled)$('fs').style.display='none';
-$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{tips.style.opacity=1;tips.textContent='当前浏览器不支持全屏，请横屏体验'}};
 function resize(){
- let w=innerWidth,h=innerHeight,ratio=Math.min(devicePixelRatio,2,Math.sqrt((touch?1120000:2200000)/(w*h)))*quality;
+ let w=gameView.w,h=gameView.h,ratio=Math.min(devicePixelRatio,2,Math.sqrt((touch?1120000:2200000)/(w*h)))*quality;
  r.setPixelRatio(ratio);r.setSize(w,h);r.getDrawingBufferSize(uniforms.viewSize.value);let sz=uniforms.viewSize.value;
  color.samples=r.capabilities.isWebGL2&&quality>.71?4:0;color.setSize(sz.x,sz.y);still.setSize(sz.x,sz.y);
  wet.setSize(Math.min(850,Math.ceil(sz.x*.62)),Math.min(680,Math.ceil(sz.y*.62)));
@@ -1091,11 +1089,12 @@ function updateLens(){
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(tourOn)return;zoom=clamp(zoom*Math.exp(.001*e.deltaY),.46,1.22);updateLens();hide();dirty=true},{passive:false});
 function joyStop(){joyId=null;mx=mz=0;pad.firstChild.style.transform=''}
 window.addEventListener('blur',()=>{joyStop();lookId=null;key={}});
-window.addEventListener('resize',resize);
+gameView.onResize(resize);
 window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='KeyR')reset();else key[e.code]=1});
 window.addEventListener('keyup',e=>{key[e.code]=0});
 pad.onpointerdown=e=>{if(joyId!==null)return;joyId=e.pointerId;hide();pad.setPointerCapture(joyId);pad.onpointermove(e)};
-pad.onpointermove=e=>{if(e.pointerId!==joyId)return;let rect=pad.getBoundingClientRect(),a=e.clientX-rect.left-rect.width/2,b=e.clientY-rect.top-rect.height/2,d=Math.max(37,Math.hypot(a,b));mx=a/d;mz=b/d;pad.firstChild.style.transform='translate('+37*mx+'px,'+37*mz+'px)'};
+pad.onpointermove=e=>{if(e.pointerId===joyId)[mx,mz]=driveStick(e,pad)};
+pad.onlostpointercapture=e=>{if(e.pointerId===joyId)joyStop()};
 
 function eyeLevel(x,z){
  let inBed=1-smooth((Math.hypot(Math.max(x-bedEnd,0),z-bedCenter)-.87)/.37);
@@ -1198,16 +1197,16 @@ canvas.addEventListener('lostpointercapture',forgetTouch);
 canvas.onpointerdown=e=>{if(tourOn)return;
  if(e.pointerType==='touch'){
  if(contacts.size===2)return;
- contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);
+ contacts.set(e.pointerId,gameView.point(e));canvas.setPointerCapture(e.pointerId);
  if(contacts.size===2){zoomStart=spacing();pinchScale=zoom;return}
  }
- if(lookId!==null)return;lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(lookId)};
+ if(lookId!==null)return;lookId=e.pointerId;({x:lastX,y:lastY}=gameView.point(e));canvas.setPointerCapture(lookId)};
 canvas.onpointermove=e=>{
  if(contacts.has(e.pointerId)){
- contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ contacts.set(e.pointerId,gameView.point(e));
  if(contacts.size===2){zoom=clamp(pinchScale*zoomStart/spacing(),.46,1.22);updateLens();dirty=true;hide();return}
  }
- if(e.pointerId!==lookId)return;let k=(touch?1.66:2.1)*zoom/Math.max(450,innerHeight);yaw-=(e.clientX-lastX)*k;pitch=clamp(pitch-(e.clientY-lastY)*k,-1.46,1.45);lastX=e.clientX;lastY=e.clientY;dirty=true;hide()};
+ if(e.pointerId!==lookId)return;const pt=gameView.point(e);let k=(touch?1.66:2.1)*zoom/Math.max(450,gameView.h);yaw-=(pt.x-lastX)*k;pitch=clamp(pitch-(pt.y-lastY)*k,-1.46,1.45);lastX=pt.x;lastY=pt.y;dirty=true;hide()};
 window.onpointerup=window.onpointercancel=e=>{forgetTouch(e);if(e.pointerId===lookId)lookId=null;if(e.pointerId===joyId)joyStop()};
 
 let quickFrames=0;

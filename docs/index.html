@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 湖岸漫步 4.2</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 湖岸漫步 4.2.1</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;background:#becde1;color:white;font:14px system-ui,"Microsoft Yahei",sans-serif}
@@ -80,11 +80,74 @@ body.mapped header{opacity:0!important}
 @media(max-width:660px){#clean{display:none}#bar{gap:4px}#mapKey,#mode,#place{padding:0 9px}#place svg:first-child,#mode svg{display:none}}
 @media(max-width:540px){#atlas{width:min(63vw,215px);top:calc(5vh + 67px)}#bar{top:calc(2vh + 38px)}header{top:2vh}#places{top:calc(2vh + 84px);max-height:calc(90dvh - 75px)}#extras #takeOver{order:5}#extras #tour{order:4}}
 @media(max-height:340px) and (orientation:landscape){#joy{left:5vw;bottom:5vh;width:97px;height:97px}#atlas{width:156px}}
+/* 浏览器原生转屏时使用正常布局。锁定竖屏时只转动游戏，不改手机设置。 */
+html,body{width:100%;height:100%;overscroll-behavior:none}
+#stage{position:fixed;overflow:hidden;transform-origin:0 0;transform:translateZ(0);isolation:isolate}
+#stage.turned{transform:rotate(90deg);--lt:env(safe-area-inset-top,0px);--rt:env(safe-area-inset-bottom,0px);--up:env(safe-area-inset-right,0px);--dn:env(safe-area-inset-left,0px)}
+#stage.touch #joy{display:block}
+body.touring:not(.clean) #stage.touch #bar{opacity:1!important;pointer-events:none}
+body.touring #stage.touch #bar>button:not(#turn){display:none}
+body.touring:not(.clean) #stage.touch #turn:not([hidden]){pointer-events:auto}
+#fs[hidden],#turn[hidden]{display:none}
+#turn{background:#f1f7ffed;color:#142d43;gap:5px;font-weight:600;white-space:nowrap;padding:0 11px}
+#turn svg{width:18px;height:18px}
+#turn[aria-pressed=true] svg{transform:rotate(-90deg)}
+#stage.narrow header{left:max(4%,env(safe-area-inset-left));top:max(2%,env(safe-area-inset-top))}
+#stage.narrow header small{display:none}
+#stage.narrow #bar{top:calc(max(2%,env(safe-area-inset-top)) + 48px);gap:5px;max-width:96%;right:3%}
+#stage.narrow #bar button{padding:0 9px;height:38px;font-size:12px}
+#stage.narrow #bar #home{width:36px;padding:0}
+#stage.narrow #bar #turn{padding:0 10px;font-size:13px}
+#stage.narrow #places,#stage.narrow #atlas,#stage.narrow #heightPanel{top:calc(max(2%,env(safe-area-inset-top)) + 94px)}
+#stage.narrow #places{max-height:calc(95% - 95px - env(safe-area-inset-top));width:180px;display:block}
+#stage.narrow #places[hidden]{display:none}
+#stage.narrow #atlas{width:min(55%,205px)}
+@media(max-width:360px){
+ #stage.narrow #bar{gap:3px}
+ #stage.narrow #bar button{padding:0 6px;font-size:11px}
+ #stage.narrow #bar #turn{padding:0 8px}
+}
+#stage.turned header,#stage.turned #atlas{left:max(3.6%,var(--lt));top:max(5%,var(--up))}
+#stage.turned header strong{font-size:21px;letter-spacing:3px}
+#stage.turned header small{display:block;font-size:10px;letter-spacing:1px}
+#stage.turned #bar{right:max(3%,var(--rt));top:max(5%,var(--up));gap:5px}
+#stage.turned #bar button{font-size:12px;height:36px}
+#stage.turned #turn{padding:0 11px}
+#stage.turned #home{width:36px;padding:0}
+#stage.turned #heightPanel{top:calc(max(5%,var(--up)) + 46px);right:max(3%,var(--rt))}
+#stage.turned #places:not([hidden]){display:grid;grid-template-columns:1fr 1fr;width:min(312px,70%);right:max(3%,var(--rt));top:calc(max(5%,var(--up)) + 43px);max-height:calc(93% - 46px);touch-action:pan-y}
+#stage.turned #places button{height:clamp(29px,10vw,39px);font-size:12px;padding:0 9px;gap:8px}
+#stage.turned #joy{left:max(6%,var(--lt));bottom:max(8%,var(--dn))}
+#stage.turned #atlas{width:clamp(145px,47vw,219px);border-radius:15px}
+#stage.turned #atlas button{height:24px;font-size:11px;padding:0 6px}
+#stage.turned #extras{right:max(3%,var(--rt));bottom:max(5.5%,var(--dn));max-width:none;gap:5px}
+#stage.turned #extras button{height:36px;font-size:12px;padding:0 11px;order:initial}
+#stage.turned #extras #speaker,#stage.turned #extras #hold{padding:0;width:36px}
+#stage.turned #snap span{display:inline}
+#stage.turned footer{height:auto;max-width:47%;text-align:center;bottom:calc(5.5% + 45px);left:50%;white-space:normal;font-size:11px;padding:6px 12px}
+#stage.turned #notify{top:38%;bottom:auto;max-width:92%;white-space:normal;text-align:center}
+#stage.turned #album{gap:8px;grid-template-rows:minmax(0,1fr) auto}
+#stage.turned #album img{height:100%;width:100%;object-fit:contain;max-width:100%;max-height:100%}
+#stage.short #joy{width:clamp(76px,29vmin,98px);height:clamp(76px,29vmin,98px);bottom:4%}
+#stage.short #joy i{inset:28%}
+#stage.short #atlas{width:clamp(124px,44vmin,151px)}
+#stage.short #places button{height:30px}
+#stage.compact.turned header small{display:none}
+#stage.compact.turned header strong{font-size:16px;letter-spacing:1px}
+#stage.compact.turned #bar{gap:4px}
+#stage.compact.turned #bar button{font-size:11px}
+#stage.compact.turned #turn svg{display:none}
+#stage.compact.turned #extras #snap span{display:none}
+#stage.touch:not(.narrow) #bar{right:max(3%,var(--rt,env(safe-area-inset-right)))}
+#stage.touch:not(.narrow) #places{overscroll-behavior:contain}
+#stage.touch:not(.narrow) #extras{bottom:max(4%,var(--dn,env(safe-area-inset-bottom)))}
+#stage.touch:not(.narrow) #heightSlide{touch-action:none}
 </style></head><body>
+<main id="stage">
 <header><strong>白马 · 初雪</strong><small>南京林业大学　白马校区</small></header>
 <label id="heightPanel" hidden><span>飞行高度</span><input id="heightSlide" aria-label="飞行高度" type="range" min="5" max="68" step="0.2" value="54.4"></label><div id="shade"></div><div id="bar">
 <button id="place" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19 10c0 4-7 11-7 11S5 14 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><b>湖畔</b><svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
-<button id="mapKey" hidden aria-label="湖区地图" title="湖区地图（G）" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>地图</button><button id="mode"><svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg><span>到地面</span></button><button id="home" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="clean" title="隐藏界面（H）" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="fs" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+<button id="mapKey" hidden aria-label="湖区地图" title="湖区地图（G）" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>地图</button><button id="mode"><svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg><span>到地面</span></button><button id="home" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="clean" title="隐藏界面（H）" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="turn" type="button" hidden aria-pressed="false" aria-label="切换横屏"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M5 11v2M9 3h5l-2-2M15 21h-5l2 2"/></svg><span>横屏</span></button><button id="fs" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
 
 <button id="exitClean" aria-label="恢复界面"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
 <div id="places" hidden><button data-id="5"><em>01</em>大湖弯道</button><button data-id="6"><em>02</em>限速牌旁</button><button data-id="7"><em>03</em>湖岸救生圈</button><button data-id="8"><em>04</em>白马东门</button><button data-id="11"><em>05</em>临水望湖</button><button data-id="9"><em>06</em>水杉大道</button><button data-id="10"><em>07</em>大湖航拍</button><button data-id="0"><em>08</em>湖畔初雪</button><button data-id="1"><em>09</em>雪地足迹</button><button data-id="2"><em>10</em>我爱南林</button><button data-id="3"><em>11</em>湖面倒影</button><button data-id="4"><em>12</em>楼间连廊</button></div>
@@ -121,6 +184,7 @@ body.mapped header{opacity:0!important}
 <img alt="当前场景的照片" id="imageView">
 <nav><button id="backShot">返回场景</button><span id="shotHelp"></span><a id="saveShot" download="白马初雪.png">保存照片</a></nav></section>
 <div id="joy"><i></i></div><footer id="tips"></footer><div id="load">正在加载白马雪景</div>
+</main>
 <script>/*!
 The MIT License
 
@@ -163,6 +227,81 @@ function announce(note){
  const el=ui('notify');el.textContent=note;el.hidden=false;clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>el.hidden=true,2150)
 }
+// 将画布、界面和触控统一到同一个坐标系。系统锁定竖屏时，游戏本身仍能横向显示。
+const gameView=(()=>{
+ const stage=ui('stage'),turn=ui('turn'),fs=ui('fs'),vv=window.visualViewport;
+ const mobile=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+ const key='baima-landscape';
+ let manual=false,refresh=null,queued=0;
+ try{manual=mobile&&sessionStorage.getItem(key)==='yes'}catch{}
+ function remember(on){
+   manual=on;
+   try{if(on)sessionStorage.setItem(key,'yes');else sessionStorage.removeItem(key)}catch{}
+ }
+ const view={
+   stage,mobile,w:0,h:0,turned:false,
+   // 旋转后的屏幕位移 (dx,dy) 对应游戏里的 (dy,-dx)。
+   axes(x,y){return view.turned?{x:y,y:-x}:{x,y}},
+   point(e){return view.axes(e.clientX,e.clientY)},
+   onResize(callback){refresh=callback}
+ };
+ function fit(){
+   queued=0;
+   const screenW=Math.round(vv?.width||innerWidth),screenH=Math.round(vv?.height||innerHeight);
+   if(!screenW||!screenH)return;
+   if(screenW>screenH&&manual)remember(false);
+   const turned=manual&&screenW<screenH;
+   const w=turned?screenH:screenW,h=turned?screenW:screenH;
+   stage.style.left=(Math.round(vv?.offsetLeft||0)+(turned?screenW:0))+'px';
+   stage.style.top=Math.round(vv?.offsetTop||0)+'px';
+   if(w===view.w&&h===view.h&&turned===view.turned)return;
+   Object.assign(view,{w,h,turned});
+   stage.style.width=w+'px';stage.style.height=h+'px';
+   stage.classList.toggle('turned',turned);
+   stage.classList.toggle('narrow',h>=w&&w<=(mobile?900:540));
+   stage.classList.toggle('short',h<=340);
+   stage.classList.toggle('compact',w<=700);
+   turn.hidden=!mobile||screenW>=screenH;
+   turn.lastElementChild.textContent=turned?'竖屏':'横屏';
+   turn.setAttribute('aria-label',turned?'恢复竖屏':'切换横屏');
+   turn.setAttribute('aria-pressed',String(turned));
+   if(refresh){window.dispatchEvent(new Event('blur'));refresh()}
+ }
+ function schedule(){if(!queued)queued=requestAnimationFrame(fit)}
+ turn.onclick=()=>{
+   menuOpen(false);
+   remember(!view.turned);fit();
+   if(view.turned)announce('手机顶部朝左，横过来玩');
+   else ui('notify').hidden=true
+ };
+ fs.hidden=!document.fullscreenEnabled;
+ fs.onclick=async()=>{
+   try{
+     if(document.fullscreenElement)await document.exitFullscreen();
+     else await document.documentElement.requestFullscreen()
+   }catch{announce('此浏览器无法全屏，仍可横屏游玩')}
+   schedule()
+ };
+ function settle(){schedule();setTimeout(schedule,250)}
+ addEventListener('resize',schedule);
+ addEventListener('orientationchange',settle);
+ addEventListener('pageshow',settle);
+ document.addEventListener('fullscreenchange',settle);
+ vv?.addEventListener('resize',schedule);
+ vv?.addEventListener('scroll',schedule);
+ stage.classList.toggle('touch',mobile);
+ fit();
+ return view
+})();
+function driveStick(e,pad){
+ const r=pad.getBoundingClientRect();
+ const v=gameView.axes(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
+ const reach=Math.min(37,r.width*.33),d=Math.max(reach,Math.hypot(v.x,v.y));
+ const x=v.x/d,z=v.y/d;
+ pad.firstChild.style.transform='translate('+reach*x+'px,'+reach*z+'px)';
+ return [x,z]
+}
+
 let audioCtx,master,gust,wash,noiseClip,onSound=false,distanceSince=0,beatSide=1;
 function soundEngine(){
  const c=new (window.AudioContext||window.webkitAudioContext)();audioCtx=c;
@@ -302,12 +441,12 @@ addEventListener('keydown',e=>{if(e.code==='KeyH')clearView();if(e.code==='Escap
 updatePlace(current);
 if(isEast){
 
-const $=s=>document.getElementById(s),loader=$('load'),T=THREE,touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+const $=s=>document.getElementById(s),loader=$('load'),T=THREE,touch=gameView.mobile;
 onerror=(e)=>{loader.style.opacity=1;loader.textContent='无法加载场景，请用支持 WebGL 2 的浏览器打开'};
 const V=(...args)=>new T.Vector3(...args),pi=Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=x=>(x=clamp(x,0,1),x*x*(3-2*x));
 let seed=74629;const rand=()=>((seed=seed*16807%2147483647)/2147483647),rnd=(a,b)=>a+rand()*(b-a),pick=arr=>arr[Math.floor(arr.length*rand())];
 const r=new T.WebGLRenderer({powerPreference:"high-performance",alpha:false,antialias:false}),canvas=r.domElement;
-document.body.prepend(canvas);r.autoClear=false;
+gameView.stage.prepend(canvas);r.autoClear=false;
 const scene=new T.Scene,cam=new T.PerspectiveCamera(47,1,.16,608),mirror=cam.clone(),RT=(w,h,opt={})=>new T.WebGLRenderTarget(w,h,opt),wet=RT(512,288,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),color=RT(8,8,{depthTexture:new T.DepthTexture(8,8),samples:r.capabilities.isWebGL2?4:0});
 function tex(n,fn){let c=document.createElement('canvas');c.width=c.height=n;fn(c.getContext('2d'),n);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t}
 const noise=tex(512,(q,n)=>{let data=q.createImageData(n,n);for(let k=0;k<n*n*4;k+=4){data.data[k]=rand()*255;data.data[k+1]=rand()*255;data.data[k+2]=rand()*255;data.data[k+3]=255}q.putImageData(data,0,0)});noise.anisotropy=1;
@@ -1375,10 +1514,8 @@ function reset(){
 }
 visit=id=>{reset();let mask=$('shade');mask.style.transition='none';mask.style.opacity=1;requestAnimationFrame(()=>{mask.style.transition='opacity .57s';mask.style.opacity=0})};
 $('home').onclick=reset;$('mode').onclick=toggle;
-if(!document.fullscreenEnabled)$('fs').style.display='none';
-$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{tips.style.opacity=1;tips.textContent='当前浏览器不支持全屏，请横屏体验'}};
 function resize(){
- let w=innerWidth,h=innerHeight,ratio=Math.min(devicePixelRatio,2,Math.sqrt((touch?1120000:2200000)/(w*h)))*quality;
+ let w=gameView.w,h=gameView.h,ratio=Math.min(devicePixelRatio,2,Math.sqrt((touch?1120000:2200000)/(w*h)))*quality;
  r.setPixelRatio(ratio);r.setSize(w,h);r.getDrawingBufferSize(uniforms.viewSize.value);let sz=uniforms.viewSize.value;
  color.samples=r.capabilities.isWebGL2&&quality>.71?4:0;color.setSize(sz.x,sz.y);still.setSize(sz.x,sz.y);
  wet.setSize(Math.min(850,Math.ceil(sz.x*.62)),Math.min(680,Math.ceil(sz.y*.62)));
@@ -1393,11 +1530,12 @@ function updateLens(){
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(tourOn)return;zoom=clamp(zoom*Math.exp(.001*e.deltaY),.46,1.22);updateLens();hide();dirty=true},{passive:false});
 function joyStop(){joyId=null;mx=mz=0;pad.firstChild.style.transform=''}
 window.addEventListener('blur',()=>{joyStop();lookId=null;key={}});
-window.addEventListener('resize',resize);
+gameView.onResize(resize);
 window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='KeyR')reset();else key[e.code]=1});
 window.addEventListener('keyup',e=>{key[e.code]=0});
 pad.onpointerdown=e=>{if(joyId!==null)return;joyId=e.pointerId;hide();pad.setPointerCapture(joyId);pad.onpointermove(e)};
-pad.onpointermove=e=>{if(e.pointerId!==joyId)return;let rect=pad.getBoundingClientRect(),a=e.clientX-rect.left-rect.width/2,b=e.clientY-rect.top-rect.height/2,d=Math.max(37,Math.hypot(a,b));mx=a/d;mz=b/d;pad.firstChild.style.transform='translate('+37*mx+'px,'+37*mz+'px)'};
+pad.onpointermove=e=>{if(e.pointerId===joyId)[mx,mz]=driveStick(e,pad)};
+pad.onlostpointercapture=e=>{if(e.pointerId===joyId)joyStop()};
 
 function eyeLevel(x,z){
  let inBed=1-smooth((Math.hypot(Math.max(x-bedEnd,0),z-bedCenter)-.87)/.37);
@@ -1500,16 +1638,16 @@ canvas.addEventListener('lostpointercapture',forgetTouch);
 canvas.onpointerdown=e=>{if(tourOn)return;
  if(e.pointerType==='touch'){
  if(contacts.size===2)return;
- contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);
+ contacts.set(e.pointerId,gameView.point(e));canvas.setPointerCapture(e.pointerId);
  if(contacts.size===2){zoomStart=spacing();pinchScale=zoom;return}
  }
- if(lookId!==null)return;lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(lookId)};
+ if(lookId!==null)return;lookId=e.pointerId;({x:lastX,y:lastY}=gameView.point(e));canvas.setPointerCapture(lookId)};
 canvas.onpointermove=e=>{
  if(contacts.has(e.pointerId)){
- contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ contacts.set(e.pointerId,gameView.point(e));
  if(contacts.size===2){zoom=clamp(pinchScale*zoomStart/spacing(),.46,1.22);updateLens();dirty=true;hide();return}
  }
- if(e.pointerId!==lookId)return;let k=(touch?1.66:2.1)*zoom/Math.max(450,innerHeight);yaw-=(e.clientX-lastX)*k;pitch=clamp(pitch-(e.clientY-lastY)*k,-1.46,1.45);lastX=e.clientX;lastY=e.clientY;dirty=true;hide()};
+ if(e.pointerId!==lookId)return;const pt=gameView.point(e);let k=(touch?1.66:2.1)*zoom/Math.max(450,gameView.h);yaw-=(pt.x-lastX)*k;pitch=clamp(pitch-(pt.y-lastY)*k,-1.46,1.45);lastX=pt.x;lastY=pt.y;dirty=true;hide()};
 window.onpointerup=window.onpointercancel=e=>{forgetTouch(e);if(e.pointerId===lookId)lookId=null;if(e.pointerId===joyId)joyStop()};
 
 let quickFrames=0;
@@ -1569,12 +1707,12 @@ if(photoWanted){if(quality!==1){quality=1;resize();if(tourOn)routeView(tourTime)
 updatePlace(current);
 reset();resize();requestAnimationFrame(draw);
 }else if(isRoad){
-const $=s=>document.getElementById(s),loader=$('load'),T=THREE,touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+const $=s=>document.getElementById(s),loader=$('load'),T=THREE,touch=gameView.mobile;
 onerror=(e)=>{loader.style.opacity=1;loader.textContent='无法加载场景，请用支持 WebGL 2 的浏览器打开'};
 const V=(...args)=>new T.Vector3(...args),pi=Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=x=>(x=clamp(x,0,1),x*x*(3-2*x));
 let seed=74629;const rand=()=>((seed=seed*16807%2147483647)/2147483647),rnd=(a,b)=>a+rand()*(b-a),pick=arr=>arr[Math.floor(arr.length*rand())];
 const r=new T.WebGLRenderer({powerPreference:"high-performance",alpha:false,antialias:false}),canvas=r.domElement;
-document.body.prepend(canvas);r.autoClear=false;
+gameView.stage.prepend(canvas);r.autoClear=false;
 const scene=new T.Scene,cam=new T.PerspectiveCamera(47,1,.16,325),mirror=cam.clone(),RT=(w,h,opt={})=>new T.WebGLRenderTarget(w,h,opt),wet=RT(512,288,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),color=RT(8,8,{depthTexture:new T.DepthTexture(8,8),samples:r.capabilities.isWebGL2?4:0});
 function tex(n,fn){let c=document.createElement('canvas');c.width=c.height=n;fn(c.getContext('2d'),n);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t}
 const noise=tex(512,(q,n)=>{let data=q.createImageData(n,n);for(let k=0;k<n*n*4;k+=4){data.data[k]=rand()*255;data.data[k+1]=rand()*255;data.data[k+2]=rand()*255;data.data[k+3]=255}q.putImageData(data,0,0)});noise.anisotropy=1;
@@ -2132,10 +2270,8 @@ function modeLabel(){$('mode').lastChild.textContent=aerial?'到地面':'看航�
 function toggle(){aerial=!aerial;modeLabel();hide();dirty=true}
 function reset(){cam.position.set(.28,13.45,55.1);alt=1;aerial=true;modeLabel();yaw=-.012;pitch=-.133;travel=0;dirty=true;header.style.opacity=1;tips.style.opacity=1;idle=0}
 $('home').onclick=reset;$('mode').onclick=toggle;
-if(!document.fullscreenEnabled)$('fs').style.display='none';
-$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{tips.style.opacity=1;tips.textContent='当前浏览器不支持全屏，请横屏体验'}};
 function resize(){
- let w=innerWidth,h=innerHeight,ratio=Math.min(devicePixelRatio,2,Math.sqrt((touch?1300000:2390000)/(w*h)))*quality;
+ let w=gameView.w,h=gameView.h,ratio=Math.min(devicePixelRatio,2,Math.sqrt((touch?1300000:2390000)/(w*h)))*quality;
  r.setPixelRatio(ratio);r.setSize(w,h);r.getDrawingBufferSize(uniforms.viewSize.value);let sz=uniforms.viewSize.value;
  color.samples=r.capabilities.isWebGL2&&quality>.71?4:0;color.setSize(sz.x,sz.y);still.setSize(sz.x,sz.y);
  wet.setSize(Math.min(850,Math.ceil(sz.x*.62)),Math.min(680,Math.ceil(sz.y*.62)));
@@ -2147,13 +2283,14 @@ function updateLens(){
 }
 function joyStop(){joyId=null;mx=mz=0;pad.firstChild.style.transform=''}
 window.addEventListener('blur',()=>{joyStop();lookId=null;key={}});
-window.addEventListener('resize',resize);
+gameView.onResize(resize);
 window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='KeyR')reset();else key[e.code]=1});
 window.addEventListener('keyup',e=>{key[e.code]=0});
 pad.onpointerdown=e=>{if(joyId!==null)return;joyId=e.pointerId;pad.setPointerCapture(joyId);pad.onpointermove(e)};
-pad.onpointermove=e=>{if(e.pointerId!==joyId)return;let rect=pad.getBoundingClientRect(),a=e.clientX-rect.left-rect.width/2,b=e.clientY-rect.top-rect.height/2,d=Math.max(37,Math.hypot(a,b));mx=a/d;mz=b/d;pad.firstChild.style.transform='translate('+37*mx+'px,'+37*mz+'px)'};
-canvas.onpointerdown=e=>{if(tourOn)return;if(lookId!==null)return;lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(lookId)};
-canvas.onpointermove=e=>{if(e.pointerId!==lookId)return;let k=(touch?1.66:2.1)/Math.max(450,innerHeight);yaw-=(e.clientX-lastX)*k;pitch=clamp(pitch-(e.clientY-lastY)*k,-1.46,1.45);lastX=e.clientX;lastY=e.clientY;dirty=true;hide()};
+pad.onpointermove=e=>{if(e.pointerId===joyId)[mx,mz]=driveStick(e,pad)};
+pad.onlostpointercapture=e=>{if(e.pointerId===joyId)joyStop()};
+canvas.onpointerdown=e=>{if(tourOn)return;if(lookId!==null)return;lookId=e.pointerId;({x:lastX,y:lastY}=gameView.point(e));canvas.setPointerCapture(lookId)};
+canvas.onpointermove=e=>{if(e.pointerId!==lookId)return;const pt=gameView.point(e);let k=(touch?1.66:2.1)/Math.max(450,gameView.h);yaw-=(pt.x-lastX)*k;pitch=clamp(pitch-(pt.y-lastY)*k,-1.46,1.45);lastX=pt.x;lastY=pt.y;dirty=true;hide()};
 window.onpointerup=window.onpointercancel=e=>{if(e.pointerId===lookId)lookId=null;if(e.pointerId===joyId)joyStop()};
 function free(x,z){
  if(x< -12.22||x>14.23||z< -46||z>73)return false;
@@ -2199,12 +2336,12 @@ visit=reset;
 
 }else{
 
-const $=s=>document.getElementById(s),loader=$('load'),T=THREE,touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+const $=s=>document.getElementById(s),loader=$('load'),T=THREE,touch=gameView.mobile;
 onerror=(e)=>{loader.style.opacity=1;loader.textContent='无法加载场景，请用支持 WebGL 2 的浏览器打开'};
 const V=(...args)=>new T.Vector3(...args),pi=Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=x=>(x=clamp(x,0,1),x*x*(3-2*x));
 let seed=74629;const rand=()=>((seed=seed*16807%2147483647)/2147483647),rnd=(a,b)=>a+rand()*(b-a),pick=arr=>arr[Math.floor(arr.length*rand())];
 const r=new T.WebGLRenderer({powerPreference:"high-performance",alpha:false,antialias:false}),canvas=r.domElement;
-document.body.prepend(canvas);r.autoClear=false;
+gameView.stage.prepend(canvas);r.autoClear=false;
 const scene=new T.Scene,cam=new T.PerspectiveCamera(47,1,.16,325),mirror=cam.clone(),RT=(w,h,opt={})=>new T.WebGLRenderTarget(w,h,opt),wet=RT(512,288,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),color=RT(8,8,{depthTexture:new T.DepthTexture(8,8),samples:r.capabilities.isWebGL2?4:0});
 function tex(n,fn){let c=document.createElement('canvas');c.width=c.height=n;fn(c.getContext('2d'),n);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t}
 const noise=tex(512,(q,n)=>{let data=q.createImageData(n,n);for(let k=0;k<n*n*4;k+=4){data.data[k]=rand()*255;data.data[k+1]=rand()*255;data.data[k+2]=rand()*255;data.data[k+3]=255}q.putImageData(data,0,0)});noise.anisotropy=1;
@@ -3025,10 +3162,8 @@ function reset(){
 }
 visit=id=>{reset();let mask=$('shade');mask.style.transition='none';mask.style.opacity=1;requestAnimationFrame(()=>{mask.style.transition='opacity .57s';mask.style.opacity=0})};
 $('home').onclick=reset;$('mode').onclick=toggle;
-if(!document.fullscreenEnabled)$('fs').style.display='none';
-$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{tips.style.opacity=1;tips.textContent='当前浏览器不支持全屏，请横屏体验'}};
 function resize(){
- let w=innerWidth,h=innerHeight,ratio=Math.min(devicePixelRatio,2,Math.sqrt((touch?1220000:2200000)/(w*h)))*quality;
+ let w=gameView.w,h=gameView.h,ratio=Math.min(devicePixelRatio,2,Math.sqrt((touch?1220000:2200000)/(w*h)))*quality;
  r.setPixelRatio(ratio);r.setSize(w,h);r.getDrawingBufferSize(uniforms.viewSize.value);let sz=uniforms.viewSize.value;
  color.samples=r.capabilities.isWebGL2&&quality>.71?4:0;color.setSize(sz.x,sz.y);still.setSize(sz.x,sz.y);
  wet.setSize(Math.min(850,Math.ceil(sz.x*.62)),Math.min(680,Math.ceil(sz.y*.62)));
@@ -3043,11 +3178,12 @@ function updateLens(){
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(tourOn)return;zoom=clamp(zoom*Math.exp(.001*e.deltaY),.46,1.22);updateLens();hide();dirty=true},{passive:false});
 function joyStop(){joyId=null;mx=mz=0;pad.firstChild.style.transform=''}
 window.addEventListener('blur',()=>{joyStop();lookId=null;key={}});
-window.addEventListener('resize',resize);
+gameView.onResize(resize);
 window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='KeyR')reset();else key[e.code]=1});
 window.addEventListener('keyup',e=>{key[e.code]=0});
 pad.onpointerdown=e=>{if(joyId!==null)return;joyId=e.pointerId;hide();pad.setPointerCapture(joyId);pad.onpointermove(e)};
-pad.onpointermove=e=>{if(e.pointerId!==joyId)return;let rect=pad.getBoundingClientRect(),a=e.clientX-rect.left-rect.width/2,b=e.clientY-rect.top-rect.height/2,d=Math.max(37,Math.hypot(a,b));mx=a/d;mz=b/d;pad.firstChild.style.transform='translate('+37*mx+'px,'+37*mz+'px)'};
+pad.onpointermove=e=>{if(e.pointerId===joyId)[mx,mz]=driveStick(e,pad)};
+pad.onlostpointercapture=e=>{if(e.pointerId===joyId)joyStop()};
 
 // 一条约 46 秒的镜头轨迹，沿雪地上空缓升并在湖岸停稳
 const route=[
@@ -3108,16 +3244,16 @@ canvas.addEventListener('lostpointercapture',forgetTouch);
 canvas.onpointerdown=e=>{if(tourOn)return;
  if(e.pointerType==='touch'){
  if(contacts.size===2)return;
- contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);
+ contacts.set(e.pointerId,gameView.point(e));canvas.setPointerCapture(e.pointerId);
  if(contacts.size===2){zoomStart=spacing();pinchScale=zoom;return}
  }
- if(lookId!==null)return;lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(lookId)};
+ if(lookId!==null)return;lookId=e.pointerId;({x:lastX,y:lastY}=gameView.point(e));canvas.setPointerCapture(lookId)};
 canvas.onpointermove=e=>{
  if(contacts.has(e.pointerId)){
- contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ contacts.set(e.pointerId,gameView.point(e));
  if(contacts.size===2){zoom=clamp(pinchScale*zoomStart/spacing(),.46,1.22);updateLens();dirty=true;hide();return}
  }
- if(e.pointerId!==lookId)return;let k=(touch?1.66:2.1)*zoom/Math.max(450,innerHeight);yaw-=(e.clientX-lastX)*k;pitch=clamp(pitch-(e.clientY-lastY)*k,-1.46,1.45);lastX=e.clientX;lastY=e.clientY;dirty=true;hide()};
+ if(e.pointerId!==lookId)return;const pt=gameView.point(e);let k=(touch?1.66:2.1)*zoom/Math.max(450,gameView.h);yaw-=(pt.x-lastX)*k;pitch=clamp(pitch-(pt.y-lastY)*k,-1.46,1.45);lastX=pt.x;lastY=pt.y;dirty=true;hide()};
 window.onpointerup=window.onpointercancel=e=>{forgetTouch(e);if(e.pointerId===lookId)lookId=null;if(e.pointerId===joyId)joyStop()};
 
 let quickFrames=0;
