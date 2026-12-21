@@ -553,14 +553,14 @@ function render(){
  r.setRenderTarget(still);r.clear();r.render(post,screenCam);r.setRenderTarget(null)
 }
 
-let aerial=true,alt=1,yaw=0,pitch=-.133,dirty=true,key={},mx=0,mz=0,joyId=null,lookId=null,lastX,lastY,travel=0,tick=0,previous=0,idle=0,slow=0,quality=1,steady=0,hadMotion=false,moveQuality=1;
+let aerial=true,alt=1,yaw=0,pitch=-.133,dirty=true,key={},mx=0,mz=0,joyId=null,lookId=null,lastX,lastY,tick=0,previous=0,idle=0,slow=0,quality=1,steady=0,hadMotion=false,moveQuality=1;
 const pad=$('joy'),tips=$('tips'),header=document.querySelector('header');
 if(touch)pad.style.display='block';
-tips.textContent=touch?'左手摇杆移动　右手滑动转头':'W A S D 移动　·　拖动转头　·　空格切换高度';
+tips.textContent=touch?'左手摇杆移动　右手滑动转头':'W A S D 移动　·　拖动转头　·　空格跳跃　·　F 飞行';
 function hide(){tips.style.opacity=0;header.style.opacity=0}
-function modeLabel(){$('mode').lastChild.textContent=aerial?'到地面':'看航拍'}
+function modeLabel(){walker.reset(!aerial);$('mode').lastChild.textContent=aerial?'到地面':'看航拍'}
 function toggle(){aerial=!aerial;modeLabel();hide();dirty=true}
-function reset(){cam.position.set(.28,13.45,55.1);alt=1;aerial=true;modeLabel();yaw=-.012;pitch=-.133;travel=0;dirty=true;header.style.opacity=1;tips.style.opacity=1;idle=0}
+function reset(){joyStop();key={};lookId=null;cam.position.set(.28,13.45,55.1);alt=1;aerial=true;modeLabel();yaw=-.012;pitch=-.133;dirty=true;header.style.opacity=1;tips.style.opacity=1;idle=0}
 $('home').onclick=reset;$('mode').onclick=toggle;
 function resize(){
  let w=gameView.w,h=gameView.h,ratio=Math.min(devicePixelRatio,2,Math.sqrt((touch?1300000:2390000)/(w*h)))*quality;
@@ -571,13 +571,16 @@ function resize(){
 }
 function updateLens(){
  let vf=cam.aspect<1?78:63,high=cam.aspect<1?66:Math.min(63,2*Math.atan(.736/cam.aspect)*180/pi);
- cam.fov=vf+(high-vf)*smooth(alt);cam.updateProjectionMatrix();let f=Math.tan(cam.fov*pi/360);postUniforms.proj.value.set(f*cam.aspect,f);
+ cam.fov=vf+(high-vf)*smooth(alt)+walker.widening;cam.updateProjectionMatrix();let f=Math.tan(cam.fov*pi/360);postUniforms.proj.value.set(f*cam.aspect,f);
 }
-function joyStop(){joyId=null;mx=mz=0;pad.firstChild.style.transform=''}
+function joyStop(){walker.stick(0);joyId=null;mx=mz=0;pad.firstChild.style.transform=''}
 window.addEventListener('blur',()=>{joyStop();lookId=null;key={}});
 gameView.onResize(resize);
-window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='KeyR')reset();else key[e.code]=1});
-window.addEventListener('keyup',e=>{key[e.code]=0});
+window.addEventListener('keydown',e=>{
+ if(walker.press(e))return;
+ if(e.code==='KeyF'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='KeyR')reset();else key[e.code]=1
+});
+window.addEventListener('keyup',e=>{walker.release(e);key[e.code]=0});
 pad.onpointerdown=e=>{if(joyId!==null)return;joyId=e.pointerId;pad.setPointerCapture(joyId);pad.onpointermove(e)};
 pad.onpointermove=e=>{if(e.pointerId===joyId)[mx,mz]=driveStick(e,pad)};
 pad.onlostpointercapture=e=>{if(e.pointerId===joyId)joyStop()};
@@ -595,18 +598,21 @@ function draw(t){
  let bx=cam.position.x,bz=cam.position.z;
  let delta=(t-previous)/1000,dt=Math.min(.117,delta);previous=t;
  let x=mx+Number(!!(key.KeyD||key.ArrowRight))-Number(!!(key.KeyA||key.ArrowLeft)),z=mz+Number(!!(key.KeyS||key.ArrowDown))-Number(!!(key.KeyW||key.ArrowUp)),len=Math.hypot(x,z),p=cam.position;
+ const strideSpeed=walker.speed(key,len>.055,alt===0&&!aerial&&!tourOn);
  if(len>.05&&alt===(aerial?1:0)){
- let speed=dt*(3.43+alt*2.4)*(key.ShiftLeft?1.6:1)/Math.max(1,len),xx=p.x+speed*(Math.cos(yaw)*x+Math.sin(yaw)*z),zz=p.z+speed*(Math.cos(yaw)*z-Math.sin(yaw)*x);
- if(free(xx,p.z))p.x=xx;if(free(p.x,zz))p.z=zz;travel+=speed*len*2.76;dirty=true;hide()
+ let speed=dt*(aerial?5.83*((key.ShiftLeft||key.ShiftRight)?1.6:1):strideSpeed)/Math.max(1,len),xx=p.x+speed*(Math.cos(yaw)*x+Math.sin(yaw)*z),zz=p.z+speed*(Math.cos(yaw)*z-Math.sin(yaw)*x);
+ if(free(xx,p.z))p.x=xx;if(free(p.x,zz))p.z=zz;dirty=true;hide()
  }
  let dest=aerial?1:0;
  if(dest!==alt){let step=clamp(dest-alt,-dt*.78,dt*.78);
  if(Math.abs(p.z)<3.7){step=0;p.z+=(p.z<0?-1:1)*Math.min(3.7-Math.abs(p.z),dt*13)}
  pitch-=step*.159;alt=clamp(alt+step,0,1);pitch=clamp(pitch,-1.48,1.48);updateLens();dirty=true}
- let eye=1.62+bank(p.x,p.z)+.016*Math.sin(travel);
+ const stride=walker.frame(dt,p.x-bx,p.z-bz,Math.abs(p.x)>3.36&&!(p.x>=8.8&&p.x<=12.28),alt===0&&!aerial);
+ if(stride.lens)updateLens();if(stride.changed)dirty=true;
+ let eye=1.62+bank(p.x,p.z)+stride.lift;
  p.y=eye+(13.45-eye)*smooth(alt);
  cam.rotation.set(pitch,yaw,0,'YXZ');
-if(onSound)soundFrame(p.x,p.z,p.y,alt===0?Math.hypot(bx-p.x,bz-p.z):0,95,Math.abs(p.x)>3.36&&!(p.x>=8.8&&p.x<=12.28));
+if(onSound)soundFrame(p.y,95);
 if(photoWanted){if(quality!==1){quality=1;resize();if(tourOn)routeView(tourTime)}dirty=true;hadMotion=false}
  if(dirty){
  if(hadMotion&&delta>.039&&tick>3){slow++;if(slow>=3){moveQuality=Math.max(.585,moveQuality*(delta>.09?.67:.85));slow=0}}else slow=Math.max(0,slow-1);

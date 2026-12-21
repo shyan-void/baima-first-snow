@@ -7,6 +7,8 @@
 !/src/
 /src/*
 !/src/page.html
+!/src/explore.js
+!/src/footsteps.mp3
 !/src/east.js
 !/src/road.js
 !/src/lake.js

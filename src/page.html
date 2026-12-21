@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 湖岸漫步 4.2.1</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 雪中自由探索 5.0</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;background:#becde1;color:white;font:14px system-ui,"Microsoft Yahei",sans-serif}
@@ -142,12 +142,63 @@ body.touring:not(.clean) #stage.touch #turn:not([hidden]){pointer-events:auto}
 #stage.touch:not(.narrow) #places{overscroll-behavior:contain}
 #stage.touch:not(.narrow) #extras{bottom:max(4%,var(--dn,env(safe-area-inset-bottom)))}
 #stage.touch:not(.narrow) #heightSlide{touch-action:none}
+/* 手机动作键采用游戏画面尺寸，竖屏锁定时也跟着画面转动。 */
+#moves,#fs span,#fullHelp[hidden],#joy span{display:none}
+#fullHelp{position:fixed;z-index:12;top:50%;left:50%;transform:translate(-50%,-50%);width:min(88%,320px);padding:20px 23px;border-radius:20px;border:1px solid #ffffff59;background:#122b45ed;box-shadow:0 8px 34px #0d203e34}
+#fullHelp p{margin:0 0 14px;line-height:1.8;letter-spacing:.5px}
+#fullBack{margin-left:auto;background:#e9f4ff;color:#183550}
+#stage.touch #bar #fs:not([hidden]){display:flex;padding:0 10px;width:auto;gap:5px;background:#f1f7ffed;color:#142d43;font-weight:600;white-space:nowrap}
+#stage.touch #fs span{display:inline}
+#stage.touch #turn{background:#142942b0;color:white}
+#fs[aria-pressed=true] svg{transform:scale(.76)}
+#stage.touch{--left:var(--lt,env(safe-area-inset-left));--right:var(--rt,env(safe-area-inset-right));--bottom:var(--dn,env(safe-area-inset-bottom));--base:max(6%,var(--bottom),12px)}
+#stage.touch #moves{position:fixed;display:flex;align-items:flex-end;gap:13px;right:max(4.5%,var(--right));bottom:var(--base);z-index:3;pointer-events:none}
+#stage.touch #moves button{pointer-events:auto;flex-direction:column;border:1px solid #f2f8ffe0;padding:0;letter-spacing:1px;gap:1px;width:57px;height:57px;border-radius:50%;color:#fff;background:#19345282;box-shadow:0 2px 16px #0c233623,inset 0 0 12px #ffffff1a;font:500 11px system-ui;backdrop-filter:blur(7px)}
+#stage.touch #moves #jump{width:72px;height:72px;margin-bottom:22px;background:#e6f3ffcd;color:#14324f;font-weight:600}
+#moves svg{height:22px;width:22px;stroke-width:1.9}
+#jump svg{height:28px;width:28px}
+#stage.touch #moves #crouch[aria-pressed=true],#stage.touch.airborne #moves #jump{background:#fff;color:#15334f;box-shadow:0 0 0 4px #d6eeff62}
+#stage.touch.flying #moves,body.clean #stage #moves,body.touring #stage #moves,body.touring #stage #joy span,#stage.touch.flying #joy span{display:none}
+#stage.touch #joy span{display:block;position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);font-size:11px;color:#fff;white-space:nowrap;text-shadow:0 1px 4px #0a2442;background:#18345175;letter-spacing:1px;padding:3px 9px;border-radius:16px;pointer-events:none}
+#stage.touch.running #joy span{background:#eef8ffea;color:#23405c;text-shadow:none}
+#stage.touch.running #joy{outline:3px solid #edf7ff9c;outline-offset:3px}
+#stage.touch:not(.narrow) #extras{right:auto;bottom:var(--base);left:50%;transform:translateX(-50%);flex-wrap:nowrap;max-width:none}
+#stage.touch #extras button{white-space:nowrap}
+#stage.touch footer{display:none}
+#stage.touch #notify{top:32%;bottom:auto;max-width:80%;white-space:normal;text-align:center;width:max-content}
+#stage.touch.narrow #joy,#stage.touch.narrow #moves{bottom:calc(var(--base) + 54px)}
+#stage.touch.narrow #extras{left:50%;right:auto;transform:translateX(-50%);bottom:var(--base);max-width:96%;width:max-content;justify-content:center}
+#stage.touch.narrow #bar button{padding:0 7px;letter-spacing:.5px;white-space:nowrap}
+#stage.touch.narrow #bar #turn{padding:0 8px}
+#stage.touch.narrow #bar #home{display:none}
+#stage.touch.compact #bar #clean,#stage.touch.compact #bar #home,#stage.touch.compact #bar #turn svg,#stage.touch.compact #mode svg,#stage.touch.compact #place svg:first-child,#stage.touch.compact #mapKey svg{display:none}
+#stage.touch.compact #bar button{letter-spacing:0;gap:3px;padding:0 8px}
+#stage.touch.compact #bar #fs{padding:0 8px}
+#stage.touch.compact #bar #fs svg{width:14px}
+#stage.touch.compact #extras button{padding:0 8px}
+#stage.touch.compact:not(.narrow) #extras #snap span{display:none}
+#stage.touch.short #joy span{display:none}
+#stage.touch.short #moves{gap:8px;right:max(3%,var(--right))}
+#stage.touch.short #moves #jump{height:60px;width:60px;margin-bottom:19px}
+#stage.touch.short #moves #crouch{height:48px;width:48px}
+#stage.touch.tiny:not(.narrow) header{display:none}
+#stage.touch.tiny:not(.narrow):not(.flying) #extras{bottom:calc(var(--base) + 88px)}
+#stage.touch.tiny:not(.narrow) #joy{left:max(4%,var(--left));width:84px;height:84px}
+#stage.touch.tiny #bar #fs svg{display:none}
+body.touring:not(.clean) #stage.touch #bar #fs:not([hidden]){pointer-events:auto}
+body.touring:not(.clean) #stage.touch #extras{bottom:var(--base)}
+@media(max-width:360px){
+ #stage.touch.narrow #bar button{font-size:11px;padding:0 6px}
+ #stage.touch.narrow #bar #fs,#stage.touch.narrow #bar #turn{padding:0 7px}
+ #stage.touch.narrow #joy{width:97px;height:97px}
+ #stage.touch.narrow #joy i{inset:28%}
+}
 </style></head><body>
 <main id="stage">
 <header><strong>白马 · 初雪</strong><small>南京林业大学　白马校区</small></header>
 <label id="heightPanel" hidden><span>飞行高度</span><input id="heightSlide" aria-label="飞行高度" type="range" min="5" max="68" step="0.2" value="54.4"></label><div id="shade"></div><div id="bar">
 <button id="place" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19 10c0 4-7 11-7 11S5 14 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><b>湖畔</b><svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
-<button id="mapKey" hidden aria-label="湖区地图" title="湖区地图（G）" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>地图</button><button id="mode"><svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg><span>到地面</span></button><button id="home" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="clean" title="隐藏界面（H）" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="turn" type="button" hidden aria-pressed="false" aria-label="切换横屏"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M5 11v2M9 3h5l-2-2M15 21h-5l2 2"/></svg><span>横屏</span></button><button id="fs" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+<button id="mapKey" hidden aria-label="湖区地图" title="湖区地图（G）" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>地图</button><button id="mode"><svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg><span>到地面</span></button><button id="home" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="clean" title="隐藏界面（H）" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="turn" type="button" hidden aria-pressed="false" aria-label="切换横屏"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M5 11v2M9 3h5l-2-2M15 21h-5l2 2"/></svg><span>横屏</span></button><button id="fs" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>全屏</span></button></div>
 
 <button id="exitClean" aria-label="恢复界面"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
 <div id="places" hidden><button data-id="5"><em>01</em>大湖弯道</button><button data-id="6"><em>02</em>限速牌旁</button><button data-id="7"><em>03</em>湖岸救生圈</button><button data-id="8"><em>04</em>白马东门</button><button data-id="11"><em>05</em>临水望湖</button><button data-id="9"><em>06</em>水杉大道</button><button data-id="10"><em>07</em>大湖航拍</button><button data-id="0"><em>08</em>湖畔初雪</button><button data-id="1"><em>09</em>雪地足迹</button><button data-id="2"><em>10</em>我爱南林</button><button data-id="3"><em>11</em>湖面倒影</button><button data-id="4"><em>12</em>楼间连廊</button></div>
@@ -183,7 +234,12 @@ body.touring:not(.clean) #stage.touch #turn:not([hidden]){pointer-events:auto}
 <section id="album" role="dialog" aria-label="照片预览" hidden>
 <img alt="当前场景的照片" id="imageView">
 <nav><button id="backShot">返回场景</button><span id="shotHelp"></span><a id="saveShot" download="白马初雪.png">保存照片</a></nav></section>
-<div id="joy"><i></i></div><footer id="tips"></footer><div id="load">正在加载白马雪景</div>
+<div id="moves" role="group" aria-label="地面动作">
+<button id="crouch" aria-label="蹲下或起身" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="m5 14 4-5 4-1 3 5 5 1M12 9l-4 7 8-1-1 6M8 16l-4 5h5"/></svg><span>蹲下</span></button>
+<button id="jump" aria-label="跳跃"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="m4 4 5 5 4-1 6-6M11 9l-1 5 6-2 4 4M10 14l-2 5-5 2"/></svg><span>跳跃</span></button>
+</div>
+<div id="fullHelp" hidden role="dialog" aria-labelledby="fullNote"><p id="fullNote"></p><button id="fullBack">返回游戏</button></div>
+<div id="joy"><i></i><span>推到底奔跑</span></div><footer id="tips"></footer><div id="load">正在加载白马雪景</div>
 </main>
 <script>/*LIB*/</script><script>
 
@@ -229,7 +285,8 @@ const gameView=(()=>{
    stage.classList.toggle('turned',turned);
    stage.classList.toggle('narrow',h>=w&&w<=(mobile?900:540));
    stage.classList.toggle('short',h<=340);
-   stage.classList.toggle('compact',w<=700);
+   stage.classList.toggle('compact',w<=740);
+   stage.classList.toggle('tiny',w<542);
    turn.hidden=!mobile||screenW>=screenH;
    turn.lastElementChild.textContent=turned?'竖屏':'横屏';
    turn.setAttribute('aria-label',turned?'恢复竖屏':'切换横屏');
@@ -243,14 +300,48 @@ const gameView=(()=>{
    if(view.turned)announce('手机顶部朝左，横过来玩');
    else ui('notify').hidden=true
  };
- fs.hidden=!document.fullscreenEnabled;
- fs.onclick=async()=>{
-   try{
-     if(document.fullscreenElement)await document.exitFullscreen();
-     else await document.documentElement.requestFullscreen()
-   }catch{announce('此浏览器无法全屏，仍可横屏游玩')}
+ const root=document.documentElement;
+ const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const runningApp=()=>matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ const requestFull=root.requestFullscreen||root.webkitRequestFullscreen;
+ const exitFull=document.exitFullscreen||document.webkitExitFullscreen;
+ const hint=ui('fullHelp');
+ function syncFull(){
+   const active=isFull();
+   fs.setAttribute('aria-pressed',String(active));
+   fs.title=active?'退出全屏':'进入全屏';
+   fs.setAttribute('aria-label',fs.title);
+   fs.lastElementChild.textContent=active?'退出':'全屏';
+   fs.hidden=!active&&(runningApp()||(!mobile&&!requestFull));
+   if(active)hint.hidden=true;
    schedule()
+ }
+ function helpFull(){
+   if(isFull())return;
+   const wx=/MicroMessenger/i.test(navigator.userAgent);
+   ui('fullNote').textContent=wx?'微信没有进入全屏。点微信右上角「···」，选「在浏览器打开」，再点游戏的「全屏」。':/iPhone|iPad/.test(navigator.userAgent)?'可在 Safari 的分享菜单中选择「添加到主屏幕」，用主屏幕上的图标打开游戏。':'这个浏览器没有进入全屏。可换用系统浏览器打开，或继续在这里横屏玩。';
+   hint.hidden=false
+ }
+ ui('fullBack').onclick=()=>{hint.hidden=true};
+ fs.onclick=async()=>{
+   menuOpen(false);hint.hidden=true;
+   if(isFull()){try{await exitFull.call(document)}catch{announce('请用系统返回键退出全屏')}syncFull();return}
+   if(!requestFull||document.fullscreenEnabled===false&&!root.webkitRequestFullscreen){helpFull();return}
+   try{
+     if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
+     else await root.webkitRequestFullscreen();
+     if(mobile&&isFull()&&screen.orientation?.lock){
+       try{await screen.orientation.lock('landscape')}catch{}
+     }
+     syncFull();
+     if(!isFull())setTimeout(helpFull,650)
+   }catch{helpFull()}
  };
+ document.addEventListener('fullscreenchange',syncFull);
+ document.addEventListener('webkitfullscreenchange',syncFull);
+ document.addEventListener('fullscreenerror',helpFull);
+ addEventListener('keydown',e=>{if(e.code==='Escape')hint.hidden=true});
+ syncFull();
  function settle(){schedule();setTimeout(schedule,250)}
  addEventListener('resize',schedule);
  addEventListener('orientationchange',settle);
@@ -267,11 +358,12 @@ function driveStick(e,pad){
  const v=gameView.axes(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
  const reach=Math.min(37,r.width*.33),d=Math.max(reach,Math.hypot(v.x,v.y));
  const x=v.x/d,z=v.y/d;
+ walker.stick(Math.hypot(v.x,v.y)/reach);
  pad.firstChild.style.transform='translate('+reach*x+'px,'+reach*z+'px)';
  return [x,z]
 }
 
-let audioCtx,master,gust,wash,noiseClip,onSound=false,distanceSince=0,beatSide=1;
+let audioCtx,master,gust,wash,noiseClip,onSound=false,beatSide=1;
 function soundEngine(){
  const c=new (window.AudioContext||window.webkitAudioContext)();audioCtx=c;
  master=c.createGain();master.gain.value=0;master.connect(c.destination);
@@ -301,37 +393,49 @@ function flicker(hz,peak,at,length,pan,shape,q=1){
  src.connect(filter).connect(amp).connect(side).connect(master);
  src.start(at,Math.random()*5);src.stop(at+length+.005)
 }
-function soundFrame(x,z,h,walk,d,snow){
+// 八次踩雪、八次踩路的实录。静音时不解码，场景和录音可整页离线使用。
+let shoeBuffer,lastPair=-1,lastBeat=-1,stepsEnabled=true;
+async function decodeShoes(){
+ const binary=atob('/*STEPS*/'),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ shoeBuffer=await audioCtx.decodeAudioData(bytes.buffer)
+}
+function footSound(snow,landing,soft,sprint){
+ if(!onSound||!stepsEnabled||!shoeBuffer||audioCtx.state!=='running')return;
+ const c=audioCtx,t=c.currentTime;
+ if(!landing&&t-lastBeat<.29)return;
+ lastBeat=t;beatSide*=-1;
+ const pair=(lastPair+1+Math.floor(Math.random()*3))%4;
+ lastPair=pair;
+ const id=(snow?0:8)+pair*2+(beatSide>0?1:0);
+ const src=c.createBufferSource(),amp=c.createGain(),ear=c.createStereoPanner();
+ src.buffer=shoeBuffer;src.playbackRate.value=(landing?.92:soft?.94:.98+sprint*.087)+.034*Math.random();
+ ear.pan.value=beatSide*.085;
+ amp.gain.value=(landing?.89:soft?.29:.51+.14*sprint)*(.96+.08*Math.random());
+ src.connect(amp).connect(ear).connect(master);
+ src.start(t,id*.60,.56)
+}
+function soundFrame(h,d){
  if(!onSound||audioCtx.state!=='running')return;
- let t=audioCtx.currentTime;
- gust.setTargetAtTime(.127+.048*Math.min(h/33,1)+.023*Math.sin(.62*t),t,.53);
- wash.setTargetAtTime(.002+.036*Math.exp(-Math.abs(d)*.19-h*.105)*(.77+.23*Math.sin(2.72*t)),t,.3);
- if(walk<.0001||walk>1.25)return;
- distanceSince+=walk;
- if(distanceSince<.71)return;
- distanceSince%=.71;beatSide*=-1;
-
- let pan=beatSide*.213,drift=.93+.16*Math.random();
- flicker(124*drift,.57,t,.172,pan,'lowpass',1.12);
- if(snow){
- flicker(680*drift,.162,t+.006,.245,pan,'bandpass',.87);
- flicker(2910*drift,.072,t+.012,.205,pan,'bandpass',.73);
- for(let k=0;k<9;k++)flicker((1600+Math.random()*3120)*drift,.047,t+Math.random()*.109,.031+Math.random()*.055,pan,'bandpass',1.35)
- }else{
- flicker(635,.143,t,.087,pan,'bandpass');
- flicker(1240,.079,t+.061,.134,pan,'bandpass',.8)
- }
+ const t=audioCtx.currentTime;
+ gust.setTargetAtTime(.104+.038*Math.min(h/33,1)+.019*Math.sin(.62*t),t,.53);
+ wash.setTargetAtTime(.002+.03*Math.exp(-Math.abs(d)*.19-h*.105)*(.77+.23*Math.sin(2.72*t)),t,.3)
 }
 async function audioToggle(){
  try{
  if(!audioCtx)soundEngine();
- await audioCtx.resume();onSound=!onSound;
+ await audioCtx.resume();
+ if(!onSound){
+   onSound=true;stepsEnabled=true;
+   if(!shoeBuffer)decodeShoes().catch(()=>{stepsEnabled=false;announce('脚步声未能载入，已保留环境声')})
+ }else if(stepsEnabled)stepsEnabled=false;
+ else onSound=false;
  master.gain.setTargetAtTime(onSound?.66:0,audioCtx.currentTime,.075);
- ui('speaker').setAttribute('aria-pressed',onSound?'true':'false');
- ui('speaker').title=onSound?'关闭声音（M）':'打开声音（M）';
- ui('speaker').setAttribute('aria-label',onSound?'关闭声音':'打开声音');
- ui('waves').setAttribute('d',onSound?'M15 8q4 4 0 8M18 5q7 7 0 14':'m16 9 6 6m0-6-6 6');
- announce(onSound?'已开启环境声和脚步声':'声音已关闭')
+ const speaker=ui('speaker');
+ speaker.setAttribute('aria-pressed',String(onSound));
+ speaker.title=(onSound?(stepsEnabled?'只听环境声':'静音'):'打开声音')+'（M）';
+ speaker.setAttribute('aria-label',speaker.title);
+ ui('waves').setAttribute('d',!onSound?'m16 9 6 6m0-6-6 6':stepsEnabled?'M15 8q4 4 0 8M18 5q7 7 0 14':'M15 8q4 4 0 8');
+ announce(!onSound?'已静音':stepsEnabled?'环境声和脚步声 · 再点只听环境声':'只听环境声 · 再点静音')
  }catch{announce('当前浏览器无法播放声音')}
 }
 ui('speaker').onclick=audioToggle;
@@ -373,6 +477,7 @@ ui('saveShot').onclick=async e=>{
  }}
 };
 addEventListener('keydown',e=>{
+ if(!ui('fullHelp').hidden&&e.code!=='Escape'){e.stopImmediatePropagation();return}
  if(photoOpen||photoWanted){if(e.code==='Escape')donePhoto();if(e.code!=='Tab'&&e.code!=='Enter')e.preventDefault();e.stopImmediatePropagation();return}
  if(e.repeat&&['KeyM','KeyP','KeyT'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();return}
  if(e.code==='KeyM')audioToggle();
@@ -407,6 +512,7 @@ choices.forEach(b=>b.onclick=()=>go(Number(b.dataset.id)));
 function clearView(){document.body.classList.toggle('clean');menuOpen(false);if(document.body.classList.contains('clean'))document.getElementById('exitClean').style.opacity='.4';setTimeout(()=>document.getElementById('exitClean').style.removeProperty('opacity'),1800)}
 document.getElementById('clean').onclick=document.getElementById('exitClean').onclick=clearView;
 addEventListener('keydown',e=>{if(e.code==='KeyH')clearView();if(e.code==='Escape'){menuOpen(false);document.body.classList.remove('clean')}if(/^Digit[0-9]$/.test(e.code))go(Number(choices[(Number(e.code.at(-1))||10)-1].dataset.id));if(e.code==='Minus')go(3);if(e.code==='Equal')go(4)});
+/*WALKER*/
 updatePlace(current);
 if(isEast){/*EAST*/}else if(isRoad){/*ROAD*/
 }else{/*LAKE*/

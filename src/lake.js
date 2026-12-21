@@ -224,11 +224,9 @@ path([[-20,48],[-17,49],[-4,49],[11,48],[28,51],[42,43],[49,33]],.46);
 path([[-24,-41],[-17,-47],[-3,-53],[13,-56],[24,-56],[36,-46],[39,-35],[31,-27],[16,-24]],.64);
 
 const personal=tex(1024,(q,n)=>{q.fillStyle='black';q.fillRect(0,0,n,n);q.translate(n/2,n/2);q.scale(n/160,n/160)});personal.flipY=false;personal.anisotropy=2;
-const marks=Array.from({length:22},()=>new T.Vector4(-500,-500,0,1));uniforms.solestep={value:marks};let lastStep=null,feet=1,stepCount=0;
-function step(p){
- if(!lastStep){lastStep={x:p.x,z:p.z};return}
- let dx=p.x-lastStep.x,dz=p.z-lastStep.z,l=Math.hypot(dx,dz);
- if(l<.515)return;
+const marks=Array.from({length:22},()=>new T.Vector4(-500,-500,0,1));uniforms.solestep={value:marks};let feet=1,stepCount=0;
+function step(p,dx,dz){
+ const l=Math.hypot(dx,dz);
  let a=Math.atan2(dx,-dz);
  if(Math.abs(road(p.z)-p.x)>4.93&&dist(p.x,p.z)>.54){
  feet*=-1;
@@ -236,7 +234,7 @@ function step(p){
  marks[stepCount%marks.length].set(x,z,Math.sin(a+.11*feet),Math.cos(a+.11*feet));let q=personal.image.getContext('2d');
  print(q,x,z,a+.11*feet,1.41,.65);personal.needsUpdate=true;stepCount++
  }
- lastStep.x=p.x;lastStep.z=p.z;
+
 }
 function monoTracks(){
  let n=footprints.image.width,red=new Uint8Array(n*n);
@@ -784,7 +782,7 @@ function render(){
  r.setRenderTarget(color);r.clear();r.render(scene,cam);
  r.setRenderTarget(still);r.clear();r.render(post,screenCam);r.setRenderTarget(null)
 }
-let aerial=true,alt=1,yaw=0,pitch=-.133,dirty=true,key={},mx=0,mz=0,joyId=null,lookId=null,lastX,lastY,travel=0,tick=0,previous=0,idle=0,slow=0,quality=1,steady=0,hadMotion=false,moveQuality=1;
+let aerial=true,alt=1,yaw=0,pitch=-.133,dirty=true,key={},mx=0,mz=0,joyId=null,lookId=null,lastX,lastY,tick=0,previous=0,idle=0,slow=0,quality=1,steady=0,hadMotion=false,moveQuality=1;
 const pad=$('joy'),tips=$('tips'),header=document.querySelector('header');
 if(touch)pad.style.display='block';
 
@@ -796,9 +794,9 @@ const views=[
  {x:16,z:-23.6,a:0,yaw:.56,pitch:-.036}
 ];
 let height=54.4;const slide=$('heightSlide');slide.oninput=()=>{height=+slide.value;dirty=true;hide()};
-function help(){tips.textContent=current===1?'点击「到地面」走进雪地，回头看脚印':touch?'左手移动　右手转头　双指缩放':'WASD 移动　·　拖动转头　·　滚轮变焦　·　空格升降'}
+function help(){tips.textContent=current===1?'点击「到地面」走进雪地，回头看脚印':touch?'左手移动　右手转头　双指缩放':'WASD 移动　·　拖动转头　·　滚轮变焦　·　空格跳跃　·　F 飞行'}
 function hide(){tips.style.opacity=0;header.style.opacity=0}
-function modeLabel(){$("heightPanel").hidden=!aerial;$('mode').lastChild.textContent=aerial?'到地面':'看航拍'}
+function modeLabel(){walker.reset(!aerial);$("heightPanel").hidden=!aerial;$('mode').lastChild.textContent=aerial?'到地面':'看航拍'}
 function safe(x,z){
  return x>-39&&x<63&&z> -77&&z<79&&dist(x,z)>.78&&!collide.some(s=>x>s[0]&&x<s[1]&&z>s[2]&&z<s[3])
 }
@@ -812,7 +810,7 @@ function nearest(x,z){
 }
 function toggle(){
  if(orbit)return;
- aerial=!aerial;lastStep=null;modeLabel();hide();dirty=true;
+ aerial=!aerial;modeLabel();hide();dirty=true;
  let p=cam.position;
  if(aerial){height=35;slide.value=height}
  from={x:p.x,z:p.z};land=aerial?null:nearest(p.x,p.z);orbit=1;
@@ -820,9 +818,9 @@ function toggle(){
  stepPitch=aerial?clamp(pitch-.6,-1.42,-.45):clamp(pitch+.57,-.26,.09);
 }
 function reset(){
- const v=views[current];height=54.4;slide.value=height;lastStep=null;orbit=0;land=null;joyStop();key={};lookId=null;
+ const v=views[current];height=54.4;slide.value=height;orbit=0;land=null;joyStop();key={};lookId=null;
  contacts.clear();aerial=v.a>.5;alt=aerial?1:0;cam.position.set(v.x,1.64,v.z);
- yaw=v.yaw;pitch=v.pitch;zoom=1;modeLabel();travel=0;dirty=true;idle=0;header.style.opacity=1;tips.style.opacity=1;help();updateLens()
+ yaw=v.yaw;pitch=v.pitch;zoom=1;modeLabel();dirty=true;idle=0;header.style.opacity=1;tips.style.opacity=1;help();updateLens()
 }
 visit=id=>{reset();let mask=$('shade');mask.style.transition='none';mask.style.opacity=1;requestAnimationFrame(()=>{mask.style.transition='opacity .57s';mask.style.opacity=0})};
 $('home').onclick=reset;$('mode').onclick=toggle;
@@ -836,15 +834,18 @@ function resize(){
 
 function updateLens(){
  let vf=cam.aspect<1?79:58,high=cam.aspect<1?68:Math.min(67,2*Math.atan(.83/cam.aspect)*180/pi);
- cam.fov=(vf+(high-vf)*smooth(alt))*zoom;cam.updateProjectionMatrix();
+ cam.fov=(vf+(high-vf)*smooth(alt))*zoom+walker.widening;cam.updateProjectionMatrix();
  const f=Math.tan(cam.fov*pi/360);postUniforms.proj.value.set(f*cam.aspect,f)
 }
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(tourOn)return;zoom=clamp(zoom*Math.exp(.001*e.deltaY),.46,1.22);updateLens();hide();dirty=true},{passive:false});
-function joyStop(){joyId=null;mx=mz=0;pad.firstChild.style.transform=''}
+function joyStop(){walker.stick(0);joyId=null;mx=mz=0;pad.firstChild.style.transform=''}
 window.addEventListener('blur',()=>{joyStop();lookId=null;key={}});
 gameView.onResize(resize);
-window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='KeyR')reset();else key[e.code]=1});
-window.addEventListener('keyup',e=>{key[e.code]=0});
+window.addEventListener('keydown',e=>{
+ if(walker.press(e))return;
+ if(e.code==='KeyF'){e.preventDefault();if(!e.repeat)toggle()}else if(e.code==='KeyR')reset();else key[e.code]=1
+});
+window.addEventListener('keyup',e=>{walker.release(e);key[e.code]=0});
 pad.onpointerdown=e=>{if(joyId!==null)return;joyId=e.pointerId;hide();pad.setPointerCapture(joyId);pad.onpointermove(e)};
 pad.onpointermove=e=>{if(e.pointerId===joyId)[mx,mz]=driveStick(e,pad)};
 pad.onlostpointercapture=e=>{if(e.pointerId===joyId)joyStop()};
@@ -882,14 +883,14 @@ function pauseLabel(){
 ui('hold').onclick=()=>{if(paused&&tourTime>=46)tourTime=0;paused=!paused;pauseLabel()};
 ui('tour').onclick=()=>{
  if(orbit){announce('请等升降结束再开始漫游');return}
- menuOpen(false);joyStop();contacts.clear();lookId=null;key={};lastStep=null;paused=false;pauseLabel();
+ menuOpen(false);joyStop();contacts.clear();lookId=null;key={};paused=false;pauseLabel();
  if(!tourOn){
  tourBackup=cam.position.clone();tourTime=0;tourOn=true;hide();routeView(0)
  }else{
  tourOn=false;cam.position.copy(tourBackup);updateLens();ui('progress').style.transform='scaleX(0)';
  document.body.classList.remove('clean')
  }
- document.body.classList.toggle('touring',tourOn);
+ walker.reset(!aerial);updateLens();document.body.classList.toggle('touring',tourOn);
  ui('tour').lastChild.textContent=tourOn?'退出漫游':'环湖漫游';
  ui('tourIcon').setAttribute('d',tourOn?'M5 5h14v14H5Z':'M6 4 20 12 6 20Z');
  ui('hold').hidden=!tourOn;dirty=true
@@ -926,6 +927,7 @@ function draw(t){
  let bx=cam.position.x,bz=cam.position.z;
  let delta=(t-previous)/1000,dt=Math.min(.13,delta);previous=t;
  let x=mx+Number(!!(key.KeyD||key.ArrowRight))-Number(!!(key.KeyA||key.ArrowLeft)),z=mz+Number(!!(key.KeyS||key.ArrowDown))-Number(!!(key.KeyW||key.ArrowUp)),len=Math.hypot(x,z),p=cam.position;
+ const strideSpeed=walker.speed(key,len>.055,!aerial&&!orbit&&!tourOn);
 
  if(tourOn){
  if(!paused&&!photoWanted&&!document.hidden){
@@ -936,13 +938,12 @@ function draw(t){
  }else{
  if(aerial&&!orbit&&(key.KeyQ||key.KeyE)){height=clamp(height+dt*15*(key.KeyE?1:-1),5,68);slide.value=height;dirty=true}
  if(len>.055&&!orbit){
- let speed=dt*(3.85+alt*10.48)*(key.ShiftLeft?1.74:1)/Math.max(1,len),xx=p.x+speed*(Math.cos(yaw)*x+Math.sin(yaw)*z),zz=p.z+speed*(Math.cos(yaw)*z-Math.sin(yaw)*x);
- let oldX=p.x,oldZ=p.z;
+ let speed=dt*(aerial?14.33*((key.ShiftLeft||key.ShiftRight)?1.74:1):strideSpeed)/Math.max(1,len),xx=p.x+speed*(Math.cos(yaw)*x+Math.sin(yaw)*z),zz=p.z+speed*(Math.cos(yaw)*z-Math.sin(yaw)*x);
  if(aerial){p.x=clamp(xx,-43,68);p.z=clamp(zz,-79,94)}
  else{
  if(safe(xx,p.z))p.x=xx;
  if(safe(p.x,zz))p.z=zz;
- step(p);travel+=Math.hypot(p.x-oldX,p.z-oldZ)*3.65}
+ }
  dirty=true;hide()
  }
  if(orbit){
@@ -956,11 +957,13 @@ function draw(t){
  if(progress===1){orbit=0;land=null}
  updateLens();dirty=true
  }
- let eye=1.659+bank(p.x,p.z)+.016*Math.sin(travel);
+ const stride=walker.frame(dt,p.x-bx,p.z-bz,Math.abs(p.x-road(p.z))>4.34,!aerial&&!orbit,(dx,dz)=>step(p,dx,dz));
+ if(stride.lens)updateLens();if(stride.changed)dirty=true;
+ let eye=1.659+bank(p.x,p.z)+stride.lift;
  p.y=eye+(height-eye)*smooth(alt);
  cam.rotation.set(pitch,yaw,0,'YXZ');
  }
-if(onSound)soundFrame(p.x,p.z,p.y,alt===0&&!orbit&&!tourOn?Math.hypot(bx-p.x,bz-p.z):0,dist(p.x,p.z),Math.abs(p.x-road(p.z))>4.34);
+if(onSound)soundFrame(p.y,dist(p.x,p.z));
 if(photoWanted){if(quality!==1){quality=1;resize();if(tourOn)routeView(tourTime)}dirty=true;hadMotion=false}
  if(dirty){
  if(hadMotion&&delta>.037&&tick>3){slow++;if(slow>=3){moveQuality=Math.max(.56,moveQuality*(delta>.09?.68:.85));slow=0}}else slow=Math.max(0,slow-1);
