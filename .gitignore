@@ -7,6 +7,7 @@
 !/src/
 /src/*
 !/src/page.html
+!/src/atlas.js
 !/src/explore.js
 !/src/footsteps.mp3
 !/src/east.js

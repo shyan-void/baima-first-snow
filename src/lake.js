@@ -866,6 +866,7 @@ const route=[
  [15.7,4.9,-19,.55,-.118,57],
  [16,2.4,-23.6,.56,-.036,58]
 ];
+const syncMap=setupMap(cam,{shores,route,views,road});
 function routeView(seconds){
  let s=clamp(seconds/46,0,1);
  let pos=s*(route.length-1),n=Math.min(route.length-2,Math.floor(pos)),t=pos-n;
@@ -961,7 +962,7 @@ function draw(t){
  if(stride.lens)updateLens();if(stride.changed)dirty=true;
  let eye=1.659+bank(p.x,p.z)+stride.lift;
  p.y=eye+(height-eye)*smooth(alt);
- cam.rotation.set(pitch,yaw,0,'YXZ');
+ cam.rotation.set(pitch,yaw,0,'YXZ');if(dirty)syncMap();
  }
 if(onSound)soundFrame(p.y,dist(p.x,p.z));
 if(photoWanted){if(quality!==1){quality=1;resize();if(tourOn)routeView(tourTime)}dirty=true;hadMotion=false}

@@ -173,7 +173,8 @@ B(x+1.09,1.64,start+7.67,1.64,3.28,14.5,0x333d4c);
 for(let k=.6;k<15;k+=.38)B(x+2.05,1.65,start+k,.42,3.28,.066,steel);
 B(x+1.42,3.35,start+7.67,1.94,.12,14.6,white,S)
 }
-school(6,65);school(-87,74,16.8);
+const schools=[[6,65],[-87,74,16.8]];
+for(const args of schools)school(...args);
 function dorm(start,num,x){
 let d=3.7,len=d*num,z=start+len*.5,end=start+len,base=3.82,H=25.25;
 B(x+10.22,H/2,z,17.15,H,len,0xaaaeba,P);
@@ -216,7 +217,8 @@ for(let k=0;k<num;k++){
  }
 }
 }
-dorm(-3,17,15.45);dorm(-84,17,32);dorm(66,10,16.8);
+const dorms=[[-3,17,15.45],[-84,17,32],[66,10,16.8]];
+for(const args of dorms)dorm(...args);
 function far(x,z,w,height){
  B(x,height/2,z,w,height,15,0xbc7158,R);
  B(x,height*.246,z-Math.sign(z)*7.55,w*.93,height*.49,.37,stone,P);
@@ -592,6 +594,9 @@ function free(x,z){
  if(Math.abs(z)<2.9&&Math.abs(x)>4.04&&alt>.05&&alt<.64)return false;
  return !collide.some(c=>x>c[0]&&x<c[1]&&z>c[2]&&z<c[3])
 }
+const syncMap=setupMap(cam,{schools,dorms,toBridge(){
+ reset();cam.position.set(.28,1.62,11.4);alt=0;aerial=false;modeLabel();pitch=.17;updateLens()
+}});
 let quickFrames=0;
 function draw(t){
  if(photoOpen){previous=t;requestAnimationFrame(draw);return}
@@ -611,7 +616,7 @@ function draw(t){
  if(stride.lens)updateLens();if(stride.changed)dirty=true;
  let eye=1.62+bank(p.x,p.z)+stride.lift;
  p.y=eye+(13.45-eye)*smooth(alt);
- cam.rotation.set(pitch,yaw,0,'YXZ');
+ cam.rotation.set(pitch,yaw,0,'YXZ');if(dirty)syncMap();
 if(onSound)soundFrame(p.y,95);
 if(photoWanted){if(quality!==1){quality=1;resize();if(tourOn)routeView(tourTime)}dirty=true;hadMotion=false}
  if(dirty){

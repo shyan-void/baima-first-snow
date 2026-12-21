@@ -14,6 +14,12 @@
 
 在右上角点当前景点名，选「观天鹅」，可以看到黑天鹅低头触水，身后留下一道道细波。点「地图」里的「湖心岛」就能上岛。走几步，再回头看看自己的脚印和岸边那串小小的蹼印。
 
+## 三张地图
+
+[东门大湖](https://shyan-void.github.io/baima-first-snow/#bend)　·　[湖畔初雪](https://shyan-void.github.io/baima-first-snow/#lake)　·　[教学楼连廊](https://shyan-void.github.io/baima-first-snow/#road)
+
+点「地图」或按 G，看红色箭头定位和转向。点地图下方的片区名即可切换，片区之间会重新加载。进入教学楼后点图上的「连廊」，可以直接落到地面。点「起点」回到原来的空中视角。
+
 ## 第一次来
 
 手机可以点右上角的「全屏」。如果微信限制了全屏，点微信右上角的「···」，选「在浏览器打开」后再试。手机锁定竖屏时，也能直接点游戏里的「横屏」，将手机顶部转向左侧。
@@ -27,7 +33,7 @@
 | 奔跑 | 按住 Shift 移动 | 将摇杆推到最外圈 |
 | 拉近看湖面 | 滚动鼠标滚轮 | 双指缩放 |
 | 俯瞰湖区 | F 起降，Q 降低、E 升高 | 点「看航拍」，拖动高度条 |
-| 找路 | G 打开湖区地图，右上角切换景点 | 点「地图」或右上角景点名 |
+| 找路 | G 打开当前地图，右上角切换景点 | 点「地图」或右上角景点名 |
 | 切换声音、拍照 | M 切换声音，P 拍照 | 点小喇叭或「拍照」 |
 | 重新显示按键 | 点右上角「显示按键」，或按 H、Esc | 点右上角「显示按键」 |
 
@@ -39,7 +45,7 @@
 
 ## 关于场景
 
-这是一个个人制作的 3D 校园漫游项目。当前版本为 5.1「湖心岛与黑天鹅」，包含东门大湖、另一处湖畔雪地和楼间连廊，共 14 个视点。各片区通过景点菜单切换。
+这是一个个人制作的 3D 校园漫游项目。当前版本为 5.2「雪中漫步」，包含东门大湖、另一处湖畔雪地和楼间连廊，共 14 个视点。各片区通过地图或景点菜单切换。
 
 步行镜头参考了在校园里拍摄的视频。湖岸、弯道、校门和楼距依据画面估算，部分远景经过简化。岛形、木屋外观和四只黑天鹅的活动范围是艺术化估计。登岛是游戏功能，地图仅供游戏内探索。场景还参考了[白马校区地图](https://bmxq.njfu.edu.cn/zhfw/xqdt/index.html)、[校园风光](https://bmxq.njfu.edu.cn/xyfg/20240623/i308290.html)和 JackGu 摄影的[《初雪漫过白马》](https://www.douyin.com/video/7719574676275547392)。
 
@@ -56,7 +62,8 @@
 | `src/road.js` | 楼间连廊与道路 |
 | `src/page.html` | 界面、音效、拍照和场景切换 |
 | `src/explore.js` | 三个场景共用的步行、跑跳和蹲起 |
-| `src/footsteps.mp3` | 实录脚步声，经剪辑、均衡和响度调整后随网页打包 |
+| `src/atlas.js` | 三个片区的地图、景点跳转及方向标记 |
+| `src/footsteps.mp3` | 实录脚步声，缩短雪声的尾音，混入鞋底落地声，平衡两种地面的音量 |
 | `vendor/` | Three.js 和[原始许可](vendor/LICENSE.txt) |
 
 脚步录音来自 Freesound 上 Breviceps 的 [Walking in Snow](https://freesound.org/people/Breviceps/sounds/583076/) 和 Vladislav_Sazonov 的 [Asphalt sneakers steps](https://freesound.org/people/Vladislav_Sazonov/sounds/851919/)，均以 [CC0](https://creativecommons.org/publicdomain/zero/1.0/) 发布。

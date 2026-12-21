@@ -1176,27 +1176,7 @@ ui('tour').onclick=()=>{
  ui('hold').hidden=!tourOn;dirty=true
 };
 
-// 从模型的水岸样条绘制示意图，和漫步轨迹共用场景坐标。
-const atlas=ui('atlas'),mapKey=ui('mapKey'),bearing=ui('myBearing');
-const mapPath=points=>points.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.z.toFixed(1)).join('')+'Z';
-ui('lakeShape').setAttribute('d',mapPath(shores[0])+mapPath(shores[1]));
-ui('secondPond').setAttribute('d',mapPath(shores[2]));
-ui('trackLine').setAttribute('d',route.map(([x,_,z],i)=>(i?'L':'M')+x+' '+z).join(''));
-function syncMap(){
- if(atlas.hidden||tourOn)return;
- const {x,z}=cam.position;
- bearing.setAttribute('transform','translate('+x+' '+z+') rotate('+(-yaw*180/pi)+')');
-}
-function toggleMap(show=atlas.hidden){
- atlas.hidden=!show;mapKey.setAttribute('aria-pressed',String(show));
- document.body.classList.toggle('mapped',show);if(show){menuOpen(false);syncMap()}
-}
-mapKey.hidden=false;mapKey.onclick=()=>toggleMap();
-atlas.querySelectorAll('button').forEach(b=>b.onclick=()=>go(Number(b.dataset.place)));
-addEventListener('keydown',e=>{
- if(e.code==='KeyG'&&!e.repeat&&!tourOn&&!photoOpen)toggleMap();
- if(e.code==='Escape')toggleMap(false)
-});
+const syncMap=setupMap(cam,{shores,route});
 ui('takeOver').onclick=()=>{
  if(!tourOn||!paused)return;
  const here=cam.position.clone(),facing=cam.rotation.y,tilt=cam.rotation.x,lens=cam.fov;

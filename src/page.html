@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 湖心岛与黑天鹅 5.1</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 雪中漫步 5.2</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;background:#becde1;color:white;font:14px system-ui,"Microsoft Yahei",sans-serif}
@@ -63,12 +63,12 @@ body.clean #extras,body.clean #progress,body.touring :is(#bar,header,#joy,#heigh
 #places button:nth-child(10){border-top:1px solid #ffffff2a}
 @media(max-height:520px) and (min-width:530px){#places:not([hidden]){display:grid;grid-template-columns:1fr 1fr;width:312px}#places button{height:38px;font-size:12px;padding:0 10px;gap:8px}}
 @media(max-width:480px){header{top:2vh}#bar{top:calc(2vh + 34px)}#places{top:calc(2vh + 76px);max-height:calc(95dvh - 80px)}}
-@media(min-height:521px) and (max-height:670px){#places button{height:36px}}@media(max-height:400px){#places button{height:33px}}#places button:nth-child(8){border-top:1px solid #ffffff3b}
+@media(min-height:521px) and (max-height:670px){#places button{height:36px}}@media(max-height:400px){#places button{height:33px}}#places button:nth-child(10){border-top:1px solid #ffffff3b}
 #mapKey[hidden],#atlas[hidden],body.clean #atlas,body.touring #atlas{display:none}
 #mapKey[aria-pressed=true],#extras #takeOver{background:#eaf7ff;color:#1a394e;border:1px solid #fff}
-#atlas{position:fixed;z-index:3;left:max(3.6vw,env(safe-area-inset-left));top:max(5vh,env(safe-area-inset-top));width:clamp(210px,20vw,280px);aspect-ratio:360/320;border:1px solid #d3ebff99;border-radius:20px;overflow:hidden;background:#12283cef;box-shadow:0 8px 30px #10203236}
+#atlas{position:fixed;z-index:3;left:max(3.6vw,env(safe-area-inset-left));top:max(5vh,env(safe-area-inset-top));width:clamp(238px,22vw,310px);border:1px solid #d3ebff99;border-radius:20px;overflow:hidden;background:#12283cef;box-shadow:0 8px 30px #10203236}
 #atlas svg{position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:none;overflow:visible}
-#atlas button{position:absolute;transform:translate(-50%,-50%);background:#132a42d9;border-color:#a5c4d15e;font-size:12px;padding:0 8px;height:27px;white-space:nowrap;letter-spacing:.5px;backdrop-filter:none}
+#mapPane button{position:absolute;transform:translate(-50%,-50%);background:#132a42d9;border-color:#a5c4d15e;font-size:12px;padding:0 8px;height:27px;white-space:nowrap;letter-spacing:.5px;backdrop-filter:none}
 #atlas button:hover{background:#e6f3ff;color:#183247}
 #atlas button:active{background:#cceaf8;color:#16314b}
 #atlas .north{font:600 18px system-ui;fill:#dbeaf6}
@@ -76,12 +76,8 @@ body.clean #extras,body.clean #progress,body.touring :is(#bar,header,#joy,#heigh
 body.mapped header{opacity:0!important}
 @media (min-width:541px) and (max-width:760px){footer{max-width:39vw;white-space:normal;text-align:center}}
 @media (max-height:310px) and (orientation:landscape){#atlas{max-width:44vh}#atlas button{padding:0 3px;font-size:10px;max-height:20px}#joy{max-height:32vh;max-width:32vh}#joy i{inset:28%}}
-#atlas [data-place="12"]{left:21%;top:33.5%}
-#atlas [data-place="8"]{left:85%;top:10%}
-#atlas [data-place="9"]{left:42%;top:10.5%}
-#atlas [data-place="11"]{left:37%;top:77%}
-#atlas [data-place="5"]{left:85%;top:84%}
-@media(max-height:490px){#atlas{width:clamp(159px,48vh,219px);border-radius:15px}#atlas button{height:24px;font-size:11px;padding:0 6px}#atlas [data-place="8"]{left:85%}#atlas [data-place="5"]{left:85%}}
+
+@media(max-height:490px){#atlas{width:clamp(159px,48vh,219px);border-radius:15px}#atlas button{height:24px;font-size:11px;padding:0 6px}}
 @media(max-width:760px){#mapKey svg{display:none}#mapKey{padding:0 9px}#extras #takeOver{font-size:12px}}
 @media(max-width:660px){#clean{display:none}#bar{gap:4px}#mapKey,#mode,#place{padding:0 9px}#place svg:first-child,#mode svg{display:none}}
 @media(max-width:540px){#atlas{width:min(63vw,215px);top:calc(5vh + 67px)}#bar{top:calc(2vh + 38px)}header{top:2vh}#places{top:calc(2vh + 84px);max-height:calc(90dvh - 75px)}#extras #takeOver{order:5}#extras #tour{order:4}}
@@ -201,24 +197,39 @@ body.touring:not(.clean) #stage.touch #extras{bottom:var(--base)}
  #stage.touch.narrow #joy{width:97px;height:97px}
  #stage.touch.narrow #joy i{inset:28%}
 }
+
+#mapPane{position:relative;aspect-ratio:360/320;width:100%;overflow:hidden}
+#mapZones{display:grid;grid-template-columns:1fr 1fr .84fr;gap:2px;border-top:1px solid #d5e9fc40;background:#101f32ab;padding:4px}
+#stage #mapZones button{position:static;transform:none;display:flex;justify-content:center;width:100%;padding:0 1px;height:32px;min-width:0;font-size:12px;letter-spacing:0;border:0;background:transparent;border-radius:10px;color:#e0edf9}
+#stage #mapZones button:focus-visible{outline:2px solid #ffcb89;outline-offset:-1px}
+#stage #mapZones button[aria-pressed=true]{background:#e2f1ff;color:#143551;font-weight:600}
+#stage #mapZones button[aria-pressed=false]:hover{background:#fff2}
+#stage.touch:not(.narrow) #atlas{width:clamp(154px,47vmin,232px)}
+#stage.touch.short #atlas{width:clamp(144px,44vmin,155px)}
+#stage.touch #mapZones button,#stage.compact #mapZones button{height:29px;font-size:11px}
+#stage.short #mapZones{padding:3px;gap:1px}
+#stage.short #mapZones button{font-size:10px;height:26px}
+#stage.short #mapPane button{height:21px;font-size:10px;padding:0 4px}
+body.mapped #stage #joy span{display:none}
 </style></head><body>
 <main id="stage">
 <header><strong>白马 · 初雪</strong><small>南京林业大学　白马校区</small></header>
 <label id="heightPanel" hidden><span>飞行高度</span><input id="heightSlide" aria-label="飞行高度" type="range" min="5" max="68" step="0.2" value="54.4"></label><div id="shade"></div><div id="bar">
 <button id="place" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19 10c0 4-7 11-7 11S5 14 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><b>湖畔</b><svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
-<button id="mapKey" hidden aria-label="湖区地图" title="湖区地图（G）" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>地图</button><button id="mode"><svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg><span>到地面</span></button><button id="home" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="clean" title="隐藏按键（H）" aria-label="隐藏按键" aria-keyshortcuts="H"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="turn" type="button" hidden aria-pressed="false" aria-label="切换横屏"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M5 11v2M9 3h5l-2-2M15 21h-5l2 2"/></svg><span>横屏</span></button><button id="fs" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>全屏</span></button></div>
+<button id="mapKey" hidden aria-label="地图" aria-controls="atlas" title="地图（G）" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>地图</button><button id="mode"><svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg><span>到地面</span></button><button id="home" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="clean" title="隐藏按键（H）" aria-label="隐藏按键" aria-keyshortcuts="H"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="turn" type="button" hidden aria-pressed="false" aria-label="切换横屏"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M5 11v2M9 3h5l-2-2M15 21h-5l2 2"/></svg><span>横屏</span></button><button id="fs" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>全屏</span></button></div>
 
 <button id="exitClean" type="button" aria-label="显示按键" aria-keyshortcuts="H Escape" title="显示按键（H 或 Esc）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>显示按键<kbd aria-hidden="true">H</kbd></button>
-<div id="places" hidden><button data-id="5"><em>01</em>大湖弯道</button><button data-id="6"><em>02</em>限速牌旁</button><button data-id="7"><em>03</em>湖岸救生圈</button><button data-id="8"><em>04</em>白马东门</button><button data-id="11"><em>05</em>临水望湖</button><button data-id="13"><em>06</em>观天鹅</button><button data-id="12"><em>07</em>湖心岛</button><button data-id="9"><em>08</em>水杉大道</button><button data-id="10"><em>09</em>大湖航拍</button><button data-id="0"><em>10</em>湖畔初雪</button><button data-id="1"><em>11</em>雪地足迹</button><button data-id="2"><em>12</em>我爱南林</button><button data-id="3"><em>13</em>湖面倒影</button><button data-id="4"><em>14</em>楼间连廊</button></div>
-<aside id="atlas" hidden aria-label="东门湖区示意图">
-<svg viewBox="-221 -235 360 320" aria-hidden="true">
+<div id="places" hidden><button data-id="5"><em>01</em>大湖弯道</button><button data-id="6"><em>02</em>限速牌旁</button><button data-id="7"><em>03</em>湖岸救生圈</button><button data-id="8"><em>04</em>白马东门</button><button data-id="11"><em>05</em>临水望湖</button><button data-id="13"><em>06</em>观天鹅</button><button data-id="12"><em>07</em>湖心岛</button><button data-id="9"><em>08</em>水杉大道</button><button data-id="10"><em>09</em>大湖航拍</button><button data-id="0"><em>10</em>湖畔初雪</button><button data-id="1"><em>11</em>雪地足迹</button><button data-id="2"><em>12</em>我爱南林</button><button data-id="3"><em>13</em>湖面倒影</button><button data-id="4"><em>14</em>教学楼连廊</button></div>
+<aside id="atlas" hidden aria-label="场景地图"><div id="mapPane">
+<svg id="localMap" viewBox="-221 -235 360 320" aria-hidden="true">
  <defs><linearGradient id="lakeInk" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9fcbdf"/><stop offset="1" stop-color="#6999bf"/></linearGradient></defs>
+ <g id="eastFeatures">
  <path d="M-212 -167 H29 M-189 -166 V5 Q-189 28 -160 28 H1 A28 28 0 0 0 29 0 V-166 M29 -166 H88 M81 -237 V86" fill="none" stroke="#7892ac" stroke-width="6" stroke-linejoin="round"/>
  <path d="M-211 -166 H29" stroke="#a0b8cc" stroke-width="8"/>
  <path fill="#8faeb9" opacity=".52" id="secondPond"/>
  <path id="lakeShape" fill="url(#lakeInk)" fill-rule="evenodd" stroke="#e6f6ff" stroke-opacity=".58" stroke-width="1.6"/>
  <path d="M49 -184V-148M45 -199V-208M45 -133V-125" stroke="#f2d3a4" stroke-width="6" stroke-linecap="round"/>
- <path d="M-202 -214l-7 20 7-3 7 3Z" fill="#dbeaf6"/><text class="north" x="-189" y="-197">北</text>
+ <path d="M-201 -214l-7 20 7-3 7 3Z" fill="#dbeaf6"/><text class="north" x="-189" y="-197">北</text>
  <text class="lakeText" x="-79" y="-76" text-anchor="middle">东门大湖</text>
  <g stroke="#eef9ff" stroke-width="1.6" opacity=".9">
   <path d="M-145 -127H-40 M-35 -200H-10L16.4 -155.1 M83 -202L53 -184L49 -166 M-63 11L-1.5 7.6 M67 34L-.6 28.4"/>
@@ -227,10 +238,13 @@ body.touring:not(.clean) #stage.touch #extras{bottom:var(--base)}
    <circle cx="-1.5" cy="7.6" r="4.6"/><circle cx="-.6" cy="28.4" r="4.6"/>
   </g>
  </g>
+ </g>
+ <g id="localFeatures"></g>
  <path id="trackLine" stroke="#e2f7ff" fill="none" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>
  <g id="myBearing"><circle r="16" fill="#41b6ff" fill-opacity=".22"/><path d="M0 -41L-21 -32L0 0L21 -32Z" fill="#b5e1ff55"/><path d="M0 -13L-9 9L0 5L9 9Z" stroke="#fff" stroke-linejoin="round" stroke-width="2.8" fill="#ed673e"/></g>
 </svg>
-<button data-place="12">湖心岛</button><button data-place="8">东门</button><button data-place="9">水杉大道</button><button data-place="11">湖岸</button><button data-place="5">弯道</button>
+</div>
+<nav id="mapZones" aria-label="切换片区"><button data-zone="5">东门大湖</button><button data-zone="0">湖畔初雪</button><button data-zone="4">教学楼</button></nav>
 </aside>
 <div id="extras">
 <button id="speaker" title="打开声音（M）" aria-label="打开声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="m16 9 6 6m0-6-6 6"/></svg></button>
@@ -251,7 +265,7 @@ body.touring:not(.clean) #stage.touch #extras{bottom:var(--base)}
 </main>
 <script>/*LIB*/</script><script>
 
-const places=["湖畔初雪","雪地足迹","我爱南林","湖面倒影","楼间连廊","大湖弯道","限速牌旁","湖岸救生圈","白马东门","水杉大道","大湖航拍","临水望湖","湖心岛","观天鹅"],codes=['lake','tracks','njfu','ripple','road','bend','speed','buoy','gate','avenue','sky','shore','island','swans'];
+const places=["湖畔初雪","雪地足迹","我爱南林","湖面倒影","教学楼连廊","大湖弯道","限速牌旁","湖岸救生圈","白马东门","水杉大道","大湖航拍","临水望湖","湖心岛","观天鹅"],codes=['lake','tracks','njfu','ripple','road','bend','speed','buoy','gate','avenue','sky','shore','island','swans'];
 const placeId=codes.indexOf(location.hash.slice(1)),isEast=placeId<0||placeId>=5;
 const isRoad=location.hash==='#road',choices=Array.from(document.querySelectorAll('#places button')),menu=document.getElementById('places'),sel=document.getElementById('place');
 const ui=id=>document.getElementById(id);
@@ -410,17 +424,18 @@ async function decodeShoes(){
 function footSound(snow,landing,soft,sprint){
  if(!onSound||!stepsEnabled||!shoeBuffer||audioCtx.state!=='running')return;
  const c=audioCtx,t=c.currentTime;
- if(!landing&&t-lastBeat<.29)return;
+ if(!landing&&t-lastBeat<.245)return;
  lastBeat=t;beatSide*=-1;
  const pair=(lastPair+1+Math.floor(Math.random()*3))%4;
  lastPair=pair;
  const id=(snow?0:8)+pair*2+(beatSide>0?1:0);
  const src=c.createBufferSource(),amp=c.createGain(),ear=c.createStereoPanner();
- src.buffer=shoeBuffer;src.playbackRate.value=(landing?.92:soft?.94:.98+sprint*.087)+.034*Math.random();
+ src.buffer=shoeBuffer;src.playbackRate.value=(landing?.913:soft?.947:.962+sprint*.075)+.034*Math.random();
  ear.pan.value=beatSide*.085;
- amp.gain.value=(landing?.89:soft?.29:.51+.14*sprint)*(.96+.08*Math.random());
+ amp.gain.value=(landing?.69:soft?.25:.49+.115*sprint)*(.96+.08*Math.random());
  src.connect(amp).connect(ear).connect(master);
- src.start(t,id*.60,.56)
+ // 每个切片占 0.6 秒，声音在切片的前 0.34 秒内自然收尾。
+ src.start(t,id*.60,.385)
 }
 function soundFrame(h,d){
  if(!onSound||audioCtx.state!=='running')return;
@@ -531,6 +546,7 @@ ui('clean').onclick=()=>setClean(true);
 ui('exitClean').onclick=()=>setClean(false);
 addEventListener('keydown',e=>{if(e.code==='Escape')menuOpen(false);if(/^Digit[0-9]$/.test(e.code))go([5,6,7,8,11,9,10,0,1,2][(Number(e.code.at(-1))||10)-1]);if(e.code==='Minus')go(3);if(e.code==='Equal')go(4)});
 /*WALKER*/
+/*ATLAS*/
 updatePlace(current);
 if(isEast){/*EAST*/}else if(isRoad){/*ROAD*/
 }else{/*LAKE*/

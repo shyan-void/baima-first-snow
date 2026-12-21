@@ -60,7 +60,7 @@ const walker=(()=>{
   fade=ease(fade,walking&&!air?1:0,k);
   if(air||landed){pace=dx=dz=0}
   else if(walking){
-   const stride=auto?.80:soft?.61:.805+.475*sprint;
+   const stride=auto?.84:soft?.63:.855+.455*sprint;
    const delta=Math.hypot(x,z)/stride;
    pace+=delta;phase+=2*Math.PI*delta;dx+=x;dz+=z;rest=0;
   }else if((rest+=dt)>.21){pace=dx=dz=0}
