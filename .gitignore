@@ -7,6 +7,7 @@
 !/src/
 /src/*
 !/src/page.html
+!/src/winter.js
 !/src/atlas.js
 !/src/explore.js
 !/src/footsteps.mp3
@@ -32,3 +33,5 @@
 /models/*
 !/models/island.py
 !/previews/swans.jpg
+
+!/previews/dusk.jpg

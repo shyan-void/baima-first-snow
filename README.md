@@ -6,6 +6,16 @@
 
 [![大湖弯道，路边积雪里有一串脚印](previews/bend.jpg)](https://shyan-void.github.io/baima-first-snow/)
 
+## 5.3 暮雪亮灯
+
+[大湖看天鹅](https://shyan-void.github.io/baima-first-snow/?light=dusk&snow=heavy#swans)　·　[湖畔看倒影](https://shyan-void.github.io/baima-first-snow/?light=dusk&snow=heavy#lake)　·　[连廊看窗灯](https://shyan-void.github.io/baima-first-snow/?light=dusk&snow=light#road)
+
+[![暮雪中的湖畔，窗灯倒映在水面](previews/dusk.jpg)](https://shyan-void.github.io/baima-first-snow/?light=dusk&snow=heavy#lake)
+
+点底部云朵图标打开「天气」，可以切换白天、暮色和三档雪量。电脑按 L 也能切换光线。时段和雪量在同一标签页的三个片区之间保留。暮色灯光是艺术化设计。
+
+在喜欢的地方站稳，点「拍照」→「复制视角」，将复制的网址发给朋友。它会带上游戏内的位置、方向、变焦和天气。不同屏幕的取景范围会有差别，脚印和天鹅的动作不会同步。若浏览器限制剪贴板，长按出现的网址复制即可。
+
 ## 湖心岛与黑天鹅
 
 [站在岸边看天鹅](https://shyan-void.github.io/baima-first-snow/#swans)　·　[去岛上走走](https://shyan-void.github.io/baima-first-snow/#island)
@@ -18,7 +28,7 @@
 
 [东门大湖](https://shyan-void.github.io/baima-first-snow/#bend)　·　[湖畔初雪](https://shyan-void.github.io/baima-first-snow/#lake)　·　[教学楼连廊](https://shyan-void.github.io/baima-first-snow/#road)
 
-点「地图」或按 G，看红色箭头定位和转向。点地图下方的片区名即可切换，片区之间会重新加载。进入教学楼后点图上的「连廊」，可以直接落到地面。点「起点」回到原来的空中视角。
+点「地图」或按 G，看红色箭头定位和转向。点地图下方的片区名即可切换，片区之间会重新加载。进入教学楼后点图上的「连廊」，可以直接落到地面。点「起点」回到原来的空中视角。走上连廊旁的积雪，回头能看到自己留下的鞋印。
 
 ## 第一次来
 
@@ -31,8 +41,8 @@
 | 走动、转头 | WASD 或方向键移动，按住鼠标拖动转头 | 左手推摇杆，右手滑动画面 |
 | 跳跃、蹲下 | 空格跳跃，按住 Ctrl 或 C 蹲下 | 点「跳跃」，点「蹲下」后再点「起身」 |
 | 奔跑 | 按住 Shift 移动 | 将摇杆推到最外圈 |
-| 拉近看湖面 | 滚动鼠标滚轮 | 双指缩放 |
-| 俯瞰湖区 | F 起降，Q 降低、E 升高 | 点「看航拍」，拖动高度条 |
+| 拉近画面 | 滚动鼠标滚轮 | 双指缩放 |
+| 俯瞰校园 | F 起降，Q 降低、E 升高 | 点「看航拍」，拖动高度条 |
 | 找路 | G 打开当前地图，右上角切换景点 | 点「地图」或右上角景点名 |
 | 切换声音、拍照 | M 切换声音，P 拍照 | 点小喇叭或「拍照」 |
 | 重新显示按键 | 点右上角「显示按键」，或按 H、Esc | 点右上角「显示按键」 |
@@ -45,7 +55,7 @@
 
 ## 关于场景
 
-这是一个个人制作的 3D 校园漫游项目。当前版本为 5.2「雪中漫步」，包含东门大湖、另一处湖畔雪地和楼间连廊，共 14 个视点。各片区通过地图或景点菜单切换。
+这是一个个人制作的 3D 校园漫游项目。当前版本为 5.3「暮雪亮灯」，包含东门大湖、另一处湖畔雪地和楼间连廊，共 14 个视点。各片区通过地图或景点菜单切换。
 
 步行镜头参考了在校园里拍摄的视频。湖岸、弯道、校门和楼距依据画面估算，部分远景经过简化。岛形、木屋外观和四只黑天鹅的活动范围是艺术化估计。登岛是游戏功能，地图仅供游戏内探索。场景还参考了[白马校区地图](https://bmxq.njfu.edu.cn/zhfw/xqdt/index.html)、[校园风光](https://bmxq.njfu.edu.cn/xyfg/20240623/i308290.html)和 JackGu 摄影的[《初雪漫过白马》](https://www.douyin.com/video/7719574676275547392)。
 
@@ -62,6 +72,7 @@
 | `src/road.js` | 楼间连廊与道路 |
 | `src/page.html` | 界面、音效、拍照和场景切换 |
 | `src/explore.js` | 三个场景共用的步行、跑跳和蹲起 |
+| `src/winter.js` | 天气切换、暮色光照和窗灯 |
 | `src/atlas.js` | 三个片区的地图、景点跳转及方向标记 |
 | `src/footsteps.mp3` | 实录脚步声，缩短雪声的尾音，混入鞋底落地声，平衡两种地面的音量 |
 | `vendor/` | Three.js 和[原始许可](vendor/LICENSE.txt) |

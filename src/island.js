@@ -88,6 +88,12 @@ const birds=(()=>{
   c*=mix(.75+.25*smoothstep(.16,.64,local.y),1.,snow);
   c*=1.-.245*smoothstep(1.05,1.36,local.y)*(1.-smoothstep(1.36,1.52,local.y))*(1.-snow);
   c+=mix(vec3(.16,.121,.097)*textureGrain,vec3(-.112,-.068,-.028)+.066*(n(p.xz*77.)-.45),snow);
+  if(twilight>.5&&abs(local.x)<.56&&local.y<1.17&&local.z<-.06){
+   vec2 inset=vec2(local.x+.12,local.y-.85);
+   float door=exp(-dot(inset,inset)*6.)*(.89+.10*cos(local.x*48.));
+   float wood=.85+.15*smoothstep(.03,.08,fract(local.x/.144));
+   emission=vec3(.92,.48,.156)*wood*(.074+.81*door)*smoothstep(-1.31,-.27,local.z);
+  }
   gl_FragColor=vec4(air(c,p),1.);
  }`,{side:T.DoubleSide});
  const cabin=new T.Mesh(hut,cabinMat);
@@ -112,6 +118,10 @@ const birds=(()=>{
   vec3 c=col*wrap+vec3(.56,.7,1.)*(.083*rim+.102*sheen);
   c+=(n(local.xy*199.+local.z*134.)-.5)*.021;
   c*=.73+.27*smoothstep(.0,.128,p.y);
+  if(twilight>.5){
+   float backlight=.25+.75*max(0.,dot(N,normalize(vec3(-.4,.75,1.))));
+   emission+=vec3(.164,.215,.30)*(.74*rim+.46*sheen)*backlight+vec3(.22,.04,.006)*max(col.r-col.g,0.);
+  }
   gl_FragColor=vec4(air(c,p),1.);
  }`,{side:T.DoubleSide});
 

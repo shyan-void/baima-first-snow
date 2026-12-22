@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 雪中漫步 5.2</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 暮雪亮灯 5.3</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;background:#becde1;color:white;font:14px system-ui,"Microsoft Yahei",sans-serif}
@@ -30,7 +30,7 @@ body.clean #exitClean{display:flex}
 #exitClean kbd{padding:1px 5px;font:12px system-ui;border:1px solid #ffffff78;border-radius:5px;letter-spacing:0}
 #stage.touch #exitClean{height:44px;padding:0 16px}
 #stage.touch #exitClean kbd{display:none}
-body.clean :is(#bar,#extras,#joy,#heightPanel,#places){visibility:hidden}
+body.clean :is(header,footer,#bar,#extras,#joy,#heightPanel,#places){visibility:hidden}
 body.clean :is(header,#bar,#joy,footer,#places,#heightPanel){opacity:0!important;pointer-events:none}
 #clean{padding:0;width:38px}
 @media(max-width:900px){#bar{gap:5px}#bar button{font-size:12px}#clean{width:34px}#mode,#place{padding:0 11px}}
@@ -211,6 +211,36 @@ body.touring:not(.clean) #stage.touch #extras{bottom:var(--base)}
 #stage.short #mapZones button{font-size:10px;height:26px}
 #stage.short #mapPane button{height:21px;font-size:10px;padding:0 4px}
 body.mapped #stage #joy span{display:none}
+#weatherKey.evening{color:#ffe2b0;border-color:#ffd59b91}
+#weatherKey[aria-expanded=true]{background:#ebf5ff;color:#12283e}
+#weather{position:absolute;z-index:7;bottom:calc(100% + 11px);right:0;width:253px;border:1px solid #d6ecff54;border-radius:20px;padding:13px;background:linear-gradient(135deg,#203950f7,#0f1d30f5);box-shadow:0 12px 40px #020c1e49;backdrop-filter:blur(17px)}
+#weather .weatherHead{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px 4px;letter-spacing:2px;font-size:13px;color:#ecf5ff}
+#stage #weather #weatherClose{width:27px;height:27px;padding:0;border:none;background:#eef6ff11}
+#lightChoices,#snowChoices{display:flex;gap:6px}
+#stage #extras #weather button[data-setting]{flex:1;min-width:0;padding:0 6px;border-radius:12px;outline:none;background:#a0c9fa14;border-color:transparent;letter-spacing:1px}
+#stage #extras #weather button[data-setting=light]{height:53px;background:linear-gradient(160deg,#7089ab,#364e6b)}
+#stage #extras #weather button[data-value=dusk]{background:linear-gradient(160deg,#22344d,#71504b);color:#ffeac6}
+#stage #extras #weather #lightChoices [aria-pressed=true]{border-color:white;box-shadow:inset 0 0 0 1px white}
+#snowChoices{margin-top:9px}
+#stage #extras #weather #snowChoices [aria-pressed=true]{background:#e2effe;color:#19344f}
+#stage #weather button:focus-visible{outline:2px solid #ffe1b1!important}
+#stage.touch #extras #weatherKey{padding:0;width:37px;height:37px}
+#stage.touch #weatherKey span,body.touring #stage #weatherKey,body.touring #weather{display:none}
+#stage.touch #weather{left:50%;right:auto;transform:translateX(-50%)}
+#stage.short #weather{padding:9px}
+#stage.short #extras #weather button[data-setting=light]{height:39px}
+#stage.short #weather .weatherHead{margin-bottom:4px}
+#stage.short #weather #snowChoices{margin-top:5px}
+#stage.short #extras #weatherKey{height:34px;width:34px}
+#stage.touch.compact #extras #snap{padding:0 8px}
+#stage:not(.touch) footer{max-width:calc(100% - 740px)}
+@media(max-width:1160px){#stage:not(.touch) footer{left:3.5%;transform:none;max-width:54%;font-size:12px;white-space:normal}}
+@media(max-width:815px){#stage:not(.touch) footer{bottom:calc(6% + 51px);max-width:90%;font-size:11px}#stage:not(.touch) #weatherKey span{display:none}}
+#viewLink{position:absolute;bottom:68px;left:10%;width:80%;font:14px sans-serif;border:0;border-radius:10px;padding:12px;user-select:text;-webkit-user-select:text;touch-action:auto}
+#viewLink[hidden]{display:none}
+#album nav{gap:9px}
+#album #copyView{background:#274667;border-color:#87b2d4;color:#ebf6ff}
+@media(max-width:680px){#album #shotHelp{display:none}#album nav :is(a,button){padding:0 10px;font-size:12px;letter-spacing:0}}
 </style></head><body>
 <main id="stage">
 <header><strong>白马 · 初雪</strong><small>南京林业大学　白马校区</small></header>
@@ -248,6 +278,15 @@ body.mapped #stage #joy span{display:none}
 </aside>
 <div id="extras">
 <button id="speaker" title="打开声音（M）" aria-label="打开声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button id="weatherKey" aria-expanded="false" aria-controls="weather" title="天气与光线（L 切换白天和暮色）" aria-label="天气与光线"><svg viewBox="0 0 24 24"><path d="M8 2v3M1 9h3M2.9 3.9 5 6m8-2-2 2M4.7 12A4.5 4.5 0 1 1 12 8"/><path d="M8 18a4 4 0 1 1 .5-8A6 6 0 0 1 20 12a3 3 0 0 1-.5 6Z"/><path d="M10 21h.1M15 21h.1"/></svg><span>天气</span></button>
+<section id="weather" aria-label="天气与光线" hidden>
+ <div class="weatherHead">天气与光线<button id="weatherClose" aria-label="关闭天气面板"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div id="lightChoices">
+  <button data-setting="light" data-value="day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>白天</button>
+  <button data-setting="light" data-value="dusk"><svg viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7.6 7.6 0 0 0 10 10Z"/><path d="M17 2v6m-3-3h6"/></svg>暮色</button>
+ </div>
+ <div id="snowChoices"><button data-setting="snow" data-value="still">停雪</button><button data-setting="snow" data-value="light">细雪</button><button data-setting="snow" data-value="heavy">大雪</button></div>
+</section>
 <button id="hold" hidden title="暂停漫游" aria-label="暂停漫游"><svg viewBox="0 0 24 24"><path id="holdIcon" d="M8 5v14m8-14v14" stroke-width="3.5"/></svg></button>
 <button id="takeOver" hidden title="从当前的位置继续自由探索">从这里走</button>
 <button id="tour"><svg viewBox="0 0 24 24"><path id="tourIcon" d="M6 4 20 12 6 20Z"/></svg><span>环湖漫游</span></button>
@@ -255,7 +294,7 @@ body.mapped #stage #joy span{display:none}
 <div id="progress"></div><div role="status" id="notify" hidden></div>
 <section id="album" role="dialog" aria-label="照片预览" hidden>
 <img alt="当前场景的照片" id="imageView">
-<nav><button id="backShot">返回场景</button><span id="shotHelp"></span><a id="saveShot" download="白马初雪.png">保存照片</a></nav></section>
+<nav><button id="backShot">返回场景</button><span id="shotHelp"></span><button id="copyView" title="复制带有游戏位置和天气的试玩网址">复制视角</button><a id="saveShot" download="白马初雪.png">保存照片</a></nav><input id="viewLink" readonly hidden aria-label="长按复制视角网址"></section>
 <div id="moves" role="group" aria-label="地面动作">
 <button id="crouch" aria-label="蹲下或起身" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="m5 14 4-5 4-1 3 5 5 1M12 9l-4 7 8-1-1 6M8 16l-4 5h5"/></svg><span>蹲下</span></button>
 <button id="jump" aria-label="跳跃"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="m4 4 5 5 4-1 6-6M11 9l-1 5 6-2 4 4M10 14l-2 5-5 2"/></svg><span>跳跃</span></button>
@@ -297,8 +336,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script><script>
 
 const places=["湖畔初雪","雪地足迹","我爱南林","湖面倒影","教学楼连廊","大湖弯道","限速牌旁","湖岸救生圈","白马东门","水杉大道","大湖航拍","临水望湖","湖心岛","观天鹅"],codes=['lake','tracks','njfu','ripple','road','bend','speed','buoy','gate','avenue','sky','shore','island','swans'];
-const placeId=codes.indexOf(location.hash.slice(1)),isEast=placeId<0||placeId>=5;
-const isRoad=location.hash==='#road',choices=Array.from(document.querySelectorAll('#places button')),menu=document.getElementById('places'),sel=document.getElementById('place');
+// 有些聊天应用转发时会截掉井号后的景点名。
+const sharedId=Number((new URL(location.href).searchParams.get('view')||'x').split(',')[0]);
+const sharedPlace=!location.hash&&Number.isInteger(sharedId)&&codes[sharedId];
+const placeId=codes.indexOf(location.hash.slice(1)||sharedPlace),isEast=placeId<0||placeId>=5;
+const isRoad=placeId===4,choices=Array.from(document.querySelectorAll('#places button')),menu=document.getElementById('places'),sel=document.getElementById('place');
 const ui=id=>document.getElementById(id);
 let toastTimer;
 function announce(note){
@@ -502,6 +544,7 @@ function requestPhoto(){
  menuOpen(false);window.dispatchEvent(new Event("blur"));photoWanted=true;photoBlob=null
 }
 function donePhoto(){
+ ui('viewLink').hidden=true;ui('copyView').textContent='复制视角';
  ui('album').hidden=true;photoOpen=false;ui('imageView').removeAttribute('src');ui('saveShot').removeAttribute('href');
  if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl='';photoBlob=null;
  ui('backShot').blur()
@@ -751,6 +794,199 @@ function setupMap(camera,{shores=[],route=[],views=[],road,schools=[],dorms=[],t
  return sync
 }
 
+// 同一标签页内跨场景保留时段和雪量。分享链接可指定初始光线。
+const winter=(()=>{
+ const field=ui('weather'),button=ui('weatherKey'),url=new URL(location.href);
+ const choices=Array.from(field.querySelectorAll('button[data-setting]'));
+ let start='day',amount='light';
+ try{
+  start=sessionStorage.getItem('baima.light')||start;
+  amount=sessionStorage.getItem('baima.snow')||amount
+ }catch{}
+ const requested=url.searchParams.get('light'),flakes=url.searchParams.get('snow');
+ if(requested)start=requested;
+ if(flakes)amount=flakes;
+ const dark={value:start==='dusk'?1:0},snow={value:amount==='still'?0:amount==='heavy'?2:1};
+ let repaint=()=>{},halos;
+ const label=()=>[dark.value?'dusk':'day',['still','light','heavy'][snow.value]];
+ function update(){
+  const [light,fall]=label();
+  for(const b of choices)b.setAttribute('aria-pressed',String(b.dataset.value===(b.dataset.setting==='light'?light:fall)));
+  button.classList.toggle('evening',!!dark.value);
+  if(halos)halos.visible=!!dark.value;
+  try{
+   sessionStorage.setItem('baima.light',light);
+   sessionStorage.setItem('baima.snow',fall)
+  }catch{}
+ }
+ function open(show){
+  field.hidden=!show;button.setAttribute('aria-expanded',String(show));
+  if(show)menuOpen(false)
+ }
+ function change(name,value){
+  if(name==='light')dark.value=Number(value==='dusk');
+  else snow.value=['still','light','heavy'].indexOf(value);
+  update();
+  try{
+   const u=new URL(location.href);
+   u.searchParams.delete('light');u.searchParams.delete('snow');
+   if(u.href!==location.href)history.replaceState(null,'',u.href)
+  }catch{}
+  repaint()
+ }
+ for(const b of choices)b.onclick=()=>change(b.dataset.setting,b.dataset.value);
+ button.onclick=()=>open(field.hidden);
+ ui('weatherClose').onclick=()=>open(false);
+ addEventListener('pointerdown',e=>{if(!field.contains(e.target)&&!button.contains(e.target))open(false)});
+ addEventListener('keydown',e=>{
+  if(['Escape','KeyP','KeyT','KeyH','KeyG'].includes(e.code))open(false);
+  if(e.code==='KeyL'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!photoOpen&&!tourOn){
+   change('light',dark.value?'day':'dusk');announce(dark.value?'暮雪亮灯':'白日初雪')
+  }
+ },true);
+ update();
+ const lamps=[];
+ function lamp(x,y,z,power=1){lamps.push({x,y,z,power})}
+ function connect(T,scene,uniforms,redraw){
+  repaint=redraw;
+  // 用同一批灯位烘焙路面的漫反射，避免几十个动态光源逐像素叠加。
+  const sheet=document.createElement('canvas');sheet.width=sheet.height=1024;
+  const q=sheet.getContext('2d');
+  q.fillStyle='black';q.fillRect(0,0,1024,1024);
+  q.translate(512,512);q.scale(1024/448,1024/448);q.translate(96,92);
+  q.globalCompositeOperation='lighter';
+  function pool(x,z,r,level){
+   const g=q.createRadialGradient(x,z,0,x,z,r);
+   for(const [v,a] of [[0,1],[.28,.74],[.58,.28],[1,0]])g.addColorStop(v,'rgba(255,255,255,'+level*a+')');
+   q.fillStyle=g;q.fillRect(x-r,z-r,2*r,2*r)
+  }
+  for(const a of lamps)pool(a.x,a.z,Math.max(a.y*1.46,4),.88*a.power);
+  if(isEast){
+   for(let i=-12;i<=12;i+=4)pool(50,-166+i,5.5,.68);
+   pool(-36,-133.85,2.18,.61)
+  }
+  const glow=new T.CanvasTexture(sheet);glow.flipY=false;uniforms.poolMap.value=glow;
+  // 面向相机的柔光也参与镜像渲染。深度测试让建筑、树干正确遮住光源。
+  const geom=new T.PlaneGeometry(1,1);
+  const m=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+   vertexShader:`
+    varying vec2 beam;varying float strength;
+    void main(){
+     vec4 v=viewMatrix*vec4(instanceMatrix[3].xyz,1.);
+     float dist=max(1.,-v.z);
+     strength=instanceMatrix[0][0]*exp(-dist*.006);
+     beam=position.xy*2.;
+     v.xy+=beam*(2.55+.012*dist);
+     v.z+=.18;
+     gl_Position=projectionMatrix*v;
+    }`,
+   fragmentShader:`
+    varying vec2 beam;varying float strength;
+    void main(){
+     float r=length(beam);
+     float core=length(beam*vec2(.63,1.42));
+     float a=1.57*exp(-core*core*660.)+.44*exp(-r*14.)+.175*exp(-r*4.6);
+     a*=1.-smoothstep(.64,1.,r);
+     gl_FragColor=vec4(vec3(1.,.733,.391)*a*strength,1.);
+    }`});
+  halos=new T.InstancedMesh(geom,m,lamps.length);
+  lamps.forEach(({x,y,z,power},i)=>halos.setMatrixAt(i,new T.Matrix4().makeScale(power,1,1).setPosition(x,y,z)));
+  halos.frustumCulled=false;halos.renderOrder=7;halos.visible=!!dark.value;
+  scene.add(halos)
+ }
+ return {dark,snow,connect,lamp,label,open}
+})();
+
+const winterShader=`
+uniform float twilight;
+uniform sampler2D poolMap;
+vec3 emission=vec3(0.);
+float glowField(vec3 p){
+ vec2 uv=(p.xz+vec2(96.,92.))/448.+.5;
+ return texture2D(poolMap,clamp(uv,.001,.999)).r;
+}
+vec3 evening(vec3 c,vec3 p,float d){
+ float haze=1.-exp(-d*.00385-.000007*d*d);
+ vec3 farColor=vec3(.233,.313,.477)+.048*smoothstep(0.,18.,p.y);
+ vec3 diffuse=c*vec3(.405,.519,.673)+vec3(.008,.021,.052);
+ if(p.y<10.&&d<210.){
+  float glow=glowField(p)*(1.-smoothstep(3.5,10.,p.y));
+  diffuse+=vec3(1.,.61,.234)*glow*(.13+.53*c.r);
+ }
+ return mix(diffuse,farColor,haze)+emission*exp(-d*.0032);
+}
+vec3 nightSky(vec3 d,float cloud){
+ float glow=pow(max(0.,dot(d,normalize(vec3(-.72,.044,-.68)))),5.);
+ float band=exp(-pow(abs(d.y-.025)*5.5,1.35));
+ vec3 col=mix(vec3(.324,.416,.59),vec3(.066,.133,.283),smoothstep(-.03,.58,d.y+.07*cloud));
+ col+=vec3(.264,.103,.014)*band*(.22+.78*glow)+cloud*vec3(.14,.126,.124);
+ return col;
+}
+`;
+const litPane=`
+ if(twilight>.5&&abs(nor.y)<.44){
+  vec2 grid=ceil(sizePane/vec2(4.9,4.6));
+  vec2 cell=floor(st*grid);
+  vec2 coord=fract(st*grid);
+  vec3 id=floor(originPane*3.17);
+  float pick=n(id.xz+id.y*vec2(17.,5.)+cell*vec2(9.,31.));
+  if(pick<.36){
+   float temperature=n(id.zy+cell*vec2(2.,3.));
+   vec3 bulb=mix(vec3(1.,.57,.214),vec3(1.,.878,.635),temperature);
+   float lit=.34+.56*n(id.xy+cell.yx*13.);
+   float slat=.92-.13*sin(coord.x*43.);
+   float blind=1.-.48*smoothstep(.47,.5,coord.x)*step(.64,temperature);
+   float mullion=smoothstep(.0,.035,min(min(coord.x,1.-coord.x),min(coord.y,1.-coord.y)));
+   float curtainLine=.68+.32*smoothstep(.08,.47,coord.y);
+   emission=bulb*lit*slat*blind*curtainLine*(.39+.61*mullion);
+  }
+ }`;
+
+
+// 只记录游戏世界坐标、镜头和天气，不需要定位或上传照片。
+let getViewLink;
+function bindShare(cam,read,apply,allowed){
+ const data=new URL(location.href).searchParams.get('view');
+ if(data){
+  const parts=data.split(',');
+  const [id,x,z,h,yaw,pitch,lens]=parts.map(Number);
+  if(parts.length===7&&parts.every(v=>/^-?\d{1,4}(\.\d{1,6})?$/.test(v))&&id===current&&
+    (h===0||(h>=+ui('heightSlide').min&&h<=+ui('heightSlide').max))&&Math.abs(yaw)<=6.29&&
+    Math.abs(pitch)<=1.49&&lens>=.46&&lens<=1.22&&allowed(x,z,h)){
+    apply({x,z,h,yaw,pitch,lens})
+  }
+ }
+ getViewLink=()=>{
+  const link=new URL('https://shyan-void.github.io/baima-first-snow/');
+  const [time,snow]=winter.label();
+  link.searchParams.set('light',time);link.searchParams.set('snow',snow);
+  const {x,y,z}=cam.position;
+  const {lens,flying}=read();
+  const a=cam.rotation.y%(Math.PI*2),b=cam.rotation.x;
+  const h=flying?y:0;
+  if(allowed(x,z,h)){
+   const packed=[current,x,z,h,a,b,lens].map(v=>Number(v.toFixed(5))).join(',');
+   link.searchParams.set('view',packed)
+  }
+  link.hash=codes[current];
+  return link.href.replaceAll('%2C',',')
+ }
+}
+ui('copyView').onclick=async()=>{
+ const field=ui('viewLink'),btn=ui('copyView');
+ const link=getViewLink();
+ let copied=false;
+ try{await navigator.clipboard.writeText(link);copied=true}catch{}
+ if(!photoOpen)return;
+ if(!copied){
+  field.value=link;field.hidden=false;field.focus();field.select();
+  try{copied=document.execCommand('copy')}catch{}
+ }
+ field.hidden=copied;
+ btn.textContent=copied?'已复制':'长按复制';
+ if(!copied)field.setSelectionRange(0,link.length)
+};
+
 updatePlace(current);
 if(isEast){
 
@@ -764,11 +1000,13 @@ const scene=new T.Scene,cam=new T.PerspectiveCamera(47,1,.16,608),mirror=cam.clo
 function tex(n,fn){let c=document.createElement('canvas');c.width=c.height=n;fn(c.getContext('2d'),n);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t}
 const noise=tex(512,(q,n)=>{let data=q.createImageData(n,n);for(let k=0;k<n*n*4;k+=4){data.data[k]=rand()*255;data.data[k+1]=rand()*255;data.data[k+2]=rand()*255;data.data[k+3]=255}q.putImageData(data,0,0)});noise.anisotropy=1;
 const common=`
+${winterShader}
 uniform sampler2D noiseMap;
 float n(vec2 p){return texture2D(noiseMap,(p+.5)/512.).r;}
 float fb(vec2 p){return n(p)*.54+n(p*2.13)*.25+n(p*4.23)*.14+n(p*9.67)*.07;}
 vec3 air(vec3 c,vec3 p){
   float d=distance(cameraPosition,p);
+  if(twilight>.5)return evening(c,p,d);
   float fog=1.-exp(-.00146*d-.0000035*d*d);
   return mix(c,mix(vec3(.452,.575,.743),vec3(.64,.733,.836),smoothstep(193.,426.,d))+.023*smoothstep(5.,26.,p.y),fog);
 }
@@ -777,7 +1015,7 @@ float edge(vec2 p){
  return 1.-smoothstep(.15,.95,min(a.x,a.y));
 }
 `;
-const uniforms={noiseMap:{value:noise},refl:{value:wet.texture},viewSize:{value:new T.Vector2},eyes:{value:cam.position}};
+const uniforms={twilight:winter.dark,poolMap:{value:null},noiseMap:{value:noise},refl:{value:wet.texture},viewSize:{value:new T.Vector2},eyes:{value:cam.position}};
 function shader(v,f,options={}){return new T.ShaderMaterial({uniforms,vertexShader:v,fragmentShader:common+f,...options})}
 
 const sky=new T.Mesh(new T.SphereGeometry(540,48,28),shader(`
@@ -791,6 +1029,7 @@ void main(){
  vec3 c=mix(vec3(.515,.658,.82),vec3(.362,.487,.642),smoothstep(-.05,.75,d.y+.3*cloud));
  c+=vec3(.05,.052,.041)*glow+.169*cloud*smoothstep(0.,.26,d.y);
  c+=.122*(veil-.53);c=mix(c,vec3(.68,.746,.847),.124);
+ if(twilight>.5)c=nightSky(d,cloud);
  gl_FragColor=vec4(c,1.);}`,{side:T.BackSide,depthWrite:false}));sky.renderOrder=-9;sky.frustumCulled=false;scene.add(sky);
 const box=new T.BoxGeometry(),rod=new T.CylinderGeometry(.68,1,1,7,1,true),round=new T.CylinderGeometry(1,1,1,12),sprig=new T.PlaneGeometry(),tmp=new T.Object3D,up=V(0,1,0),batches=new Map(),collide=[];
 function batch(geo,col,kind){let id=kind+'_'+geo.id+'_'+Math.floor(tmp.position.z/98);if(!batches.has(id))batches.set(id,{geo,kind,data:[]});tmp.updateMatrix();batches.get(id).data.push(tmp.matrix.clone(),col)}
@@ -801,15 +1040,28 @@ const steel=0x414a59,silver=0xabb3c3,stone=0xc0c4ca,black=0x232a35,white=0xeff6f
 function clip(x,z,w,d){collide.push([x-w/2-.29,x+w/2+.29,z-d/2-.29,z+d/2+.29])}
 const vertex=`
 varying vec3 p,N,C;varying vec2 st;
+#ifdef GLASS
+varying vec3 originPane;varying vec2 sizePane;
+#endif
+
 void main(){
 vec4 world=instanceMatrix*vec4(position,1.);
 p=world.xyz;st=uv;C=instanceColor;
 mat3 m=mat3(instanceMatrix);
+#ifdef GLASS
+originPane=instanceMatrix[3].xyz;
+sizePane=vec2(max(length(m[0]),length(m[2])),length(m[1]));
+#endif
+
 N=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
 gl_Position=projectionMatrix*viewMatrix*world;
 }`;
 const fragment=`
 varying vec3 p,N,C;varying vec2 st;
+#ifdef GLASS
+varying vec3 originPane;varying vec2 sizePane;
+#endif
+
 uniform sampler2D leaves,twigs;
 void main(){
 vec3 nor=normalize(N),v=normalize(cameraPosition-p);
@@ -830,6 +1082,7 @@ col+=((n(floor(b))-.5)*.058+edge(b)*.029)*(1.-smoothstep(16.,43.,d))+.033*(fb(uv
 col-=.022*edge(uv/vec2(2.1,4.1));
 #endif
 #ifdef GLASS
+${litPane}
 vec3 rr=reflect(-v,nor);float fres=pow(1.-abs(dot(v,nor)),3.);
 vec2 w=uv+rr.xy*.37;
 float level=C.r;
@@ -1125,6 +1378,7 @@ float rect(vec2 p,vec2 halfsize,float radius){
   vec3 skyRef=texture2D(roadReflection,clamp(vec2(samplePos.x,1.-samplePos.y)+offset,.003,.997),.97).rgb;
   float wetness=smoothstep(-.12,.26,(n0-.5)*.62+(n1-.5)*.14+track*.27+.08);
   float fres=pow(1.-abs(view.y),3.);
+  if(twilight>.5)emission+=max(skyRef-vec3(.38,.33,.32),vec3(0.))*(.12+.56*fres)*wetness;
   asphalt=mix(asphalt,skyRef*(.82+.14*grain),(.071+.67*fres)*(.42+.56*wetness));
   if(x>19.&&abs(z+166.)<27.){
    float zz=abs(z+166.);
@@ -1196,6 +1450,7 @@ void main(){
  vec3 base=vec3(.139,.219,.321)+.05*fb(u*.72)+.038*slope.y;
  float percent=.158+.291*f;
  vec3 col=mix(base,reflected,percent);
+ if(twilight>.5)emission+=max(reflected-vec3(.23,.30,.43),vec3(0.))*vec3(.77,.57,.27)*(.46+percent);
  if(swanView>.5&&abs(u.x+36.)<25.&&abs(u.y+144.)<10.){
   float ripple=0.,shade=0.;
   for(int k=0;k<3;k++){
@@ -1247,12 +1502,21 @@ function wood(x,z,h,rad,sup=true,close=false,baseH=bank(x,z)){
   let mid=a.clone().add(V(.57*Math.sin(az)*s,s*rnd(.19,.52),.57*Math.cos(az)*s));
   let end=mid.clone().add(V(.48*Math.sin(az+.16)*s,s*rnd(.24,.66),.45*Math.cos(az+.16)*s));
   line(a,mid,w,woodColor,F,branchesGeo);line(mid,end,w*.72,woodColor,F,tipRod);
+  if((close||sup)&&i%4!==0&&s>.39){
+   const rise=V(0,w*.83,0);
+   line(a.clone().add(rise),mid.clone().add(rise),w*.61,0xced9e5,S,tipRod)
+  }
   if(close||sup&&i%3===0){
    for(let sign of [-1,1]){
     let a1=mid.clone().lerp(end,rnd(-.27,.49)),f=az+sign*rnd(.48,1.28),ll=s*rnd(.21,.46);
     let b=a1.clone().add(V(Math.sin(f)*ll,ll*rnd(.46,1.66),Math.cos(f)*ll));
     line(a1,b,w*.52,woodColor,F,tipRod);
-    if(close){let d=b.clone().add(V(.073*Math.cos(f),ll*.51,.067*Math.sin(f)));line(b,d,w*.21,woodColor,F,tipRod)}
+    if(close){
+     let d=b.clone().add(V(.073*Math.cos(f),ll*.51,.067*Math.sin(f)));
+     line(b,d,w*.21,woodColor,F,tipRod);
+     const fork=a1.clone().lerp(b,.64);
+     line(fork,fork.clone().add(V(.55*ll*Math.sin(az),ll*.68,.61*ll*Math.cos(az))),.36*w,woodColor,F,tipRod)
+    }
    }
   }
  }
@@ -1380,6 +1644,7 @@ function lamp(x,z,a,banners=true,base=bank(x,z)){
  let c=Math.cos(a),s=Math.sin(a),dark=0x26343f;
  pole(x,z,base,7.24,.059,dark);pole(x,z,base,.78,.087,dark);
  let p=V(x,base+7.21,z),t=V(x-.76*s,base+7.52,z-.76*c);
+ winter.lamp(t.x,t.y-.065,t.z);
  line(p,t,.042,dark);B(t.x,t.y,t.z,.21,.078,.66,dark,0,a);B(t.x,t.y+.043,t.z,.19,.025,.65,white,S,a);
  if(banners){
  for(let k of [2.43,4.25])B(x,base+k,z,1.38,.037,.042,dark,0,a);
@@ -1651,6 +1916,12 @@ const birds=(()=>{
   c*=mix(.75+.25*smoothstep(.16,.64,local.y),1.,snow);
   c*=1.-.245*smoothstep(1.05,1.36,local.y)*(1.-smoothstep(1.36,1.52,local.y))*(1.-snow);
   c+=mix(vec3(.16,.121,.097)*textureGrain,vec3(-.112,-.068,-.028)+.066*(n(p.xz*77.)-.45),snow);
+  if(twilight>.5&&abs(local.x)<.56&&local.y<1.17&&local.z<-.06){
+   vec2 inset=vec2(local.x+.12,local.y-.85);
+   float door=exp(-dot(inset,inset)*6.)*(.89+.10*cos(local.x*48.));
+   float wood=.85+.15*smoothstep(.03,.08,fract(local.x/.144));
+   emission=vec3(.92,.48,.156)*wood*(.074+.81*door)*smoothstep(-1.31,-.27,local.z);
+  }
   gl_FragColor=vec4(air(c,p),1.);
  }`,{side:T.DoubleSide});
  const cabin=new T.Mesh(hut,cabinMat);
@@ -1675,6 +1946,10 @@ const birds=(()=>{
   vec3 c=col*wrap+vec3(.56,.7,1.)*(.083*rim+.102*sheen);
   c+=(n(local.xy*199.+local.z*134.)-.5)*.021;
   c*=.73+.27*smoothstep(.0,.128,p.y);
+  if(twilight>.5){
+   float backlight=.25+.75*max(0.,dot(N,normalize(vec3(-.4,.75,1.))));
+   emission+=vec3(.164,.215,.30)*(.74*rim+.46*sheen)*backlight+vec3(.22,.04,.006)*max(col.r-col.g,0.);
+  }
   gl_FragColor=vec4(air(c,p),1.);
  }`,{side:T.DoubleSide});
 
@@ -1875,7 +2150,8 @@ for(let j=0;j<6;j++){
 for(let s of [-1,1]){
  let z=gz+19.53*s;
  pole(gx,z,1.31,2.46,.087,0x3f4547);
- B(gx,3.8,z,.436,.45,.431,0xd8e2e6);B(gx,4.06,z,.546,.118,.523,trim);
+ winter.lamp(gx+.24,3.81,z,.88);
+  B(gx,3.8,z,.436,.45,.431,0xd8e2e6);B(gx,4.06,z,.546,.118,.523,trim);
  for(let i=0;i<5;i++){let x=25+2.59*i;pole(x,gz+s*7.86,1.05,.75,.087,0x565a5e);pole(x,gz+s*7.86,1.635,.092,.09,0xe9cc63);clip(x,gz+s*7.86,.15,.15)}
  for(let i=0;i<9;i++){let x=56.52+2.38*i;wood(x,gz+s*25.2,rnd(6.4,8.81),.124,true,false)}
  for(let i=0;i<6;i++){let x=72+4.84*i;wood(x,gz+s*36.4,rnd(6.4,9.41),.126,true,false)}
@@ -1953,21 +2229,21 @@ let quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
  }`}));
 quad.frustumCulled=false;post.add(quad);
 const snowScene=new T.Scene,atmo=new T.BufferGeometry(),pt=[];
-for(let j=0;j<5100;j++)pt.push(rand()*42,rand()*27,rand()*42);
+for(let j=0;j<15500;j++)pt.push(rand()*42,rand()*27,rand()*42);
 atmo.setAttribute('position',new T.Float32BufferAttribute(pt,3));
-const flakes=new T.Points(atmo,new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{...postUniforms,time:{value:0}},vertexShader:`
-uniform float time;uniform vec2 viewSize;varying float dist,opacity;
+const flakes=new T.Points(atmo,new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{...postUniforms,fall:winter.snow,twilight:winter.dark,time:{value:0}},vertexShader:`
+uniform float time,fall,twilight;uniform vec2 viewSize;varying float dist,opacity;
 void main(){
 vec3 p=position;float k=fract(p.x*21.36);
 p.y-=time*(.64+k*.79);
-p.x+=.42*time+.24*sin(time*.73+p.z);
+p.x+=time*(.28+.14*k)+.32*sin(.69*time+p.z)+.14*sin(1.7*time+p.y*.47);
 p.z+=.21*sin(time*.94+p.x);
 p=mod(p-cameraPosition+vec3(21.,13.5,21.),vec3(42.,27.,42.))-vec3(21.,13.5,21.)+cameraPosition;
 vec4 v=viewMatrix*vec4(p,1.);
 dist=-v.z;
-opacity=(.31+.45*k)*(1.-smoothstep(14.,21.,dist))*smoothstep(.28,2.,dist);
+opacity=(1.-.23*twilight)*(.31+.45*k)*(1.-smoothstep(14.,21.,dist))*smoothstep(.28,2.,dist);
 gl_Position=projectionMatrix*v;
-gl_PointSize=clamp((.012+.017*k)*viewSize.y/max(.2,dist),1.,18.);
+gl_PointSize=clamp((.014+.019*k)*(1.+.31*step(1.5,fall))*viewSize.y/max(.2,dist),1.,18.);
 }`,fragmentShader:`
 uniform sampler2D depth;uniform vec2 viewSize;varying float dist,opacity;
 void main(){
@@ -2218,12 +2494,20 @@ if(photoWanted){if(quality!==1){quality=1;resize();if(tourOn)routeView(tourTime)
  steady=0;if(!photoWanted&&quality!==moveQuality){quality=moveQuality;resize();if(tourOn)routeView(tourTime)}
  hadMotion=true;render();dirty=false
  }else{hadMotion=false;steady+=dt;if(quality<1&&steady>.35){quality=1;resize();if(tourOn)routeView(tourTime);render();dirty=false}}
- uniforms.clock.value=t*.001;birds.animate(dt);r.clear();r.render(show,screenCam);r.render(waterScene,cam);birds.draw();flakes.material.uniforms.time.value=t*.001;r.render(snowScene,cam);if(photoWanted)takeFrame(canvas);
+ uniforms.clock.value=t*.001;birds.animate(dt);r.clear();r.render(show,screenCam);r.render(waterScene,cam);birds.draw();flakes.material.uniforms.time.value=t*.001;atmo.setDrawRange(0,winter.snow.value===2?15500:6300);if(winter.snow.value)r.render(snowScene,cam);if(photoWanted)takeFrame(canvas);
  if(!tick++)loader.style.opacity=0;
  idle+=dt;if(idle>7.5)hide();requestAnimationFrame(draw)
 }
 updatePlace(current);
-reset();resize();requestAnimationFrame(draw);
+winter.connect(T,scene,uniforms,()=>{dirty=true});
+reset();resize();
+bindShare(cam,()=>({lens:zoom,flying:!tourOn&&alt>.5}),v=>{
+ aerial=v.h>0;alt=aerial?1:0;
+ if(aerial){height=v.h;slide.value=height}
+ cam.position.set(v.x,1.62,v.z);yaw=v.yaw;pitch=v.pitch;zoom=v.lens;
+ modeLabel();updateLens();dirty=true
+},(x,z,h)=>h?x>=-201&&x<=108&&z>=-221&&z<=70:safe(x,z));
+requestAnimationFrame(draw);
 }else if(isRoad){
 const $=s=>document.getElementById(s),loader=$('load'),T=THREE,touch=gameView.mobile;
 onerror=(e)=>{loader.style.opacity=1;loader.textContent='无法加载场景，请用支持 WebGL 2 的浏览器打开'};
@@ -2235,11 +2519,13 @@ const scene=new T.Scene,cam=new T.PerspectiveCamera(47,1,.16,325),mirror=cam.clo
 function tex(n,fn){let c=document.createElement('canvas');c.width=c.height=n;fn(c.getContext('2d'),n);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t}
 const noise=tex(512,(q,n)=>{let data=q.createImageData(n,n);for(let k=0;k<n*n*4;k+=4){data.data[k]=rand()*255;data.data[k+1]=rand()*255;data.data[k+2]=rand()*255;data.data[k+3]=255}q.putImageData(data,0,0)});noise.anisotropy=1;
 const common=`
+${winterShader}
 uniform sampler2D noiseMap;
 float n(vec2 p){return texture2D(noiseMap,(p+.5)/512.).r;}
 float fb(vec2 p){return n(p)*.54+n(p*2.13)*.25+n(p*4.23)*.14+n(p*9.67)*.07;}
 vec3 air(vec3 c,vec3 p){
   float d=distance(cameraPosition,p);
+  if(twilight>.5)return evening(c,p,d);
   float fog=1.-exp(-.0014*d-.000024*d*d);
   return mix(c,vec3(.754,.809,.909)+.035*smoothstep(5.,26.,p.y),fog);
 }
@@ -2248,9 +2534,9 @@ float edge(vec2 p){
  return 1.-smoothstep(.15,.95,min(a.x,a.y));
 }
 `;
-const uniforms={noiseMap:{value:noise},refl:{value:wet.texture},viewSize:{value:new T.Vector2},eyes:{value:cam.position}};
+const uniforms={twilight:winter.dark,poolMap:{value:null},noiseMap:{value:noise},refl:{value:wet.texture},viewSize:{value:new T.Vector2},eyes:{value:cam.position}};
 function shader(v,f,options={}){return new T.ShaderMaterial({uniforms,vertexShader:v,fragmentShader:common+f,...options})}
-const sky=new T.Mesh(new T.SphereGeometry(270,32,18),shader(`varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,`varying vec3 v;void main(){vec3 d=normalize(v);vec2 uv=d.xz/(d.y+.42);float cloud=fb(uv*3.3)+.38*fb(uv*13.);gl_FragColor=vec4(mix(vec3(.852,.885,.966),vec3(.565,.644,.765),smoothstep(0.,.87,d.y))+.112*(cloud-.64)+.048*pow(max(dot(d,normalize(vec3(-.43,.37,-1.))),0.),8.),1.);}`,{side:T.BackSide,depthWrite:false}));sky.frustumCulled=false;sky.renderOrder=-5;scene.add(sky);
+const sky=new T.Mesh(new T.SphereGeometry(270,32,18),shader(`varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,`varying vec3 v;void main(){vec3 d=normalize(v);vec2 uv=d.xz/(d.y+.42);float cloud=fb(uv*3.3)+.38*fb(uv*13.);if(twilight>.5){gl_FragColor=vec4(nightSky(d,cloud-.69),1.);return;}gl_FragColor=vec4(mix(vec3(.852,.885,.966),vec3(.565,.644,.765),smoothstep(0.,.87,d.y))+.112*(cloud-.64)+.048*pow(max(dot(d,normalize(vec3(-.43,.37,-1.))),0.),8.),1.);}`,{side:T.BackSide,depthWrite:false}));sky.frustumCulled=false;sky.renderOrder=-5;scene.add(sky);
 const box=new T.BoxGeometry(),rod=new T.CylinderGeometry(.68,1,1,7,1,true),round=new T.CylinderGeometry(1,1,1,12),sprig=new T.PlaneGeometry(),tmp=new T.Object3D,up=V(0,1,0),batches=new Map(),collide=[];
 function batch(geo,col,kind){let id=kind+'_'+geo.id+'_'+Math.floor(tmp.position.z/35);if(!batches.has(id))batches.set(id,{geo,kind,data:[]});tmp.updateMatrix();batches.get(id).data.push(tmp.matrix.clone(),col)}
 function B(x,y,z,w,h,l,c,k=0,rot=0){tmp.position.set(x,y,z);tmp.rotation.set(0,rot,0);tmp.scale.set(w,h,l);batch(box,c,k)}
@@ -2260,15 +2546,28 @@ const steel=0x414a59,silver=0xabb3c3,stone=0xc0c4ca,black=0x232a35,white=0xeff6f
 function clip(x,z,w,d){collide.push([x-w/2-.29,x+w/2+.29,z-d/2-.29,z+d/2+.29])}
 const vertex=`
 varying vec3 p,N,C;varying vec2 st;
+#ifdef GLASS
+varying vec3 originPane;varying vec2 sizePane;
+#endif
+
 void main(){
 vec4 world=instanceMatrix*vec4(position,1.);
 p=world.xyz;st=uv;C=instanceColor;
 mat3 m=mat3(instanceMatrix);
+#ifdef GLASS
+originPane=instanceMatrix[3].xyz;
+sizePane=vec2(max(length(m[0]),length(m[2])),length(m[1]));
+#endif
+
 N=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
 gl_Position=projectionMatrix*viewMatrix*world;
 }`;
 const fragment=`
 varying vec3 p,N,C;varying vec2 st;
+#ifdef GLASS
+varying vec3 originPane;varying vec2 sizePane;
+#endif
+
 uniform sampler2D leaves,twigs;
 void main(){
 vec3 nor=normalize(N),v=normalize(cameraPosition-p);
@@ -2289,6 +2588,7 @@ col+=((n(floor(b))-.5)*.058+edge(b)*.029)*(1.-smoothstep(16.,43.,d))+.033*(fb(uv
 col-=.022*edge(uv/vec2(2.1,4.1));
 #endif
 #ifdef GLASS
+${litPane}
 vec3 rr=reflect(-v,nor);float fres=pow(1.-abs(dot(v,nor)),3.);
 vec2 w=uv+rr.xy*.37;
 float level=C.r;
@@ -2503,9 +2803,42 @@ for(let k=0;k<=670;k++){let z=(k-335)*.275;
  for(let j=0;j<m;j++){let x=xs[j],i=k*m+j;positions.push(x,bank(x,z),z);if(j&&k)indices.push(i-m-1,i-1,i,i,i-m,i-m-1)}}
 for(let a of [-1,1]){let i=positions.length/3;positions.push(-70,0,92*a,70,0,92*a,70,0,198*a,-70,0,198*a);indices.push(i,i+2,i+1,i,i+3,i+2)}
 let groundGeo=new T.BufferGeometry;groundGeo.setIndex(indices);groundGeo.setAttribute('position',new T.Float32BufferAttribute(positions,3));groundGeo.computeVertexNormals();
+// 脚印画布沿着连廊铺设，着色器只在积雪上显示凹痕。
+const tracks=document.createElement('canvas');tracks.width=512;tracks.height=2048;
+const pen=tracks.getContext('2d');pen.fillStyle='black';pen.fillRect(0,0,512,2048);
+pen.translate(256,1024);pen.scale(16,16);pen.translate(0,-14);
+const roadInk=new T.CanvasTexture(tracks);
+roadInk.flipY=false;roadInk.anisotropy=4;
+uniforms.roadInk={value:roadInk};
+function print(q,x,z,angle,s,alpha){
+ q.save();q.translate(x,z);q.rotate(angle);q.scale(s,s);q.fillStyle='white';
+ q.globalAlpha=alpha*.154;q.beginPath();q.ellipse(0,0,.122,.209,0,0,2*pi);q.fill();
+ q.globalAlpha=alpha;q.beginPath();q.roundRect?q.roundRect(-.061,-.148,.122,.182,[.055,.055,.036,.036]):q.ellipse(0,-.057,.061,.091,0,0,pi*2);q.fill();q.beginPath();q.roundRect?q.roundRect(-.049,.046,.098,.104,.029):q.ellipse(0,.098,.049,.052,0,0,pi*2);q.fill();q.restore()
+}
+const sole=Array.from({length:14},()=>new T.Vector4(-500,-500,0,1));
+uniforms.sole={value:sole};
+let sideStep=1,trace=0;
+function snowy(x,z){
+ const edge=Math.abs(x);
+ return (edge>3.39&&edge<3.68)||(x>=5.13&&x<=8.59)||(x>12.35&&(x<13.91||z< -3))||(x< -10.08&&Math.abs(z-37)>7.2)
+}
+function roadStep(pos,dx,dz){
+ sideStep=-sideStep;
+ const l=Math.hypot(dx,dz),x=pos.x+sideStep*.103*dz/l,z=pos.z-sideStep*.103*dx/l;
+ if(!snowy(x,z))return;
+ const angle=Math.atan2(dx,-dz)+sideStep*.085;
+ sole[trace++%sole.length].set(x,z,Math.sin(angle),Math.cos(angle));
+ print(pen,x,z,angle,1.02,.83);
+ roadInk.needsUpdate=true
+}
 const floorShader=shader(`varying vec3 p,N;void main(){p=position;N=normal;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,`
 varying vec3 p,N;
-uniform sampler2D refl,aoMap;uniform vec2 viewSize;
+uniform vec4 sole[14];
+ float shoeRect(vec2 p,vec2 halfsize,float radius){
+  vec2 q=abs(p)-halfsize+radius;
+  return length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
+ }
+ uniform sampler2D refl,aoMap,roadInk;uniform vec2 viewSize;
 float band(float x,float hw){float f=max(.003,fwidth(x)*.7);return 1.-smoothstep(hw-f,hw+f,abs(x));}
 void main(){
  vec2 u=p.xz;float x=p.x,z=p.z,a=abs(x);float dist=distance(cameraPosition,p);
@@ -2540,6 +2873,7 @@ void main(){
  vec2 offset=vec2(.016,.046)*(wave+vec2(w-.5,s-.5))*(1.22-water*.71);
  vec3 mirrorLight=texture2D(refl,clamp(uv+offset,vec2(.002),vec2(.998)),(1.-water)*1.7).rgb;
  float reflection=clamp(.075+.305*fres+water*.193-.126*pavement,.03,.65);
+ if(twilight>.5)emission+=max(mirrorLight-vec3(.28,.30,.32),vec3(0.))*reflection;
  col=mix(col,mirrorLight,reflection*(.73+.18*w));
  col+=b*.036+(.046*(grain-.5)+.027*(gravel-.5));
  float clump=.5*(w-.5)+.43*(gravel-.5)+.32*(s-.5)+.23*(grain-.5);
@@ -2561,6 +2895,28 @@ void main(){
  float ao=texture2D(aoMap,u/vec2(64.,170.)+.5).r;
  if(abs(z)>84.||a>31.)ao=.91; snow=max(snow,smoothstep(91.,117.,z+clump*11.));
  vec3 powder=vec3(.841,.885,.969)+ .155*b+.092*(s-.5)+.076*normalize(N).z-.16*foot;
+ if(a<15.5&&abs(z-14.)<63.5&&dist<32.){
+  vec2 uvInk=(u-vec2(0.,14.))/vec2(32.,128.)+.5;
+  float pressed=texture2D(roadInk,uvInk).r;
+  float rim=texture2D(roadInk,uvInk+vec2(.00082,.00028)).r-pressed;
+  powder+=(-.27*pressed+.17*rim)*(1.-smoothstep(18.,32.,dist));
+ }
+  if(dist<13.&&snow>.02){
+ for(int i=0;i<14;i++){
+ vec4 a=sole[i];
+ vec2 du=u-a.xy;
+ if(dot(du,du)<.06){
+ vec2 q=vec2(dot(du,a.wz),dot(du,vec2(-a.z,a.w)));
+ float dst=min(shoeRect(q-vec2(0.,-.058),vec2(.062,.102),.052),shoeRect(q-vec2(0.,.096),vec2(.054,.057),.029))+.012*(n(u*158.)-.5);
+ float w2=.006+.001*dist;
+ float comp=1.-smoothstep(-w2,w2,dst);
+ float tread=smoothstep(.36,.62,fract((q.y+abs(q.x)*.47)*29.));
+ vec3 packed=vec3(.335,.407,.512)+.095*grain+.052*tread+.083*(q.x*8.-q.y*3.);
+ float crust=smoothstep(-.01,.005,dst)*(1.-smoothstep(.009,.042,dst));
+ powder=mix(powder,packed,.872*comp)+crust*(.03+q.x*.65+grain*.32);
+ }
+ }
+ }
  col=mix(col,powder,snow);
  col*=mix(.16,1.,ao);
 col*=1.-.14*smoothstep(8.,15.,a)*(1.-.17*s);
@@ -2661,6 +3017,7 @@ for(let x of [-1,1])for(let i=0;i<8;i++)tree(x*(7+rand()*5),-90-i*4,1.32,false,f
 for(let z of [-68,-44,-19,8.7,32.7,56.7,80.7]){
  let x=5.36;
  stain(x,z,.42,.53,.5);clip(x,z,.17,.16);
+ winter.lamp(3.56,6.16,z);
  pole(x,z,.11,5.88,.059,steel);pole(x,z,.11,.64,.097,black);
  line(V(x,z*0+5.97,z),V(3.49,6.28,z),.048,steel);B(3.56,6.27,z,1.08,.12,.28,steel);B(3.56,6.34,z,1.09,.04,.29,white,S);B(3.56,6.195,z,.94,.023,.2,0xffe8c6);
  for(let a of [-1,1]){
@@ -2747,21 +3104,21 @@ let quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
  }`}));
 quad.frustumCulled=false;post.add(quad);
 const snowScene=new T.Scene,atmo=new T.BufferGeometry(),pt=[];
-for(let j=0;j<5800;j++)pt.push(rand()*42,rand()*27,rand()*42);
+for(let j=0;j<15500;j++)pt.push(rand()*42,rand()*27,rand()*42);
 atmo.setAttribute('position',new T.Float32BufferAttribute(pt,3));
-const flakes=new T.Points(atmo,new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{...postUniforms,time:{value:0}},vertexShader:`
-uniform float time;uniform vec2 viewSize;varying float dist,opacity;
+const flakes=new T.Points(atmo,new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{...postUniforms,fall:winter.snow,twilight:winter.dark,time:{value:0}},vertexShader:`
+uniform float time,fall,twilight;uniform vec2 viewSize;varying float dist,opacity;
 void main(){
 vec3 p=position;float k=fract(p.x*21.36);
 p.y-=time*(.64+k*.79);
-p.x+=.42*time+.24*sin(time*.73+p.z);
+p.x+=time*(.28+.14*k)+.32*sin(.69*time+p.z)+.14*sin(1.7*time+p.y*.47);
 p.z+=.21*sin(time*.94+p.x);
 p=mod(p-cameraPosition+vec3(21.,13.5,21.),vec3(42.,27.,42.))-vec3(21.,13.5,21.)+cameraPosition;
 vec4 v=viewMatrix*vec4(p,1.);
 dist=-v.z;
-opacity=(.3+.49*k)*(1.-smoothstep(13.,21.,dist))*smoothstep(.28,2.,dist);
+opacity=(1.-.23*twilight)*(.3+.49*k)*(1.-smoothstep(13.,21.,dist))*smoothstep(.28,2.,dist);
 gl_Position=projectionMatrix*v;
-gl_PointSize=clamp((.012+.019*k)*viewSize.y/max(.2,dist),1.,18.);
+gl_PointSize=clamp((.014+.019*k)*(1.+.31*step(1.5,fall))*viewSize.y/max(.2,dist),1.,18.);
 }`,fragmentShader:`
 uniform sampler2D depth;uniform vec2 viewSize;varying float dist,opacity;
 void main(){
@@ -2781,14 +3138,18 @@ function render(){
  r.setRenderTarget(still);r.clear();r.render(post,screenCam);r.setRenderTarget(null)
 }
 
+let zoom=1,height=13.45;
+const slide=$('heightSlide');
+slide.min=10;slide.max=42;slide.step=.05;
+slide.oninput=()=>{height=+slide.value;dirty=true;hide()};
 let aerial=true,alt=1,yaw=0,pitch=-.133,dirty=true,key={},mx=0,mz=0,joyId=null,lookId=null,lastX,lastY,tick=0,previous=0,idle=0,slow=0,quality=1,steady=0,hadMotion=false,moveQuality=1;
 const pad=$('joy'),tips=$('tips'),header=document.querySelector('header');
 if(touch)pad.style.display='block';
-tips.textContent=touch?'左手摇杆移动　右手滑动转头':'W A S D 移动　·　拖动转头　·　空格跳跃　·　F 飞行';
+tips.textContent=touch?'左手移动　右手转头　双指缩放':'WASD 移动　·　滚轮变焦　·　Q 降 E 升　·　F 起降';
 function hide(){tips.style.opacity=0;header.style.opacity=0}
-function modeLabel(){walker.reset(!aerial);$('mode').lastChild.textContent=aerial?'到地面':'看航拍'}
+function modeLabel(){walker.reset(!aerial);$('heightPanel').hidden=!aerial;$('mode').lastChild.textContent=aerial?'到地面':'看航拍'}
 function toggle(){aerial=!aerial;modeLabel();hide();dirty=true}
-function reset(){joyStop();key={};lookId=null;cam.position.set(.28,13.45,55.1);alt=1;aerial=true;modeLabel();yaw=-.012;pitch=-.133;dirty=true;header.style.opacity=1;tips.style.opacity=1;idle=0}
+function reset(){joyStop();contacts.clear();zoom=1;height=13.45;slide.value=height;key={};lookId=null;cam.position.set(.28,13.45,55.1);alt=1;aerial=true;modeLabel();yaw=-.012;pitch=-.133;dirty=true;header.style.opacity=1;tips.style.opacity=1;idle=0;updateLens()}
 $('home').onclick=reset;$('mode').onclick=toggle;
 function resize(){
  let w=gameView.w,h=gameView.h,ratio=Math.min(devicePixelRatio,2,Math.sqrt((touch?1300000:2390000)/(w*h)))*quality;
@@ -2799,7 +3160,7 @@ function resize(){
 }
 function updateLens(){
  let vf=cam.aspect<1?78:63,high=cam.aspect<1?66:Math.min(63,2*Math.atan(.736/cam.aspect)*180/pi);
- cam.fov=vf+(high-vf)*smooth(alt)+walker.widening;cam.updateProjectionMatrix();let f=Math.tan(cam.fov*pi/360);postUniforms.proj.value.set(f*cam.aspect,f);
+ cam.fov=(vf+(high-vf)*smooth(alt))*zoom+walker.widening;cam.updateProjectionMatrix();let f=Math.tan(cam.fov*pi/360);postUniforms.proj.value.set(f*cam.aspect,f);
 }
 function joyStop(){walker.stick(0);joyId=null;mx=mz=0;pad.firstChild.style.transform=''}
 window.addEventListener('blur',()=>{joyStop();lookId=null;key={}});
@@ -2812,9 +3173,32 @@ window.addEventListener('keyup',e=>{walker.release(e);key[e.code]=0});
 pad.onpointerdown=e=>{if(joyId!==null)return;joyId=e.pointerId;pad.setPointerCapture(joyId);pad.onpointermove(e)};
 pad.onpointermove=e=>{if(e.pointerId===joyId)[mx,mz]=driveStick(e,pad)};
 pad.onlostpointercapture=e=>{if(e.pointerId===joyId)joyStop()};
-canvas.onpointerdown=e=>{if(tourOn)return;if(lookId!==null)return;lookId=e.pointerId;({x:lastX,y:lastY}=gameView.point(e));canvas.setPointerCapture(lookId)};
-canvas.onpointermove=e=>{if(e.pointerId!==lookId)return;const pt=gameView.point(e);let k=(touch?1.66:2.1)/Math.max(450,gameView.h);yaw-=(pt.x-lastX)*k;pitch=clamp(pitch-(pt.y-lastY)*k,-1.46,1.45);lastX=pt.x;lastY=pt.y;dirty=true;hide()};
-window.onpointerup=window.onpointercancel=e=>{if(e.pointerId===lookId)lookId=null;if(e.pointerId===joyId)joyStop()};
+canvas.addEventListener('wheel',e=>{e.preventDefault();if(tourOn)return;zoom=clamp(zoom*Math.exp(.001*e.deltaY),.46,1.22);updateLens();hide();dirty=true},{passive:false});
+const contacts=new Map();
+let zoomStart=0,pinchScale=1;
+const spacing=()=>{const [a,b]=contacts.values();return Math.max(2,Math.hypot(a.x-b.x,a.y-b.y))};
+function forgetTouch(e){
+ if(!contacts.delete(e.pointerId))return;
+ if(contacts.size===1){let [id,a]=contacts.entries().next().value;lookId=id;lastX=a.x;lastY=a.y}
+ if(!contacts.size)lookId=null
+}
+addEventListener('blur',()=>contacts.clear());
+canvas.addEventListener('lostpointercapture',forgetTouch);
+canvas.onpointerdown=e=>{if(tourOn)return;
+ if(e.pointerType==='touch'){
+ if(contacts.size===2)return;
+ contacts.set(e.pointerId,gameView.point(e));canvas.setPointerCapture(e.pointerId);
+ if(contacts.size===2){zoomStart=spacing();pinchScale=zoom;return}
+ }
+ if(lookId!==null)return;lookId=e.pointerId;({x:lastX,y:lastY}=gameView.point(e));canvas.setPointerCapture(lookId)};
+canvas.onpointermove=e=>{
+ if(contacts.has(e.pointerId)){
+ contacts.set(e.pointerId,gameView.point(e));
+ if(contacts.size===2){zoom=clamp(pinchScale*zoomStart/spacing(),.46,1.22);updateLens();dirty=true;hide();return}
+ }
+ if(e.pointerId!==lookId)return;const pt=gameView.point(e);let k=(touch?1.66:2.1)*zoom/Math.max(450,gameView.h);yaw-=(pt.x-lastX)*k;pitch=clamp(pitch-(pt.y-lastY)*k,-1.46,1.45);lastX=pt.x;lastY=pt.y;dirty=true;hide()};
+window.onpointerup=window.onpointercancel=e=>{forgetTouch(e);if(e.pointerId===lookId)lookId=null;if(e.pointerId===joyId)joyStop()};
+
 function free(x,z){
  if(x< -12.22||x>14.23||z< -46||z>73)return false;
  if(Math.abs(z)<2.9&&Math.abs(x)>4.04&&alt>.05&&alt<.64)return false;
@@ -2838,10 +3222,13 @@ function draw(t){
  if(dest!==alt){let step=clamp(dest-alt,-dt*.78,dt*.78);
  if(Math.abs(p.z)<3.7){step=0;p.z+=(p.z<0?-1:1)*Math.min(3.7-Math.abs(p.z),dt*13)}
  pitch-=step*.159;alt=clamp(alt+step,0,1);pitch=clamp(pitch,-1.48,1.48);updateLens();dirty=true}
- const stride=walker.frame(dt,p.x-bx,p.z-bz,Math.abs(p.x)>3.36&&!(p.x>=8.8&&p.x<=12.28),alt===0&&!aerial);
+ const stride=walker.frame(dt,p.x-bx,p.z-bz,snowy(p.x,p.z),alt===0&&!aerial,(dx,dz)=>roadStep(p,dx,dz));
  if(stride.lens)updateLens();if(stride.changed)dirty=true;
  let eye=1.62+bank(p.x,p.z)+stride.lift;
- p.y=eye+(13.45-eye)*smooth(alt);
+ if(aerial&&(key.KeyQ||key.KeyE)){
+  height=clamp(height+dt*10*(Number(!!key.KeyE)-Number(!!key.KeyQ)),10,42);slide.value=height;dirty=true;hide()
+ }
+ p.y=eye+(height-eye)*smooth(alt);
  cam.rotation.set(pitch,yaw,0,'YXZ');if(dirty)syncMap();
 if(onSound)soundFrame(p.y,95);
 if(photoWanted){if(quality!==1){quality=1;resize();if(tourOn)routeView(tourTime)}dirty=true;hadMotion=false}
@@ -2855,12 +3242,20 @@ if(photoWanted){if(quality!==1){quality=1;resize();if(tourOn)routeView(tourTime)
  hadMotion=true;
  render();dirty=false
  }else{hadMotion=false;steady+=dt;if(quality<1&&steady>.33){quality=1;resize();if(tourOn)routeView(tourTime);render();dirty=false}}
- r.clear();r.render(show,screenCam);flakes.material.uniforms.time.value=t*.001;r.render(snowScene,cam);if(photoWanted)takeFrame(canvas);
+ r.clear();r.render(show,screenCam);flakes.material.uniforms.time.value=t*.001;atmo.setDrawRange(0,winter.snow.value===2?15500:6300);if(winter.snow.value)r.render(snowScene,cam);if(photoWanted)takeFrame(canvas);
  if(!tick++){loader.style.opacity=0}
  idle+=dt;if(idle>9)hide();
  requestAnimationFrame(draw)
 }
-reset();resize();requestAnimationFrame(draw);
+winter.connect(T,scene,uniforms,()=>{dirty=true});
+reset();resize();
+bindShare(cam,()=>({lens:zoom,flying:alt>.5}),v=>{
+ aerial=v.h>0;alt=aerial?1:0;
+ if(aerial){height=v.h;slide.value=height}
+ cam.position.set(v.x,1.62,v.z);yaw=v.yaw;pitch=v.pitch;zoom=v.lens;
+ modeLabel();updateLens();dirty=true
+},(x,z,h)=>free(x,z));
+requestAnimationFrame(draw);
 visit=reset;
 
 }else{
@@ -2875,11 +3270,13 @@ const scene=new T.Scene,cam=new T.PerspectiveCamera(47,1,.16,325),mirror=cam.clo
 function tex(n,fn){let c=document.createElement('canvas');c.width=c.height=n;fn(c.getContext('2d'),n);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t}
 const noise=tex(512,(q,n)=>{let data=q.createImageData(n,n);for(let k=0;k<n*n*4;k+=4){data.data[k]=rand()*255;data.data[k+1]=rand()*255;data.data[k+2]=rand()*255;data.data[k+3]=255}q.putImageData(data,0,0)});noise.anisotropy=1;
 const common=`
+${winterShader}
 uniform sampler2D noiseMap;
 float n(vec2 p){return texture2D(noiseMap,(p+.5)/512.).r;}
 float fb(vec2 p){return n(p)*.54+n(p*2.13)*.25+n(p*4.23)*.14+n(p*9.67)*.07;}
 vec3 air(vec3 c,vec3 p){
   float d=distance(cameraPosition,p);
+  if(twilight>.5)return evening(c,p,d);
   float fog=1.-exp(-.00345*d-.000018*d*d);
   return mix(c,mix(vec3(.669,.749,.865),vec3(.892,.913,.947),smoothstep(88.,265.,d))+.023*smoothstep(5.,26.,p.y),fog);
 }
@@ -2888,7 +3285,7 @@ float edge(vec2 p){
  return 1.-smoothstep(.15,.95,min(a.x,a.y));
 }
 `;
-const uniforms={noiseMap:{value:noise},refl:{value:wet.texture},viewSize:{value:new T.Vector2},eyes:{value:cam.position}};
+const uniforms={twilight:winter.dark,poolMap:{value:null},noiseMap:{value:noise},refl:{value:wet.texture},viewSize:{value:new T.Vector2},eyes:{value:cam.position}};
 function shader(v,f,options={}){return new T.ShaderMaterial({uniforms,vertexShader:v,fragmentShader:common+f,...options})}
 
 const sky=new T.Mesh(new T.SphereGeometry(282,48,28),shader(`
@@ -2900,6 +3297,7 @@ void main(){
  float glow=pow(max(0.,dot(d,normalize(vec3(.28,.235,-1.)))),16.);
  vec3 c=mix(vec3(.875,.901,.953),vec3(.462,.552,.689),smoothstep(-.05,.75,d.y+.3*cloud));
  c+=vec3(.137,.105,.071)*glow+.204*cloud*smoothstep(0.,.26,d.y);
+ if(twilight>.5)c=nightSky(d,cloud);
  gl_FragColor=vec4(c,1.);}`,{side:T.BackSide,depthWrite:false}));sky.renderOrder=-9;sky.frustumCulled=false;scene.add(sky);
 const box=new T.BoxGeometry(),rod=new T.CylinderGeometry(.68,1,1,7,1,true),round=new T.CylinderGeometry(1,1,1,12),sprig=new T.PlaneGeometry(),tmp=new T.Object3D,up=V(0,1,0),batches=new Map(),collide=[];
 function batch(geo,col,kind){let id=kind+'_'+geo.id+'_'+Math.floor(tmp.position.z/52);if(!batches.has(id))batches.set(id,{geo,kind,data:[]});tmp.updateMatrix();batches.get(id).data.push(tmp.matrix.clone(),col)}
@@ -2910,15 +3308,28 @@ const steel=0x414a59,silver=0xabb3c3,stone=0xc0c4ca,black=0x232a35,white=0xeff6f
 function clip(x,z,w,d){collide.push([x-w/2-.29,x+w/2+.29,z-d/2-.29,z+d/2+.29])}
 const vertex=`
 varying vec3 p,N,C;varying vec2 st;
+#ifdef GLASS
+varying vec3 originPane;varying vec2 sizePane;
+#endif
+
 void main(){
 vec4 world=instanceMatrix*vec4(position,1.);
 p=world.xyz;st=uv;C=instanceColor;
 mat3 m=mat3(instanceMatrix);
+#ifdef GLASS
+originPane=instanceMatrix[3].xyz;
+sizePane=vec2(max(length(m[0]),length(m[2])),length(m[1]));
+#endif
+
 N=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
 gl_Position=projectionMatrix*viewMatrix*world;
 }`;
 const fragment=`
 varying vec3 p,N,C;varying vec2 st;
+#ifdef GLASS
+varying vec3 originPane;varying vec2 sizePane;
+#endif
+
 uniform sampler2D leaves,twigs;
 void main(){
 vec3 nor=normalize(N),v=normalize(cameraPosition-p);
@@ -2939,6 +3350,7 @@ col+=((n(floor(b))-.5)*.058+edge(b)*.029)*(1.-smoothstep(16.,43.,d))+.033*(fb(uv
 col-=.022*edge(uv/vec2(2.1,4.1));
 #endif
 #ifdef GLASS
+${litPane}
 vec3 rr=reflect(-v,nor);float fres=pow(1.-abs(dot(v,nor)),3.);
 vec2 w=uv+rr.xy*.37;
 float level=C.r;
@@ -3223,6 +3635,7 @@ void main(){
  vec3 base=vec3(.033,.109,.194)+.05*fb(u*.72)+.038*slope.y;
  float percent=.139+.66*f;
  vec3 col=mix(base,reflected,percent);
+ if(twilight>.5)emission+=max(reflected-vec3(.23,.30,.43),vec3(0.))*vec3(.77,.57,.27)*(.46+percent);
  col+=vec3(.036,.046,.055)*slope.y+.073*ring;
  col+=vec3(.103,.089,.070)*pow(max(.0,dot(reflect(-v,normalize(vec3(slope.x*.11,1.,slope.y*.09))),normalize(vec3(.32,.19,-1.)))),27.);
  col*=.71+.29*smoothstep(.0,.23,edge);
@@ -3422,6 +3835,7 @@ for(let z=-91;z<102;z+=22.5){
  let x=road(z)+4.65;
  pole(x,z,.68,6.2,.068,steel);pole(x,z,.68,.76,.101,black);stain(x,z,1,1,.42);clip(x,z,.17,.17);
  line(V(x,6.85,z),V(x-1.81,7.17,z),.055,steel);
+ winter.lamp(x-1.86,7.07,z);
  B(x-1.86,7.16,z,1.19,.11,.33,steel);B(x-1.86,7.24,z,1.19,.047,.35,white,S);
  for(let k of [-1,1]){
  B(x+.31*k,4.86,z,.5,1.57,.038,0x964343);
@@ -3612,21 +4026,21 @@ let quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
  }`}));
 quad.frustumCulled=false;post.add(quad);
 const snowScene=new T.Scene,atmo=new T.BufferGeometry(),pt=[];
-for(let j=0;j<6900;j++)pt.push(rand()*42,rand()*27,rand()*42);
+for(let j=0;j<15500;j++)pt.push(rand()*42,rand()*27,rand()*42);
 atmo.setAttribute('position',new T.Float32BufferAttribute(pt,3));
-const flakes=new T.Points(atmo,new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{...postUniforms,time:{value:0}},vertexShader:`
-uniform float time;uniform vec2 viewSize;varying float dist,opacity;
+const flakes=new T.Points(atmo,new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{...postUniforms,fall:winter.snow,twilight:winter.dark,time:{value:0}},vertexShader:`
+uniform float time,fall,twilight;uniform vec2 viewSize;varying float dist,opacity;
 void main(){
 vec3 p=position;float k=fract(p.x*21.36);
 p.y-=time*(.64+k*.79);
-p.x+=.42*time+.24*sin(time*.73+p.z);
+p.x+=time*(.28+.14*k)+.32*sin(.69*time+p.z)+.14*sin(1.7*time+p.y*.47);
 p.z+=.21*sin(time*.94+p.x);
 p=mod(p-cameraPosition+vec3(21.,13.5,21.),vec3(42.,27.,42.))-vec3(21.,13.5,21.)+cameraPosition;
 vec4 v=viewMatrix*vec4(p,1.);
 dist=-v.z;
-opacity=(.31+.45*k)*(1.-smoothstep(14.,21.,dist))*smoothstep(.28,2.,dist);
+opacity=(1.-.23*twilight)*(.31+.45*k)*(1.-smoothstep(14.,21.,dist))*smoothstep(.28,2.,dist);
 gl_Position=projectionMatrix*v;
-gl_PointSize=clamp((.012+.017*k)*viewSize.y/max(.2,dist),1.,18.);
+gl_PointSize=clamp((.014+.019*k)*(1.+.31*step(1.5,fall))*viewSize.y/max(.2,dist),1.,18.);
 }`,fragmentShader:`
 uniform sampler2D depth;uniform vec2 viewSize;varying float dist,opacity;
 void main(){
@@ -3839,12 +4253,20 @@ if(photoWanted){if(quality!==1){quality=1;resize();if(tourOn)routeView(tourTime)
  steady=0;if(!photoWanted&&quality!==moveQuality){quality=moveQuality;resize();if(tourOn)routeView(tourTime)}
  hadMotion=true;render();dirty=false
  }else{hadMotion=false;steady+=dt;if(quality<1&&steady>.35){quality=1;resize();if(tourOn)routeView(tourTime);render();dirty=false}}
- uniforms.clock.value=t*.001;r.clear();r.render(show,screenCam);r.render(waterScene,cam);flakes.material.uniforms.time.value=t*.001;r.render(snowScene,cam);if(photoWanted)takeFrame(canvas);
+ uniforms.clock.value=t*.001;r.clear();r.render(show,screenCam);r.render(waterScene,cam);flakes.material.uniforms.time.value=t*.001;atmo.setDrawRange(0,winter.snow.value===2?15500:6300);if(winter.snow.value)r.render(snowScene,cam);if(photoWanted)takeFrame(canvas);
  if(!tick++)loader.style.opacity=0;
  idle+=dt;if(idle>7.5)hide();requestAnimationFrame(draw)
 }
 updatePlace(location.hash==='#tracks'?1:location.hash==='#njfu'?2:location.hash==='#ripple'?3:0);
-reset();resize();requestAnimationFrame(draw);
+winter.connect(T,scene,uniforms,()=>{dirty=true});
+reset();resize();
+bindShare(cam,()=>({lens:zoom,flying:!tourOn&&alt>.5}),v=>{
+ aerial=v.h>0;alt=aerial?1:0;
+ if(aerial){height=v.h;slide.value=height}
+ cam.position.set(v.x,1.62,v.z);yaw=v.yaw;pitch=v.pitch;zoom=v.lens;
+ modeLabel();updateLens();dirty=true
+},(x,z,h)=>h?x>=-43&&x<=68&&z>=-79&&z<=94:safe(x,z));
+requestAnimationFrame(draw);
 
 }
 </script></body></html>

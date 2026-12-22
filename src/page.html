@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 雪中漫步 5.2</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover"><title>白马 · 初雪 ｜ 暮雪亮灯 5.3</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;background:#becde1;color:white;font:14px system-ui,"Microsoft Yahei",sans-serif}
@@ -30,7 +30,7 @@ body.clean #exitClean{display:flex}
 #exitClean kbd{padding:1px 5px;font:12px system-ui;border:1px solid #ffffff78;border-radius:5px;letter-spacing:0}
 #stage.touch #exitClean{height:44px;padding:0 16px}
 #stage.touch #exitClean kbd{display:none}
-body.clean :is(#bar,#extras,#joy,#heightPanel,#places){visibility:hidden}
+body.clean :is(header,footer,#bar,#extras,#joy,#heightPanel,#places){visibility:hidden}
 body.clean :is(header,#bar,#joy,footer,#places,#heightPanel){opacity:0!important;pointer-events:none}
 #clean{padding:0;width:38px}
 @media(max-width:900px){#bar{gap:5px}#bar button{font-size:12px}#clean{width:34px}#mode,#place{padding:0 11px}}
@@ -211,6 +211,36 @@ body.touring:not(.clean) #stage.touch #extras{bottom:var(--base)}
 #stage.short #mapZones button{font-size:10px;height:26px}
 #stage.short #mapPane button{height:21px;font-size:10px;padding:0 4px}
 body.mapped #stage #joy span{display:none}
+#weatherKey.evening{color:#ffe2b0;border-color:#ffd59b91}
+#weatherKey[aria-expanded=true]{background:#ebf5ff;color:#12283e}
+#weather{position:absolute;z-index:7;bottom:calc(100% + 11px);right:0;width:253px;border:1px solid #d6ecff54;border-radius:20px;padding:13px;background:linear-gradient(135deg,#203950f7,#0f1d30f5);box-shadow:0 12px 40px #020c1e49;backdrop-filter:blur(17px)}
+#weather .weatherHead{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px 4px;letter-spacing:2px;font-size:13px;color:#ecf5ff}
+#stage #weather #weatherClose{width:27px;height:27px;padding:0;border:none;background:#eef6ff11}
+#lightChoices,#snowChoices{display:flex;gap:6px}
+#stage #extras #weather button[data-setting]{flex:1;min-width:0;padding:0 6px;border-radius:12px;outline:none;background:#a0c9fa14;border-color:transparent;letter-spacing:1px}
+#stage #extras #weather button[data-setting=light]{height:53px;background:linear-gradient(160deg,#7089ab,#364e6b)}
+#stage #extras #weather button[data-value=dusk]{background:linear-gradient(160deg,#22344d,#71504b);color:#ffeac6}
+#stage #extras #weather #lightChoices [aria-pressed=true]{border-color:white;box-shadow:inset 0 0 0 1px white}
+#snowChoices{margin-top:9px}
+#stage #extras #weather #snowChoices [aria-pressed=true]{background:#e2effe;color:#19344f}
+#stage #weather button:focus-visible{outline:2px solid #ffe1b1!important}
+#stage.touch #extras #weatherKey{padding:0;width:37px;height:37px}
+#stage.touch #weatherKey span,body.touring #stage #weatherKey,body.touring #weather{display:none}
+#stage.touch #weather{left:50%;right:auto;transform:translateX(-50%)}
+#stage.short #weather{padding:9px}
+#stage.short #extras #weather button[data-setting=light]{height:39px}
+#stage.short #weather .weatherHead{margin-bottom:4px}
+#stage.short #weather #snowChoices{margin-top:5px}
+#stage.short #extras #weatherKey{height:34px;width:34px}
+#stage.touch.compact #extras #snap{padding:0 8px}
+#stage:not(.touch) footer{max-width:calc(100% - 740px)}
+@media(max-width:1160px){#stage:not(.touch) footer{left:3.5%;transform:none;max-width:54%;font-size:12px;white-space:normal}}
+@media(max-width:815px){#stage:not(.touch) footer{bottom:calc(6% + 51px);max-width:90%;font-size:11px}#stage:not(.touch) #weatherKey span{display:none}}
+#viewLink{position:absolute;bottom:68px;left:10%;width:80%;font:14px sans-serif;border:0;border-radius:10px;padding:12px;user-select:text;-webkit-user-select:text;touch-action:auto}
+#viewLink[hidden]{display:none}
+#album nav{gap:9px}
+#album #copyView{background:#274667;border-color:#87b2d4;color:#ebf6ff}
+@media(max-width:680px){#album #shotHelp{display:none}#album nav :is(a,button){padding:0 10px;font-size:12px;letter-spacing:0}}
 </style></head><body>
 <main id="stage">
 <header><strong>白马 · 初雪</strong><small>南京林业大学　白马校区</small></header>
@@ -248,6 +278,15 @@ body.mapped #stage #joy span{display:none}
 </aside>
 <div id="extras">
 <button id="speaker" title="打开声音（M）" aria-label="打开声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button id="weatherKey" aria-expanded="false" aria-controls="weather" title="天气与光线（L 切换白天和暮色）" aria-label="天气与光线"><svg viewBox="0 0 24 24"><path d="M8 2v3M1 9h3M2.9 3.9 5 6m8-2-2 2M4.7 12A4.5 4.5 0 1 1 12 8"/><path d="M8 18a4 4 0 1 1 .5-8A6 6 0 0 1 20 12a3 3 0 0 1-.5 6Z"/><path d="M10 21h.1M15 21h.1"/></svg><span>天气</span></button>
+<section id="weather" aria-label="天气与光线" hidden>
+ <div class="weatherHead">天气与光线<button id="weatherClose" aria-label="关闭天气面板"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div id="lightChoices">
+  <button data-setting="light" data-value="day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>白天</button>
+  <button data-setting="light" data-value="dusk"><svg viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7.6 7.6 0 0 0 10 10Z"/><path d="M17 2v6m-3-3h6"/></svg>暮色</button>
+ </div>
+ <div id="snowChoices"><button data-setting="snow" data-value="still">停雪</button><button data-setting="snow" data-value="light">细雪</button><button data-setting="snow" data-value="heavy">大雪</button></div>
+</section>
 <button id="hold" hidden title="暂停漫游" aria-label="暂停漫游"><svg viewBox="0 0 24 24"><path id="holdIcon" d="M8 5v14m8-14v14" stroke-width="3.5"/></svg></button>
 <button id="takeOver" hidden title="从当前的位置继续自由探索">从这里走</button>
 <button id="tour"><svg viewBox="0 0 24 24"><path id="tourIcon" d="M6 4 20 12 6 20Z"/></svg><span>环湖漫游</span></button>
@@ -255,7 +294,7 @@ body.mapped #stage #joy span{display:none}
 <div id="progress"></div><div role="status" id="notify" hidden></div>
 <section id="album" role="dialog" aria-label="照片预览" hidden>
 <img alt="当前场景的照片" id="imageView">
-<nav><button id="backShot">返回场景</button><span id="shotHelp"></span><a id="saveShot" download="白马初雪.png">保存照片</a></nav></section>
+<nav><button id="backShot">返回场景</button><span id="shotHelp"></span><button id="copyView" title="复制带有游戏位置和天气的试玩网址">复制视角</button><a id="saveShot" download="白马初雪.png">保存照片</a></nav><input id="viewLink" readonly hidden aria-label="长按复制视角网址"></section>
 <div id="moves" role="group" aria-label="地面动作">
 <button id="crouch" aria-label="蹲下或起身" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="m5 14 4-5 4-1 3 5 5 1M12 9l-4 7 8-1-1 6M8 16l-4 5h5"/></svg><span>蹲下</span></button>
 <button id="jump" aria-label="跳跃"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="m4 4 5 5 4-1 6-6M11 9l-1 5 6-2 4 4M10 14l-2 5-5 2"/></svg><span>跳跃</span></button>
@@ -266,8 +305,11 @@ body.mapped #stage #joy span{display:none}
 <script>/*LIB*/</script><script>
 
 const places=["湖畔初雪","雪地足迹","我爱南林","湖面倒影","教学楼连廊","大湖弯道","限速牌旁","湖岸救生圈","白马东门","水杉大道","大湖航拍","临水望湖","湖心岛","观天鹅"],codes=['lake','tracks','njfu','ripple','road','bend','speed','buoy','gate','avenue','sky','shore','island','swans'];
-const placeId=codes.indexOf(location.hash.slice(1)),isEast=placeId<0||placeId>=5;
-const isRoad=location.hash==='#road',choices=Array.from(document.querySelectorAll('#places button')),menu=document.getElementById('places'),sel=document.getElementById('place');
+// 有些聊天应用转发时会截掉井号后的景点名。
+const sharedId=Number((new URL(location.href).searchParams.get('view')||'x').split(',')[0]);
+const sharedPlace=!location.hash&&Number.isInteger(sharedId)&&codes[sharedId];
+const placeId=codes.indexOf(location.hash.slice(1)||sharedPlace),isEast=placeId<0||placeId>=5;
+const isRoad=placeId===4,choices=Array.from(document.querySelectorAll('#places button')),menu=document.getElementById('places'),sel=document.getElementById('place');
 const ui=id=>document.getElementById(id);
 let toastTimer;
 function announce(note){
@@ -471,6 +513,7 @@ function requestPhoto(){
  menuOpen(false);window.dispatchEvent(new Event("blur"));photoWanted=true;photoBlob=null
 }
 function donePhoto(){
+ ui('viewLink').hidden=true;ui('copyView').textContent='复制视角';
  ui('album').hidden=true;photoOpen=false;ui('imageView').removeAttribute('src');ui('saveShot').removeAttribute('href');
  if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl='';photoBlob=null;
  ui('backShot').blur()
@@ -547,6 +590,52 @@ ui('exitClean').onclick=()=>setClean(false);
 addEventListener('keydown',e=>{if(e.code==='Escape')menuOpen(false);if(/^Digit[0-9]$/.test(e.code))go([5,6,7,8,11,9,10,0,1,2][(Number(e.code.at(-1))||10)-1]);if(e.code==='Minus')go(3);if(e.code==='Equal')go(4)});
 /*WALKER*/
 /*ATLAS*/
+/*WINTER*/
+
+// 只记录游戏世界坐标、镜头和天气，不需要定位或上传照片。
+let getViewLink;
+function bindShare(cam,read,apply,allowed){
+ const data=new URL(location.href).searchParams.get('view');
+ if(data){
+  const parts=data.split(',');
+  const [id,x,z,h,yaw,pitch,lens]=parts.map(Number);
+  if(parts.length===7&&parts.every(v=>/^-?\d{1,4}(\.\d{1,6})?$/.test(v))&&id===current&&
+    (h===0||(h>=+ui('heightSlide').min&&h<=+ui('heightSlide').max))&&Math.abs(yaw)<=6.29&&
+    Math.abs(pitch)<=1.49&&lens>=.46&&lens<=1.22&&allowed(x,z,h)){
+    apply({x,z,h,yaw,pitch,lens})
+  }
+ }
+ getViewLink=()=>{
+  const link=new URL('https://shyan-void.github.io/baima-first-snow/');
+  const [time,snow]=winter.label();
+  link.searchParams.set('light',time);link.searchParams.set('snow',snow);
+  const {x,y,z}=cam.position;
+  const {lens,flying}=read();
+  const a=cam.rotation.y%(Math.PI*2),b=cam.rotation.x;
+  const h=flying?y:0;
+  if(allowed(x,z,h)){
+   const packed=[current,x,z,h,a,b,lens].map(v=>Number(v.toFixed(5))).join(',');
+   link.searchParams.set('view',packed)
+  }
+  link.hash=codes[current];
+  return link.href.replaceAll('%2C',',')
+ }
+}
+ui('copyView').onclick=async()=>{
+ const field=ui('viewLink'),btn=ui('copyView');
+ const link=getViewLink();
+ let copied=false;
+ try{await navigator.clipboard.writeText(link);copied=true}catch{}
+ if(!photoOpen)return;
+ if(!copied){
+  field.value=link;field.hidden=false;field.focus();field.select();
+  try{copied=document.execCommand('copy')}catch{}
+ }
+ field.hidden=copied;
+ btn.textContent=copied?'已复制':'长按复制';
+ if(!copied)field.setSelectionRange(0,link.length)
+};
+
 updatePlace(current);
 if(isEast){/*EAST*/}else if(isRoad){/*ROAD*/
 }else{/*LAKE*/

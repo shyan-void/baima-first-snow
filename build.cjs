@@ -6,6 +6,7 @@ const read = name => fs.readFileSync(file(name), 'utf8').replace(/\r\n/g, '\n');
 const sources = {
   WALKER: 'src/explore.js',
   ATLAS: 'src/atlas.js',
+  WINTER: 'src/winter.js',
   EAST: 'src/east.js',
   ISLAND: 'src/island.js',
   LAKE: 'src/lake.js',
